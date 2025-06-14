@@ -19,8 +19,6 @@ namespace BussinessObject
         [Key]
         public Guid UserId { get; set; }
 
-        public Guid? RoleId { get; set; }
-
         [MaxLength(20)]
         public string Username { get; set; }
 
@@ -40,7 +38,12 @@ namespace BussinessObject
 
         public DateTime? Dob { get; set; }
 
-        public bool IsDeleted { get; set; }
+        public string Degree { get; set; }
+
+        public string Image { get; set; }
+
+
+		public bool IsDeleted { get; set; }
 
 
         public string Role { get; set; }
