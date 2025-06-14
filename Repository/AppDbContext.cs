@@ -13,13 +13,13 @@ namespace Repository
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
         public DbSet<User> Users { get; set; }
-        public DbSet<Role> Roles { get; set; }
+
         public DbSet<Service> Services { get; set; }
         public DbSet<MedicalHistory> MedicalHistories { get; set; }
         public DbSet<TestResult> TestResults { get; set; }
         public DbSet<TestBooking> TestBookings { get; set; }
         public DbSet<Appointment> Appointments { get; set; }
-        public DbSet<StaffSchedule> StaffSchedules { get; set; }
+
         public DbSet<Blog> Blogs { get; set; }
         public DbSet<Feedback> Feedbacks { get; set; }
         public DbSet<MenstrualCycle> MenstrualCycles { get; set; }
@@ -34,23 +34,12 @@ namespace Repository
                 entity.HasIndex(e => e.Email).IsUnique();
                 entity.HasIndex(e => e.Username).IsUnique();
 
-                entity.HasOne(e => e.Role)
-                      .WithMany(u => u.Users)
-                      .HasForeignKey(e => e.RoleId)
-                      .HasConstraintName("FK_User_Role");
-
                 entity.HasMany(e => e.Blogs)
                       .WithOne(b => b.User)
                       .HasForeignKey(b => b.UserId)
                       .HasConstraintName("FK_Blog_User");
             });
 
-            modelBuilder.Entity<Role>(entity =>
-            {
-                entity.ToTable("Role");
-                entity.HasKey(e => e.RoleId);
-                entity.Property(e => e.RoleId).HasDefaultValueSql("NEWID()").ValueGeneratedOnAdd();
-            });
 
             modelBuilder.Entity<Service>(entity =>
             {
@@ -59,17 +48,13 @@ namespace Repository
                 entity.Property(e => e.ServiceName).IsRequired();
                 entity.Property(e => e.ServiceId).HasDefaultValueSql("NEWID()").ValueGeneratedOnAdd();
 
-                entity.HasMany(s => s.TestResults)
-                      .WithOne(tr => tr.Service)
-                      .HasForeignKey(tr => tr.ServiceId)
-                      .OnDelete(DeleteBehavior.NoAction)
-                      .HasConstraintName("FK_TestResult_Service");
+                //entity.HasMany(s => s.TestResults)
+                //      .WithOne(tr => tr.Service)
+                //      .HasForeignKey(tr => tr.ServiceId)
+                //      .OnDelete(DeleteBehavior.NoAction)
+                //      .HasConstraintName("FK_TestResult_Service");
 
-                entity.HasMany(s => s.TestBookings)
-                      .WithOne(tb => tb.Service)
-                      .HasForeignKey(tb => tb.ServiceId)
-                      .OnDelete(DeleteBehavior.NoAction)
-                      .HasConstraintName("FK_TestBooking_Service");
+
 
                 // Seed data for Service table
                 entity.HasData(
@@ -114,16 +99,11 @@ namespace Repository
                 entity.ToTable("MedicalHistory");
                 entity.HasKey(e => new { e.MedicalHistoryId });
 
-                entity.HasOne(e => e.User)
-                      .WithMany(u => u.MedicalHistories)
-                      .HasForeignKey(e => e.UserId)
-                      .HasConstraintName("FK_MedicalHistory_User");
 
-                entity.HasOne(e => e.Service)
-                      .WithMany(u => u.MedicalHistories)
-                      .HasForeignKey(e => e.ServiceId)
-                      .OnDelete(DeleteBehavior.NoAction)
-                      .HasConstraintName("FK_MedicalHistory_Service");
+                entity.HasOne(e => e.TestResult)
+                        .WithMany(e => e.MedicalHistories)
+                        .HasForeignKey(e => e.TestResultId)
+                        .HasConstraintName("FK_Medical_TestResult");
 
 
             });
@@ -134,16 +114,27 @@ namespace Repository
                 entity.HasKey(e => e.TestResultId);
                 entity.Property(e => e.TestResultId).HasDefaultValueSql("NEWID()").ValueGeneratedOnAdd();
 
-                entity.HasOne(e => e.User)
-                      .WithMany(u => u.TestResults)
-                      .HasForeignKey(e => e.UserId)
-                      .OnDelete(DeleteBehavior.NoAction)
-                      .HasConstraintName("FK_TestResult_User");
+                entity.Property(e => e.TestName).IsRequired();
+                entity.Property(e => e.ResultDetail).IsRequired(false);
+                entity.Property(e => e.TestDate).IsRequired();
+                entity.Property(e => e.SampleReceivedDate).IsRequired(false);
+                entity.Property(e => e.ResultDate).IsRequired(false);
+                entity.Property(e => e.Status).IsRequired();
 
-                entity.HasOne(tr => tr.MedicalHistory)
-                     .WithMany(mh => mh.TestResults)
-                     .HasForeignKey(tr => tr.MedicalHistoryId)
-                     .HasConstraintName("FK_TestResult_MedicalHistory");
+                entity.HasOne(tr => tr.Service)
+                      .WithMany(s => s.TestResults)
+                      .HasForeignKey(tr => tr.ServiceId)
+                      .OnDelete(DeleteBehavior.NoAction)
+                      .HasConstraintName("FK_TestResult_Service");
+
+                entity.HasOne(tr => tr.TestBooking)
+                .WithMany(tb => tb.TestResults)
+                        .HasForeignKey(tr => tr.TestBookingId)
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_TestResult_TestBooking");
+
+
+
             });
 
             modelBuilder.Entity<TestBooking>(entity =>
@@ -183,23 +174,9 @@ namespace Repository
                        .OnDelete(DeleteBehavior.NoAction)
                        .HasConstraintName("FK_Appointment_Consultant");
 
-                entity.HasOne(e => e.StaffSchedule)
-                      .WithMany(u => u.Appointments)
-                      .HasForeignKey(e => e.StaffScheduleId)
-                      .HasConstraintName("FK_Appointment_StaffSchedule");
             });
 
-            modelBuilder.Entity<StaffSchedule>(entity =>
-            {
-                entity.ToTable("StaffSchedule");
-                entity.HasKey(e => e.StaffScheduleId);
-                entity.Property(e => e.StaffScheduleId).HasDefaultValueSql("NEWID()").ValueGeneratedOnAdd();
-
-                entity.HasOne(e => e.User)
-                      .WithMany(u => u.StaffSchedules)
-                      .HasForeignKey(e => e.UserId)
-                      .HasConstraintName("FK_StaffSchedule_Consultant");
-            });
+          
 
             modelBuilder.Entity<Blog>(entity =>
             {
@@ -225,11 +202,10 @@ namespace Repository
                       .HasForeignKey(e => e.UserId)
                       .HasConstraintName("FK_Feedback_User");
 
-                entity.HasOne(f => f.Service)
-                      .WithMany(s => s.Feedbacks)
-                      .HasForeignKey(f => f.ServiceId)
-                      .OnDelete(DeleteBehavior.NoAction)
-                      .HasConstraintName("FK_Feedback_Service");
+                entity.HasOne(f => f.TestBooking)
+                      .WithOne(s => s.Feedback)
+                       .HasForeignKey<Feedback>(e => e.TestBookingId);
+
             });
 
             modelBuilder.Entity<MenstrualCycle>(entity =>
@@ -262,6 +238,23 @@ namespace Repository
                       .HasForeignKey(e => e.ConsultantId)
                       .OnDelete(DeleteBehavior.NoAction)
                       .HasConstraintName("FK_Question_Consultant");
+            });
+
+            modelBuilder.Entity<Payment>(entity =>
+            {
+                entity.ToTable("Payement");
+                entity.HasKey(e => e.PaymentId);
+                entity.Property(e => e.PaymentId).HasDefaultValueSql("NEWID()").ValueGeneratedOnAdd();
+                entity.Property(e => e.AppointmentId).IsRequired(false);
+                entity.Property(e => e.TestBookingId).IsRequired(false);
+
+                entity.HasOne(e => e.TestBooking)
+                    .WithOne(e => e.Payment)
+                    .HasForeignKey<Payment>(e => e.TestBookingId);
+
+                entity.HasOne(e => e.Appointment)
+                   .WithOne(e => e.Payment)
+                   .HasForeignKey<Payment>(e => e.AppointmentId);
             });
         }
     }

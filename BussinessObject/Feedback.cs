@@ -21,11 +21,15 @@ namespace BussinessObject
         [Required]
         public DateTime PublishDate { get; set; }
         public Guid UserId { get; set; }
+
+        public Guid TestBookingId { get; set; }
+
+        [ForeignKey("TestBookingId")]
+        public TestBooking TestBooking { get; set; }
+
         [ForeignKey("UserId")]
         public User User { get; set; }
-        public Guid ServiceId { get; set; }
-        [ForeignKey("ServiceId")]
-        public Service Service { get; set; }
+
         public bool IsActive { get; set; }
     }
 }

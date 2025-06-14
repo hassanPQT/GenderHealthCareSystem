@@ -8,6 +8,10 @@ using System.Threading.Tasks;
 
 namespace BussinessObject
 {
+    public enum Status
+    {
+        COMPLETE, WAITING_PAYMENT, WAITING_MEETING
+    }
     public class Appointment
     {
         [Key]
@@ -20,20 +24,27 @@ namespace BussinessObject
         public Guid UserId { get; set; }
 
         public Guid? ConsultantId { get; set; }
-        [MaxLength(10)]
-        public Guid StaffScheduleId { get; set; }
 
+
+        public TimeOnly StartTime { get; set; }
+
+        public TimeOnly EndTime { get; set; }
         public string MeetingUrl { get; set; }
+
+        public string Status { get; set; } // e.g., Scheduled, Completed, Cancelled
+
+
 
         [ForeignKey("UserId")]
         [InverseProperty("Appointments")]
         public User User { get; set; }
 
-        [ForeignKey("StaffScheduleId")]
-        public StaffSchedule StaffSchedule { get; set; }
+
 
         [ForeignKey("ConsultantId")]
         [InverseProperty("ConsultingAppointments")]
         public User Consultant { get; set; }
+
+        public virtual Payment Payment { get; set; }
     }
 }

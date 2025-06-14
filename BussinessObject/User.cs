@@ -10,6 +10,10 @@ using System.Threading.Tasks;
 
 namespace BussinessObject
 {
+    public enum Role
+    {
+        USER, STAFF, ADMIN
+    }
     public class User
     {
         [Key]
@@ -38,18 +42,16 @@ namespace BussinessObject
 
         public bool IsDeleted { get; set; }
 
-        [ForeignKey("RoleId")]
-        public Role Role { get; set; }
 
-        public ICollection<MedicalHistory> MedicalHistories { get; set; }
+        public string Role { get; set; }
+
 
         [InverseProperty("User")]
         public ICollection<TestBooking> TestBookings { get; set; }
-        public ICollection<TestResult> TestResults { get; set; }
         public ICollection<Blog> Blogs { get; set; }
         public ICollection<Feedback> Feedbacks { get; set; }
         public ICollection<MenstrualCycle> MenstrualCycles { get; set; }
-        public ICollection<StaffSchedule> StaffSchedules { get; set; }
+
 
         [InverseProperty("User")]
         public ICollection<Appointment> Appointments { get; set; }

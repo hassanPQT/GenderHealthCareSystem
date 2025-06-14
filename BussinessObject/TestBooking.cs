@@ -12,7 +12,6 @@ namespace BussinessObject
     {
         [Key]
         public Guid TestBookingId { get; set; }
-        public Guid ServiceId { get; set; }
         public Guid UserId { get; set; }
         public Guid? StaffId { get; set; }
         [Required]
@@ -22,13 +21,20 @@ namespace BussinessObject
         public string Status { get; set; }
         [MaxLength(100)]
         public string Note { get; set; }
+
+        public double TotalPrice { get; set; }
+
         [ForeignKey("UserId")]
         [InverseProperty("TestBookings")]
         public User User { get; set; }
-        [ForeignKey("ServiceId")]
-        public Service Service { get; set; }
+
         [ForeignKey("StaffId")]
         [InverseProperty("HandledTestBookings")]
         public User Staff { get; set; }
+        public ICollection<TestResult> TestResults { get; set; } = new List<TestResult>();
+
+        public virtual Payment Payment { get; set; } 
+
+        public virtual Feedback Feedback { get; set; }
     }
 }

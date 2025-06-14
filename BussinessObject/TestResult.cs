@@ -12,23 +12,33 @@ namespace BussinessObject
     {
         [Key]
         public Guid TestResultId { get; set; }
+
+        public string TestName { get; set; }
+
         [Required, MaxLength(50)]
-        public string ResultDetail { get; set; }
+        public string? ResultDetail { get; set; }
         [Required]
         public DateTime TestDate { get; set; }
+
         [Required]
-        public DateTime SampleReceivedDate { get; set; }
+        public DateTime? SampleReceivedDate { get; set; }
         [Required]
-        public DateTime ResultDate { get; set; }
+        public DateTime? ResultDate { get; set; }
         public bool Status { get; set; }
-        public Guid UserId { get; set; }
-        [ForeignKey("UserId")]
-        public User User { get; set; }
+
+
         public Guid ServiceId { get; set; }
+
+        public Guid TestBookingId { get; set; }
+
+        [ForeignKey("TestBookingId")]
+        public TestBooking TestBooking { get; set; }
+
+
         [ForeignKey("ServiceId")]
         public Service Service { get; set; }
-        public Guid MedicalHistoryId { get; set; }
-        [ForeignKey("MedicalHistoryId")]
-        public MedicalHistory MedicalHistory { get; set; }
+
+        public ICollection<MedicalHistory> MedicalHistories { get; set; } = new List<MedicalHistory>(); 
+
     }
 }
