@@ -15,7 +15,18 @@ namespace PRN222_Final
 
             builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            
+            
+            builder.Services.AddSession(options =>
+            {
+                options.IdleTimeout = TimeSpan.FromMinutes(20); // Set session timeout
+                options.Cookie.HttpOnly = true; // For security
+                options.Cookie.IsEssential = true; // Ensure session cookie is always created
+            });
+
             var app = builder.Build();
+
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -29,6 +40,7 @@ namespace PRN222_Final
             app.UseStaticFiles();
 
             app.UseRouting();
+            app.UseSession();
 
             app.UseAuthorization();
 
