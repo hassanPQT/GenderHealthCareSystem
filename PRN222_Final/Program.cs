@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Repository;
 using System;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace PRN222_Final
 {
@@ -16,17 +17,27 @@ namespace PRN222_Final
             builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             
+            // Add Authentication
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+                .AddCookie(options =>
+                {
+                    options.LoginPath = "/Account/Login";
+                    options.LogoutPath = "/Account/Logout";
+                    options.AccessDeniedPath = "/Account/Login";
+                    options.Cookie.Name = "YourAppCookie";
+                    options.Cookie.HttpOnly = true;
+                    options.ExpireTimeSpan = TimeSpan.FromMinutes(20);
+                    options.SlidingExpiration = true;
+                });
             
             builder.Services.AddSession(options =>
             {
-                options.IdleTimeout = TimeSpan.FromMinutes(20); // Set session timeout
-                options.Cookie.HttpOnly = true; // For security
-                options.Cookie.IsEssential = true; // Ensure session cookie is always created
+                options.IdleTimeout = TimeSpan.FromMinutes(20);
+                options.Cookie.HttpOnly = true;
+                options.Cookie.IsEssential = true;
             });
 
             var app = builder.Build();
-
-
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -40,9 +51,10 @@ namespace PRN222_Final
             app.UseStaticFiles();
 
             app.UseRouting();
-            app.UseSession();
-
+            
+            app.UseAuthentication();
             app.UseAuthorization();
+            app.UseSession();
 
             app.MapControllerRoute(
                 name: "default",

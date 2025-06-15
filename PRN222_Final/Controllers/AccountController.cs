@@ -2,6 +2,10 @@
 using Microsoft.Extensions.Configuration;
 using PRN222_Final.Models;
 using System;
+using Microsoft.AspNetCore.Http;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace PRN222_Final.Controllers
 {
@@ -42,6 +46,7 @@ namespace PRN222_Final.Controllers
             {
                 // Set session
                 HttpContext.Session.SetString("UserEmail", model.Email);
+                HttpContext.Session.SetString("UserName", model.Email.Split('@')[0]); // Get username from email
 
                 // If remember me is checked, set cookie
                 if (model.RememberMe)
