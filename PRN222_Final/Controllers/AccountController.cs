@@ -6,16 +6,23 @@ using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Threading.Tasks;
+using Repository;
+using BussinessObject;
+using System.Linq;
+using System.Diagnostics;
 
 namespace PRN222_Final.Controllers
 {
     public class AccountController : Controller
     {
         private readonly IConfiguration _configuration;
+        private readonly AppDbContext _context;
 
-        public AccountController(IConfiguration configuration)
+        public AccountController(IConfiguration configuration, AppDbContext context)
         {
             _configuration = configuration;
+            _context = context;
         }
 
         [HttpGet]
@@ -75,11 +82,90 @@ namespace PRN222_Final.Controllers
 
         public IActionResult Logout()
         {
-            // Clear session
             HttpContext.Session.Clear();
             Response.Cookies.Delete("UserEmail");
-
             return RedirectToAction("Login");
+        }
+
+        [HttpGet]
+        public IActionResult GoogleLogin()
+        {
+            var properties = new AuthenticationProperties 
+            { 
+                RedirectUri = Url.Action("GoogleResponse"),
+                Items =
+                {
+                    { "scheme", "Google" }
+                }
+            };
+            return Challenge(properties, "Google");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GoogleResponse()
+        {
+            try
+            {
+                var result = await HttpContext.AuthenticateAsync("Google");
+                if (!result.Succeeded)
+                {
+                    return RedirectToAction("Login");
+                }
+
+                var claims = result.Principal.Claims;
+                var email = claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
+                var name = claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
+                var picture = claims.FirstOrDefault(c => c.Type == "picture")?.Value;
+
+                if (string.IsNullOrEmpty(email))
+                {
+                    return RedirectToAction("Login");
+                }
+
+                // Check if user exists
+                var user = _context.Users.FirstOrDefault(u => u.Email == email);
+                if (user == null)
+                {
+                    // Create new user
+                    user = new User
+                    {
+                        Email = email,
+                        Username = email.Split('@')[0],
+                        FullName = name,
+                        Password = Guid.NewGuid().ToString(), // Generate random password
+                        Role = "User",
+                        Image = picture ?? "default-avatar.png",
+                        Degree = "None",
+                        IsDeleted = false
+                    };
+                    _context.Users.Add(user);
+                    await _context.SaveChangesAsync();
+                }
+
+                // Create claims
+                var claimsIdentity = new ClaimsIdentity(new[]
+                {
+                    new Claim(ClaimTypes.Name, user.Username),
+                    new Claim(ClaimTypes.Email, user.Email),
+                    new Claim(ClaimTypes.Role, user.Role)
+                }, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                // Sign in
+                await HttpContext.SignInAsync(
+                    CookieAuthenticationDefaults.AuthenticationScheme,
+                    new ClaimsPrincipal(claimsIdentity));
+
+                // Set session
+                HttpContext.Session.SetString("UserEmail", email);
+                HttpContext.Session.SetString("UserName", user.Username);
+
+                return RedirectToAction("Index", "Home");
+            }
+            catch (Exception ex)
+            {
+                // Log the exception
+                return RedirectToAction("Login");
+            }
         }
     }
 }
