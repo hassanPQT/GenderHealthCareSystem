@@ -10,6 +10,9 @@ namespace Repository
 {
     public class AppDbContext : DbContext
     {
+        public AppDbContext() 
+        { 
+        }
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
         public DbSet<User> Users { get; set; }
@@ -242,7 +245,7 @@ namespace Repository
 
             modelBuilder.Entity<Payment>(entity =>
             {
-                entity.ToTable("Payement");
+                entity.ToTable("Payment");
                 entity.HasKey(e => e.PaymentId);
                 entity.Property(e => e.PaymentId).HasDefaultValueSql("NEWID()").ValueGeneratedOnAdd();
                 entity.Property(e => e.AppointmentId).IsRequired(false);
