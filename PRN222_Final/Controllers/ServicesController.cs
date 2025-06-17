@@ -148,7 +148,7 @@ namespace PRN222_Final.Controllers
 
         private bool ServiceExists(Guid id)
         {
-            return _serviceServices.GetServices().Any(e => e.ServiceId == id);
+            return _serviceServices.GetServices().Any(e => e.ServiceId.Equals(id));
         }
     }
 }

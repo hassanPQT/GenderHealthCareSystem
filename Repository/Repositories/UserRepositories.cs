@@ -15,6 +15,7 @@ public class UserRepositories : IUserRepositories
     {
         try
         {
+            user.IsDeleted = false;
             _context.Users.Add(user);
             _context.SaveChanges();
         }
