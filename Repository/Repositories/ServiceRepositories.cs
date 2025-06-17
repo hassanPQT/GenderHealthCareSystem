@@ -10,25 +10,23 @@ namespace Repository.Repositories
 {
     public class ServiceRepositories : IServiceRepositories
     {
+        private readonly AppDbContext _context;
+
+        public ServiceRepositories(AppDbContext context)
+        {
+            _context = context;
+        }
+
         public List<Service> GetServices()
         {
-            using var context = new AppDbContext();
-            try
-            {
-                return context.Services.ToList();
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.Message);
-            }
+            return _context.Services.ToList();
         }
 
         public Service GetServiceById(Guid serviceId)
         {
-            using var context = new AppDbContext();
             try
             {
-                return context.Services.FirstOrDefault(s => s.ServiceId == serviceId);
+                return _context.Services.FirstOrDefault(s => s.ServiceId == serviceId);
             }
             catch (Exception ex)
             {
@@ -38,11 +36,10 @@ namespace Repository.Repositories
 
         public void AddService(Service service)
         {
-            using var context = new AppDbContext();
             try
             {
-                context.Services.Add(service);
-                context.SaveChanges();
+                _context.Services.Add(service);
+                _context.SaveChanges();
             }
             catch (Exception ex)
             {
@@ -52,11 +49,10 @@ namespace Repository.Repositories
 
         public void UpdateService(Service service)
         {
-            using var context = new AppDbContext();
             try
             {
-                context.Entry<Service>(service).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
-                context.SaveChanges();
+                _context.Entry<Service>(service).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+                _context.SaveChanges();
             }
             catch (Exception ex)
             {
@@ -66,14 +62,13 @@ namespace Repository.Repositories
 
         public void DeleteService(Guid serviceId)
         {
-            using var context = new AppDbContext();
             try
             {
                 var service = GetServiceById(serviceId);
                 if (service != null)
                 {
-                    context.Services.Remove(service);
-                    context.SaveChanges();
+                    _context.Services.Remove(service);
+                    _context.SaveChanges();
                 }
             }
             catch (Exception ex)

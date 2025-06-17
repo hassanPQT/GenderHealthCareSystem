@@ -1,11 +1,11 @@
 ﻿using Repository.IRepositories;
-using Service.IServices;
 using BussinessObject;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Service.IServices;
 
 namespace Service.Services
 {
@@ -16,7 +16,7 @@ namespace Service.Services
         {
             _serviceRepositories = serviceRepositories;
         }
-        public void AddService(Service service)
+        public void AddService(BussinessObject.Service service)
         {
             _serviceRepositories.AddService(service);
         }
@@ -26,17 +26,17 @@ namespace Service.Services
             _serviceRepositories.DeleteService(serviceId);
         }
 
-        public Service GetServiceById(Guid serviceId)
+        public BussinessObject.Service GetServiceById(Guid serviceId)
         {
             return _serviceRepositories.GetServiceById(serviceId);
         }
 
-        public List<Service> GetServices()
+        public List<BussinessObject.Service> GetServices()
         {
             return _serviceRepositories.GetServices();
         }
 
-        public void UpdateService(Service service)
+        public void UpdateService(BussinessObject.Service service)
         {
             _serviceRepositories.UpdateService(service);
         }

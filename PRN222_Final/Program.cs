@@ -1,5 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Repository;
+using Repository.IRepositories;
+using Repository.Repositories;
+using Service.IServices;
+using Service.Services;
 using System;
 
 namespace PRN222_Final
@@ -15,6 +19,12 @@ namespace PRN222_Final
 
             builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            builder.Services.AddScoped<IServiceRepositories, ServiceRepositories>();
+            builder.Services.AddScoped<IServiceServices, ServiceServices>();
+            builder.Services.AddScoped<IUserRepositories, UserRepositories>();
+            builder.Services.AddScoped<IUserServices, UserServices>();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -34,7 +44,7 @@ namespace PRN222_Final
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}");
+                pattern: "{controller=Services}/{action=Index}/{id?}");
 
             app.Run();
         }

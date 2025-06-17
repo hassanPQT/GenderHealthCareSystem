@@ -9,10 +9,10 @@ namespace Service.IServices
 {
     public interface IServiceServices
     {
-        List<Service> GetServices();
-        Service GetServiceById(Guid serviceId);
-        void AddService(Service service);
-        void UpdateService(Service service);
+        List<BussinessObject.Service> GetServices();
+        BussinessObject.Service GetServiceById(Guid serviceId);
+        void AddService(BussinessObject.Service service);
+        void UpdateService(BussinessObject.Service service);
         void DeleteService(Guid serviceId);
     }
 }

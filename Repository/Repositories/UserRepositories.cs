@@ -1,94 +1,91 @@
 ﻿using BussinessObject;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Repository;
+using Repository.IRepositories;
 
-namespace Repository.Repositories
+public class UserRepositories : IUserRepositories
 {
-    public class UserRepositories : IRepositories.IUserRepositories
+    private readonly AppDbContext _context;
+
+    public UserRepositories(AppDbContext context)
     {
-        public void AddUser(User user)
+        _context = context;
+    }
+
+    public void AddUser(User user)
+    {
+        try
         {
-            using var context = new AppDbContext();
-            try
+            _context.Users.Add(user);
+            _context.SaveChanges();
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(ex.Message);
+        }
+    }
+
+    public void DeleteUser(Guid userId)
+    {
+        try
+        {
+            var user = GetUserById(userId);
+            if (user != null)
             {
-                context.Users.Add(user);
-                context.SaveChanges();
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.Message);
+                _context.Users.Remove(user);
+                _context.SaveChanges();
             }
         }
-
-        public void DeleteUser(Guid userId)
+        catch (Exception ex)
         {
-            using var context = new AppDbContext();
-            try
-            {
-                var user = GetUserById(userId);
-                if (user == null)
-                {
-                    context.Users.Remove(user);
-                    context.SaveChanges();
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.Message);
-            }
+            throw new Exception(ex.Message);
         }
+    }
 
-        public List<User> GetAllUsers()
+    public List<User> GetAllUsers()
+    {
+        try
         {
-            using var context = new AppDbContext();
-            try
-            {
-                return context.Users.ToList();
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.Message);
-            }
+            return _context.Users.ToList();
         }
-
-        public User GetUserById(Guid userId)
+        catch (Exception ex)
         {
-            using var context = new AppDbContext();
-            try
-            {
-                var user = context.Users.FirstOrDefault(u => u.UserId == userId);
-                if (user == null)
-                {
-                    throw new Exception("User not found");
-                }
-                return user;
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.Message);
-            }
+            throw new Exception(ex.Message);
         }
+    }
 
-        public void UpdateUser(User user)
+    public User GetUserById(Guid userId)
+    {
+        try
         {
-            using var context = new AppDbContext();
-            try
+            var user = _context.Users.FirstOrDefault(u => u.UserId == userId);
+            if (user == null)
             {
-                var updatedUser = GetUserById(user.UserId);
-                if (updatedUser == null)
-                {
-                    throw new Exception("User not found");
-                }
-                context.Entry<User>(updatedUser).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
-                context.SaveChanges();
+                throw new Exception("User not found");
             }
-            catch (Exception ex)
+            return user;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(ex.Message);
+        }
+    }
+
+    public void UpdateUser(User user)
+    {
+        try
+        {
+            var existingUser = GetUserById(user.UserId);
+            if (existingUser == null)
             {
-                throw new Exception(ex.Message);
+                throw new Exception("User not found");
             }
+
+            _context.Entry(user).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+            _context.SaveChanges();
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(ex.Message);
         }
     }
 }
