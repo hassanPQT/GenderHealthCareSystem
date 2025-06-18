@@ -1,4 +1,6 @@
-﻿@{
+﻿@model PRN222_Final.Models.RegisterModel
+
+@{
 	Layout = null;
 }
 
@@ -454,23 +456,32 @@
 									<div class="login-header">
 										<h3>Patient Register <a href="doctor-register.html">Are you a Doctor?</a></h3>
 									</div>
-									<form action="https://doccure.dreamstechnologies.com/html/template/patient-register-step1.html">
+									<form asp-action="Register" asp-controller="Account" method="post">
+										<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 										<div class="mb-3">
-											<label class="form-label">Name</label>
-											<input type="text" class="form-control">
+											<label asp-for="FullName" class="form-label">Name</label>
+											<input asp-for="FullName" class="form-control" />
+											<span asp-validation-for="FullName" class="text-danger"></span>
 										</div>
 										<div class="mb-3">
-											<label class="form-label">Phone</label>
-											<input class="form-control form-control-lg group_formcontrol form-control-phone" id="phone" name="phone" type="text">
+											<label asp-for="Email" class="form-label">Email</label>
+											<input asp-for="Email" class="form-control" />
+											<span asp-validation-for="Email" class="text-danger"></span>
 										</div>
 										<div class="mb-3">
-											<div class="form-group-flex">
-												<label class="form-label">Create Password</label>
-											</div>
-											<div class="pass-group">
-												<input type="password" class="form-control pass-input">
-												<span class="feather-eye-off toggle-password"></span>
-											</div>
+											<label asp-for="Username" class="form-label">Username</label>
+											<input asp-for="Username" class="form-control" />
+											<span asp-validation-for="Username" class="text-danger"></span>
+										</div>
+										<div class="mb-3">
+											<label asp-for="Password" class="form-label">Password</label>
+											<input asp-for="Password" class="form-control" type="password" />
+											<span asp-validation-for="Password" class="text-danger"></span>
+										</div>
+										<div class="mb-3">
+											<label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+											<input asp-for="ConfirmPassword" class="form-control" type="password" />
+											<span asp-validation-for="ConfirmPassword" class="text-danger"></span>
 										</div>
 										<div class="mb-3">
 											<button class="btn btn-primary-gradient w-100" type="submit">Sign Up</button>

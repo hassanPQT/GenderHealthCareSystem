@@ -44,13 +44,15 @@ namespace PRN222_Final.Controllers
                 return View(model);
             }
 
-            // Get credentials from appsettings.json
-            var appEmail = _configuration["Account:AppEmail"];
-            var appPassword = _configuration["Account:AppPassword"];
+            // TODO: De sau nay cho ADMIN 
+            //var appEmail = _configuration["Account:AppEmail"];
+            //var appPassword = _configuration["Account:AppPassword"];
+            var user = _context.Users.FirstOrDefault(u => u.Email == model.Email);
+            if (user == null) return View(model);
 
             // Validate credentials
-            if (model.Email == appEmail && model.Password == appPassword)
-            {
+            if (model.Email == user.Email && model.Password == user.Password)
+            { 
                 // Set session
                 HttpContext.Session.SetString("UserEmail", model.Email);
                 HttpContext.Session.SetString("UserName", model.Email.Split('@')[0]); // Get username from email
@@ -78,6 +80,49 @@ namespace PRN222_Final.Controllers
         public IActionResult Register()
         {
             return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Register(RegisterModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            // Check if user already exists
+            var existingUser = _context.Users.FirstOrDefault(u => u.Email == model.Email);
+            if (existingUser != null)
+            {
+                ModelState.AddModelError("Email", "Email is already registered.");
+                return View(model);
+            }
+
+            if (model.Password != model.ConfirmPassword)
+            {
+                ModelState.AddModelError("ConfirmPassword", "Passwords do not match.");
+                return View(model);
+            }
+
+            // Create new user
+            var user = new User
+            {
+                Email = model.Email,
+                Username = model.Username,
+                FullName = model.FullName,
+                Password = model.Password, // In production, hash the password!
+                Role = "User",
+                Image = "default-avatar.png",
+                Degree = "None",
+                IsDeleted = false
+            };
+
+            _context.Users.Add(user);
+            await _context.SaveChangesAsync();
+
+            // Optionally, log the user in here
+
+            return RedirectToAction("Login");
         }
 
         public IActionResult Logout()
