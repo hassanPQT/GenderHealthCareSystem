@@ -18,7 +18,9 @@ namespace PRN222_Final
             builder.Services.AddControllersWithViews();
 
 			builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IBlogService, BlogService>();
 			builder.Services.AddScoped<IUserRepositories, UserRepositories>();
+            builder.Services.AddScoped<IBlogRespository, BlogRespository>();
 			builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             var app = builder.Build();
@@ -42,8 +44,7 @@ namespace PRN222_Final
 
             app.MapControllerRoute(
                 name: "default",
-                //pattern: "{controller=Home}/{action=Index}/{id?}");
-		        pattern: "{controller=Account}/{action=Profile}/{id?}");
+                pattern: "{controller=Home}/{action=Index}/{id?}");
 			app.Run();
         }
     }
