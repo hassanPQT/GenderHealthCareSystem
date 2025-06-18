@@ -226,8 +226,10 @@ namespace Repository
                 entity.ToTable("Question");
                 entity.HasKey(e => e.QuestionId);
                 entity.Property(e => e.QuestionId).HasDefaultValueSql("NEWID()").ValueGeneratedOnAdd();
+                entity.Property(e => e.Answer).IsRequired(false);
+                entity.Property(e => e.AnswerDate).IsRequired(false);
 
-                entity.HasOne(e => e.User)
+				entity.HasOne(e => e.User)
                       .WithMany(u => u.QuestionsAsked)
                       .HasForeignKey(e => e.UserId)
                       .OnDelete(DeleteBehavior.NoAction)

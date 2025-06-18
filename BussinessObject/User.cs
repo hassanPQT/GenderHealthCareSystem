@@ -12,8 +12,8 @@ namespace BussinessObject
 {
     public enum Role
     {
-        USER, STAFF, ADMIN
-    }
+        USER, STAFF, ADMIN, CONSULTANT
+	}
     public class User
     {
         [Key]
@@ -38,9 +38,9 @@ namespace BussinessObject
 
         public DateTime? Dob { get; set; }
 
-        public string Degree { get; set; }
+        public string? Degree { get; set; }
 
-        public string Image { get; set; }
+        public string? Image { get; set; }
 
 
 		public bool IsDeleted { get; set; }
