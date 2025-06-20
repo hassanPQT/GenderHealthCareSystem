@@ -14,8 +14,8 @@ namespace BussinessObject
 {
     public enum Role
     {
-        USER, STAFF, ADMIN
-    }
+        USER, STAFF, ADMIN, CONSULTANT
+	}
     public class User
     {
         public User()

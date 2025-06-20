@@ -51,5 +51,11 @@ namespace Repository.Repositories
                 await _context.SaveChangesAsync();
             }
         }
-    }
+
+		public async Task<User?> GetUserByEmail(string email)
+		{
+            return await _context.Users
+				.FirstOrDefaultAsync(u => u.Email == email && !u.IsDeleted);
+		}
+	}
 }

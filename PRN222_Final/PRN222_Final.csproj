@@ -23,9 +23,6 @@
 	  <ProjectReference Include="..\Service\Service.csproj" />
 	</ItemGroup>
 	<ItemGroup>
-	  <Folder Include="Views\Consultant\" />
-	</ItemGroup>
-	<ItemGroup>
 	  <Folder Include="wwwroot\static_web\" />
 	</ItemGroup>
 </Project>

@@ -62,7 +62,12 @@ namespace PRN222_Final
                 options.Cookie.IsEssential = true;
             });
 
-            var app = builder.Build();
+
+
+			builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
+            builder.Services.AddScoped<IQuestionService, QuestionService>();
+
+			var app = builder.Build();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
