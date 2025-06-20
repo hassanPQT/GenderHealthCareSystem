@@ -7,6 +7,8 @@ using System.Linq;
 using System.Reflection.Metadata;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+
 
 namespace BussinessObject
 {
@@ -16,6 +18,19 @@ namespace BussinessObject
     }
     public class User
     {
+        public User()
+        {
+            TestBookings = new List<TestBooking>();
+            Blogs = new List<Blog>();
+            Feedbacks = new List<Feedback>();
+            MenstrualCycles = new List<MenstrualCycle>();
+            Appointments = new List<Appointment>();
+            ConsultingAppointments = new List<Appointment>();
+            HandledTestBookings = new List<TestBooking>();
+            QuestionsAsked = new List<Question>();
+            AnsweredQuestions = new List<Question>();
+        }
+
         [Key]
         public Guid UserId { get; set; }
 
@@ -24,7 +39,6 @@ namespace BussinessObject
 
         public string? FullName { get; set; }
         public string Password { get; set; }
-
         public bool? Gender { get; set; }
 
         [MaxLength(50)]
@@ -39,22 +53,17 @@ namespace BussinessObject
         public DateTime? Dob { get; set; }
 
         public string Degree { get; set; }
-
         public string Image { get; set; }
 
-
-		public bool IsDeleted { get; set; }
-
-
+        public bool IsDeleted { get; set; }
         public string Role { get; set; }
-
 
         [InverseProperty("User")]
         public ICollection<TestBooking> TestBookings { get; set; }
+
         public ICollection<Blog> Blogs { get; set; }
         public ICollection<Feedback> Feedbacks { get; set; }
         public ICollection<MenstrualCycle> MenstrualCycles { get; set; }
-
 
         [InverseProperty("User")]
         public ICollection<Appointment> Appointments { get; set; }
@@ -71,4 +80,5 @@ namespace BussinessObject
         [InverseProperty("Consultant")]
         public ICollection<Question> AnsweredQuestions { get; set; }
     }
+
 }
