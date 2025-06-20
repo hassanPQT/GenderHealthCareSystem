@@ -40,5 +40,11 @@ namespace Service.Services
         {
             _userRepositories.UpdateUser(user);
         }
+
+        public bool GetUserByEmail(string email)
+        {
+            var emailExists = _userRepositories.GetUserByEmail(email);
+            return emailExists;
+        }
     }
 }

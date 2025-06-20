@@ -90,4 +90,16 @@ public class UserRepositories : IUserRepositories
             throw new Exception(ex.Message);
         }
     }
+
+    public bool GetUserByEmail(string email)
+    {
+        try
+        {
+            return _context.Users.Any(u => u.Email == email && !u.IsDeleted);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(ex.Message);
+        }
+    }
 }

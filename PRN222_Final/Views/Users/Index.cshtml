@@ -186,7 +186,7 @@
 						<li class="menu-title">
 							<span>Main</span>
 						</li>
-						<li class="active">
+						<li>
 							<a href="index.html"><i class="fe fe-home"></i> <span>Dashboard</span></a>
 						</li>
 						<li>
@@ -198,8 +198,11 @@
 						<li>
 							<a href="doctor-list.html"><i class="fe fe-user-plus"></i> <span>Doctors</span></a>
 						</li>
+						<li class="active">
+							<a asp-controller="Users" asp-action="Index"><i class="fe fe-user"></i> <span>Patients</span></a>
+						</li>
 						<li>
-							<a href="patient-list.html"><i class="fe fe-user"></i> <span>Patients</span></a>
+							<a asp-controller="Services" asp-action="Index"><i class="fe fe-user"></i> <span>Services</span></a>
 						</li>
 						<li>
 							<a href="reviews.html"><i class="fe fe-star-o"></i> <span>Reviews</span></a>
@@ -297,6 +300,12 @@
 				<!-- Page Header -->
 				<div class="page-header">
 					<div class="row align-items-center">
+						<div class="col">
+							<h3 class="page-title">@ViewData["Title"]</h3>
+							<ul class="breadcrumb">
+								<li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index"> Return to Home Page</a></li>
+							</ul>
+						</div>
 						<div class="col-auto float-end ms-auto" style="margin: 30px">
 							<a asp-action="Create" class="btn btn-primary add-btn">
 								<i class="feather-plus-circle"></i> Add New User
@@ -404,6 +413,23 @@
 			</div>
 		</div>
 	</div>
+	<script src="~/admin-assets/assets/js/jquery-3.7.1.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+
+	<!-- Bootstrap Core JS -->
+	<script src="~/admin-assets/assets/js/bootstrap.bundle.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+
+	<!-- Slimscroll JS -->
+	<script src="~/admin-assets/assets/plugins/slimscroll/jquery.slimscroll.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+
+	<script src="~/admin-assets/assets/plugins/raphael/raphael.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+	<script src="~/admin-assets/assets/plugins/morris/morris.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+	<script src="~/admin-assets/assets/js/chart.morris.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+
+	<!-- Custom JS -->
+	<script src="~/admin-assets/assets/js/script.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+
+	<script src="../../../cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="f09f78301ed2c5bc9cde87aa-|49" defer></script>
+	<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"94fa908f396f9626","version":"2025.6.2","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"3ca157e612a14eccbb30cf6db6691c29","b":1}' crossorigin="anonymous"></script>
 </body>
 </html>
 

@@ -14,5 +14,6 @@ namespace Repository.IRepositories
         void AddUser(User user);
         void UpdateUser(User user);
         void DeleteUser(Guid userId);
+        bool GetUserByEmail(string email);
     }
 }

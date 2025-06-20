@@ -102,6 +102,20 @@ namespace PRN222_Final.Controllers
                 return NotFound();
             }
 
+            if(_userServices.GetUserByEmail(user.Email))
+            {
+                ModelState.AddModelError("Email", "Email already exists.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values.SelectMany(v => v.Errors);
+                foreach (var error in errors)
+                {
+                    Console.WriteLine(error.ErrorMessage);
+                }
+            }
+
             var existingUser = _userServices.GetUserById(user.UserId);
             if (existingUser == null)
             {

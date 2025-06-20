@@ -23,14 +23,16 @@ namespace BussinessObject
         public string Username { get; set; }
 
         public string FullName { get; set; }
+        [Required, MinLength(6), MaxLength(20), RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{6,20}$", ErrorMessage = "Password must be 6-20 characters long and contain at least one uppercase letter, one lowercase letter, and one digit.")]
         public string Password { get; set; }
 
         public bool Gender { get; set; }
 
         [MaxLength(50)]
+        [EmailAddress(ErrorMessage = "Invalid Email Address")]
         public string Email { get; set; }
 
-        [MaxLength(10)]
+        [MinLength(10), MaxLength(10), RegularExpression(@"^\d{10}$", ErrorMessage = "Phone number must be 10 digits long.")]
         public string? PhoneNumber { get; set; }
 
         [MaxLength(50)]

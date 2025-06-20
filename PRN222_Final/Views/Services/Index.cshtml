@@ -190,7 +190,7 @@
 						<li class="menu-title">
 							<span>Main</span>
 						</li>
-						<li class="active">
+						<li>
 							<a href="index.html"><i class="fe fe-home"></i> <span>Dashboard</span></a>
 						</li>
 						<li>
@@ -203,7 +203,10 @@
 							<a href="doctor-list.html"><i class="fe fe-user-plus"></i> <span>Doctors</span></a>
 						</li>
 						<li>
-							<a href="patient-list.html"><i class="fe fe-user"></i> <span>Patients</span></a>
+							<a asp-controller="Users" asp-action="Index"><i class="fe fe-user"></i> <span>Patients</span></a>
+						</li>
+						<li class="active">
+							<a asp-controller="Services" asp-action="Index"><i class="fe fe-user"></i> <span>Services</span></a>
 						</li>
 						<li>
 							<a href="reviews.html"><i class="fe fe-star-o"></i> <span>Reviews</span></a>
@@ -297,6 +300,7 @@
 		</div>
 		<!-- /Sidebar -->
 		<div class="page-wrapper">
+			<h2 class="text-center mt-4 mb-4">Service Information</h2>
 			<div class="content">
 				<!-- Page Header -->
 				<div class="page-header" style="padding-top: 30px">
@@ -343,7 +347,7 @@
 												<td>
 													<span class="service-description">
 														@(string.IsNullOrEmpty(service.Description) ? "—" :
-																									(service.Description.Length > 100 ? $"{service.Description.Substring(0, 97)}..." : service.Description))
+																										(service.Description.Length > 100 ? $"{service.Description.Substring(0, 97)}..." : service.Description))
 											</span>
 										</td>
 										<td>

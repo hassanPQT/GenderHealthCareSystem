@@ -50,6 +50,7 @@
 <body>
 	<div class="main-wrapper">
 		<!-- Header -->
+		<!-- Header -->
 		<div class="header">
 
 			<!-- Logo -->
@@ -180,13 +181,131 @@
 			<!-- /Header Right Menu -->
 
 		</div>
-		<main class="page-content" style="padding-top: 100px">
-			<div class="container">
-				<div class="row">
-					<div class="col-md-12">
+		<!-- /Header -->
+		<!-- Sidebar -->
+		<div class="sidebar" id="sidebar">
+			<div class="sidebar-inner slimscroll">
+				<div id="sidebar-menu" class="sidebar-menu">
+					<ul>
+						<li class="menu-title">
+							<span>Main</span>
+						</li>
+						<li>
+							<a href="index.html"><i class="fe fe-home"></i> <span>Dashboard</span></a>
+						</li>
+						<li>
+							<a href="appointment-list.html"><i class="fe fe-layout"></i> <span>Appointments</span></a>
+						</li>
+						<li>
+							<a href="specialities.html"><i class="fe fe-users"></i> <span>Specialities</span></a>
+						</li>
+						<li>
+							<a href="doctor-list.html"><i class="fe fe-user-plus"></i> <span>Doctors</span></a>
+						</li>
+						<li class="active">
+							<a asp-controller="Users" asp-action="Index"><i class="fe fe-user"></i> <span>Patients</span></a>
+						</li>
+						<li>
+							<a asp-controller="Services" asp-action="Index"><i class="fe fe-user"></i> <span>Services</span></a>
+						</li>
+						<li>
+							<a href="reviews.html"><i class="fe fe-star-o"></i> <span>Reviews</span></a>
+						</li>
+						<li>
+							<a href="transactions-list.html"><i class="fe fe-activity"></i> <span>Transactions</span></a>
+						</li>
+						<li>
+							<a href="settings.html"><i class="fe fe-vector"></i> <span>Settings</span></a>
+						</li>
+						<li class="submenu">
+							<a href="#"><i class="fe fe-document"></i> <span> Reports</span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="invoice-report.html">Invoice Reports</a></li>
+							</ul>
+						</li>
+						<li class="menu-title">
+							<span>Pages</span>
+						</li>
+						<li>
+							<a href="profile.html"><i class="fe fe-user-plus"></i> <span>Profile</span></a>
+						</li>
+						<li class="submenu">
+							<a href="#"><i class="fe fe-document"></i> <span> Authentication </span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="login.html"> Login </a></li>
+								<li><a href="register.html"> Register </a></li>
+								<li><a href="forgot-password.html"> Forgot Password </a></li>
+								<li><a href="lock-screen.html"> Lock Screen </a></li>
+							</ul>
+						</li>
+						<li class="submenu">
+							<a href="#"><i class="fe fe-warning"></i> <span> Error Pages </span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="error-404.html">404 Error </a></li>
+								<li><a href="error-500.html">500 Error </a></li>
+							</ul>
+						</li>
+						<li>
+							<a href="blank-page.html"><i class="fe fe-file"></i> <span>Blank Page</span></a>
+						</li>
+						<li class="menu-title">
+							<span>UI Interface</span>
+						</li>
+						<li>
+							<a href="components.html"><i class="fe fe-vector"></i> <span>Components</span></a>
+						</li>
+						<li class="submenu">
+							<a href="#"><i class="fe fe-layout"></i> <span> Forms </span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="form-basic-inputs.html">Basic Inputs </a></li>
+								<li><a href="form-input-groups.html">Input Groups </a></li>
+								<li><a href="form-horizontal.html">Horizontal Form </a></li>
+								<li><a href="form-vertical.html"> Vertical Form </a></li>
+								<li><a href="form-mask.html"> Form Mask </a></li>
+								<li><a href="form-validation.html"> Form Validation </a></li>
+							</ul>
+						</li>
+						<li class="submenu">
+							<a href="#"><i class="fe fe-table"></i> <span> Tables </span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="tables-basic.html">Basic Tables </a></li>
+								<li><a href="data-tables.html">Data Table </a></li>
+							</ul>
+						</li>
+						<li class="submenu">
+							<a href="javascript:void(0);"><i class="fe fe-code"></i> <span>Multi Level</span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li class="submenu">
+									<a href="javascript:void(0);"> <span>Level 1</span> <span class="menu-arrow"></span></a>
+									<ul style="display: none;">
+										<li><a href="javascript:void(0);"><span>Level 2</span></a></li>
+										<li class="submenu">
+											<a href="javascript:void(0);"> <span> Level 2</span> <span class="menu-arrow"></span></a>
+											<ul style="display: none;">
+												<li><a href="javascript:void(0);">Level 3</a></li>
+												<li><a href="javascript:void(0);">Level 3</a></li>
+											</ul>
+										</li>
+										<li><a href="javascript:void(0);"> <span>Level 2</span></a></li>
+									</ul>
+								</li>
+								<li>
+									<a href="javascript:void(0);"> <span>Level 1</span></a>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- /Sidebar -->
+		<div class="page-wrapper">
+			<h2 class="text-center mt-4 mb-4">Update User</h2>
+			<div class="content">
+				<div class="row justify-content-center">
+					<div class="col-sm-12 col-md-10 col-lg-8">
 						<div class="card">
 							<div class="card-body">
-								<h2 class="text-center">Edit User</h2>
 								<form asp-action="Edit" method="post">
 									<input asp-for="UserId" type="hidden" />
 									<div class="row">
@@ -237,29 +356,20 @@
 												<span asp-validation-for="Dob" class="text-danger"></span>
 											</div>
 											<div class="form-group">
-												<label asp-for="Degree"></label>
+												<label asp-for="Degree" class="form-label">Degree</label>
 												<input asp-for="Degree" class="form-control" />
 												<span asp-validation-for="Degree" class="text-danger"></span>
 											</div>
-											@* <div class="form-group">
-												<label asp-for="Image">Upload Profile Picture</label>
-												<input asp-for="Image" type="file" class="form-control" accept="image/*" />
-												<span asp-validation-for="Image" class="text-danger"></span>
-											</div> *@
 											<div class="form-group">
-												<label asp-for="Image"></label>
+												<label asp-for="Image" class="form-label">Image</label>
 												<input asp-for="Image" class="form-control" />
 												<span asp-validation-for="Image" class="text-danger"></span>
 											</div>
-											<div class="form-group">
-												<label asp-for="Role" hidden></label>
-												<input type="hidden" asp-for="Role" value="USER" />
-												<span asp-validation-for="Role" class="text-danger"></span>
-											</div>
+											<input type="hidden" asp-for="Role" value="USER" />
 										</div>
 									</div>
-									<div class="text-end">
-										<button type="submit" class="btn btn-primary">Submit</button>
+									<div class="text-end mt-3">
+										<button type="submit" class="btn btn-primary">Edit</button>
 										<a asp-action="Index" class="btn btn-secondary">Cancel</a>
 									</div>
 								</form>
@@ -268,7 +378,24 @@
 					</div>
 				</div>
 			</div>
-		</main>
+		</div>
 	</div>
+	<script src="~/admin-assets/assets/js/jquery-3.7.1.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+
+	<!-- Bootstrap Core JS -->
+	<script src="~/admin-assets/assets/js/bootstrap.bundle.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+
+	<!-- Slimscroll JS -->
+	<script src="~/admin-assets/assets/plugins/slimscroll/jquery.slimscroll.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+
+	<script src="~/admin-assets/assets/plugins/raphael/raphael.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+	<script src="~/admin-assets/assets/plugins/morris/morris.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+	<script src="~/admin-assets/assets/js/chart.morris.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+
+	<!-- Custom JS -->
+	<script src="~/admin-assets/assets/js/script.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+
+	<script src="../../../cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="f09f78301ed2c5bc9cde87aa-|49" defer></script>
+	<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"94fa908f396f9626","version":"2025.6.2","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"3ca157e612a14eccbb30cf6db6691c29","b":1}' crossorigin="anonymous"></script>
 </body>
 </html>
