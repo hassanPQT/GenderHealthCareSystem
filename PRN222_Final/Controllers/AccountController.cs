@@ -29,7 +29,7 @@ namespace PRN222_Final.Controllers
         public IActionResult Login()
         {
             // If user is already logged in, redirect to home
-            if (HttpContext.Session.GetString("UserEmail") != null)
+            if (Request.Cookies["UserEmail"] != null)
             {
                 return RedirectToAction("Index", "Home");
             }
@@ -37,7 +37,7 @@ namespace PRN222_Final.Controllers
         }
 
         [HttpPost]
-        public IActionResult Login(LoginModel model)
+        public async Task<IActionResult> Login(LoginModel model)
         {
             if (!ModelState.IsValid)
             {
@@ -52,21 +52,27 @@ namespace PRN222_Final.Controllers
 
             // Validate credentials
             if (model.Email == user.Email && model.Password == user.Password)
-            { 
-                // Set session
-                HttpContext.Session.SetString("UserEmail", model.Email);
-                HttpContext.Session.SetString("UserName", model.Email.Split('@')[0]); // Get username from email
-
-                // If remember me is checked, set cookie
-                if (model.RememberMe)
+            {
+                // Claims-based authentication
+                var claimsIdentity = new ClaimsIdentity(new[]
                 {
-                    var cookieOptions = new CookieOptions
-                    {
-                        Expires = DateTime.Now.AddDays(30),
-                        HttpOnly = true
-                    };
-                    Response.Cookies.Append("UserEmail", model.Email, cookieOptions);
-                }
+                    new Claim(ClaimTypes.Name, user.Username),
+                    new Claim(ClaimTypes.Email, user.Email),
+                    new Claim(ClaimTypes.Role, user.Role)
+                }, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                await HttpContext.SignInAsync(
+                    CookieAuthenticationDefaults.AuthenticationScheme,
+                    new ClaimsPrincipal(claimsIdentity));
+
+                var cookieOptions = new CookieOptions
+                {
+                    Expires = model.RememberMe ? DateTime.Now.AddDays(30) : DateTime.Now.AddHours(1),
+                    HttpOnly = true,
+                    IsEssential = true
+                };
+                Response.Cookies.Append("UserEmail", model.Email, cookieOptions);
+                Response.Cookies.Append("UserName", user.Username, cookieOptions);
 
                 return RedirectToAction("Index", "Home");
             }
@@ -90,7 +96,6 @@ namespace PRN222_Final.Controllers
                 return View(model);
             }
 
-            // Check if user already exists
             var existingUser = _context.Users.FirstOrDefault(u => u.Email == model.Email);
             if (existingUser != null)
             {
@@ -104,13 +109,12 @@ namespace PRN222_Final.Controllers
                 return View(model);
             }
 
-            // Create new user
             var user = new User
             {
                 Email = model.Email,
                 Username = model.Username,
                 FullName = model.FullName,
-                Password = model.Password, // In production, hash the password!
+                Password = model.Password,
                 Role = "User",
                 Image = "default-avatar.png",
                 Degree = "None",
@@ -120,8 +124,6 @@ namespace PRN222_Final.Controllers
             _context.Users.Add(user);
             await _context.SaveChangesAsync();
 
-            // Optionally, log the user in here
-
             return RedirectToAction("Login");
         }
 
@@ -129,6 +131,9 @@ namespace PRN222_Final.Controllers
         {
             HttpContext.Session.Clear();
             Response.Cookies.Delete("UserEmail");
+            Response.Cookies.Delete("UserName");
+            // Sign out from authentication
+            HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return RedirectToAction("Login");
         }
 
@@ -167,17 +172,15 @@ namespace PRN222_Final.Controllers
                     return RedirectToAction("Login");
                 }
 
-                // Check if user exists
                 var user = _context.Users.FirstOrDefault(u => u.Email == email);
                 if (user == null)
                 {
-                    // Create new user
                     user = new User
                     {
                         Email = email,
                         Username = email.Split('@')[0],
                         FullName = name,
-                        Password = Guid.NewGuid().ToString(), // Generate random password
+                        Password = Guid.NewGuid().ToString(),
                         Role = "User",
                         Image = picture ?? "default-avatar.png",
                         Degree = "None",
@@ -200,15 +203,20 @@ namespace PRN222_Final.Controllers
                     CookieAuthenticationDefaults.AuthenticationScheme,
                     new ClaimsPrincipal(claimsIdentity));
 
-                // Set session
-                HttpContext.Session.SetString("UserEmail", email);
-                HttpContext.Session.SetString("UserName", user.Username);
+                var cookieOptions = new CookieOptions
+                {
+                    Expires = DateTime.Now.AddDays(30),
+                    HttpOnly = true,
+                    IsEssential = true
+                };
+                Response.Cookies.Append("UserEmail", email, cookieOptions);
+                Response.Cookies.Append("UserName", user.Username, cookieOptions);
+
 
                 return RedirectToAction("Index", "Home");
             }
             catch (Exception ex)
             {
-                // Log the exception
                 return RedirectToAction("Login");
             }
         }

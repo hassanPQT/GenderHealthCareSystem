@@ -422,7 +422,11 @@
 							</a>
 						</li>
 						<li class="contact-item"><i class="isax isax-call"></i><span>Contact :</span>+1 315 369 5943</li>
-						@if (Context.Session.GetString("UserEmail") != null)
+						@{
+							var userEmail = Context.Request.Cookies["UserEmail"];
+							var userName = Context.Request.Cookies["UserName"];
+						}
+						@if (!string.IsNullOrEmpty(userEmail))
 						{
 							<li class="nav-item dropdown has-arrow">
 								<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
@@ -434,7 +438,7 @@
 											<img src="~/user-assets/assets/img/doctor-profiles/doc-profile-01.jpg" alt="User Image" class="avatar-img rounded-circle">
 										</div>
 										<div class="user-text">
-											<h6>@Context.Session.GetString("UserName")</h6>
+											<h6>@userName</h6>
 											<p class="text-muted mb-0">User</p>
 										</div>
 									</div>
@@ -444,11 +448,11 @@
 								</div>
 							</li>
 						}
-						else{
-
-						<li class="nav-item">
-							<a class="nav-link btn btn-primary header-login d-inline-flex align-items-center" href="/Account/Login"><i class="isax isax-user-octagon"></i>Login / Sign up </a>
-						</li>
+						else
+						{
+							<li class="nav-item">
+								<a class="nav-link btn btn-primary header-login d-inline-flex align-items-center" href="/Account/Login"><i class="isax isax-user-octagon"></i>Login / Sign up </a>
+							</li>
 						}
 					</ul>
 				</nav>
