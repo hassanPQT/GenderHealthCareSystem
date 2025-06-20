@@ -1,5 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Repository;
+using Repository.IRepositories;
+using Repository.Repositories;
+using Service.IServices;
+using Service.Services;
 using System;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
@@ -14,6 +18,9 @@ namespace PRN222_Final
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<IUserService, UserService>();
+
 
             builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
