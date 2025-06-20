@@ -1,0 +1,79 @@
+﻿@model BussinessObject.User
+
+@{
+    ViewData["Title"] = "Consultant Details";
+    Layout = null;
+}
+
+<div class="container my-4">
+    <h2 class="mb-4">Consultant Details</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold">Username</div>
+                <div class="col-sm-9">@Model.Username</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold">Full Name</div>
+                <div class="col-sm-9">@Model.FullName</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold">Password</div>
+                <div class="col-sm-9">@Model.Password</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold">Gender</div>
+                <div class="col-sm-9">
+                    @((Model.Gender ?? false) ? "Male" : "Female")
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold">Email</div>
+                <div class="col-sm-9">@Model.Email</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold">Phone Number</div>
+                <div class="col-sm-9">@Model.PhoneNumber</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold">Address</div>
+                <div class="col-sm-9">@Model.Address</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold">Date of Birth</div>
+                <div class="col-sm-9">@Model.Dob?.ToString("dd/MM/yyyy")</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold">Degree</div>
+                <div class="col-sm-9">@Model.Degree</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold">Image</div>
+                <div class="col-sm-9">
+                    @if (!string.IsNullOrEmpty(Model.Image))
+                    {
+                        <img src="@Model.Image" alt="Image" class="img-thumbnail" style="max-width: 150px;" />
+                    }
+                    else
+                    {
+                        <span>No image available</span>
+                    }
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold">Is Deleted</div>
+                <div class="col-sm-9">@Model.IsDeleted</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-3 fw-bold">Role</div>
+                <div class="col-sm-9">@Model.Role</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Edit" asp-route-id="@Model?.UserId" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Back to List</a>
+    </div>
+</div>
