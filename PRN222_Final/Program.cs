@@ -44,7 +44,7 @@ namespace PRN222_Final
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Services}/{action=Index}/{id?}");
+                pattern: "{controller=Users}/{action=Index}/{id?}");
 
             app.Run();
         }

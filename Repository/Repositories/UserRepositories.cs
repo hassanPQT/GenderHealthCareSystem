@@ -15,7 +15,6 @@ public class UserRepositories : IUserRepositories
     {
         try
         {
-            user.IsDeleted = false;
             _context.Users.Add(user);
             _context.SaveChanges();
         }
@@ -32,7 +31,7 @@ public class UserRepositories : IUserRepositories
             var user = GetUserById(userId);
             if (user != null)
             {
-                _context.Users.Remove(user);
+                user.IsDeleted = true;
                 _context.SaveChanges();
             }
         }
@@ -46,7 +45,7 @@ public class UserRepositories : IUserRepositories
     {
         try
         {
-            return _context.Users.ToList();
+            return _context.Users.Where(u => !u.IsDeleted && u.Role.Equals("USER")).ToList();
         }
         catch (Exception ex)
         {
@@ -58,7 +57,7 @@ public class UserRepositories : IUserRepositories
     {
         try
         {
-            var user = _context.Users.FirstOrDefault(u => u.UserId == userId);
+            var user = _context.Users.FirstOrDefault(u => u.UserId == userId && !u.IsDeleted && u.Role.Equals("USER"));
             if (user == null)
             {
                 throw new Exception("User not found");
@@ -75,13 +74,15 @@ public class UserRepositories : IUserRepositories
     {
         try
         {
-            var existingUser = GetUserById(user.UserId);
+            var existingUser = _context.Users.Find(user.UserId);
             if (existingUser == null)
             {
                 throw new Exception("User not found");
             }
 
-            _context.Entry(user).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+            // Update only the properties you want to change
+            _context.Entry(existingUser).CurrentValues.SetValues(user);
+
             _context.SaveChanges();
         }
         catch (Exception ex)

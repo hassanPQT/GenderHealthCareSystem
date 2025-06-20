@@ -1,89 +1,274 @@
 ﻿@model BussinessObject.User
 
 @{
-    ViewData["Title"] = "Edit";
+	Layout = null;
 }
 
-<h1>Edit</h1>
+<!DOCTYPE html>
+<html lang="en">
 
-<h4>User</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="UserId" />
-            <div class="form-group">
-                <label asp-for="Username" class="control-label"></label>
-                <input asp-for="Username" class="form-control" />
-                <span asp-validation-for="Username" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="FullName" class="control-label"></label>
-                <input asp-for="FullName" class="form-control" />
-                <span asp-validation-for="FullName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Password" class="control-label"></label>
-                <input asp-for="Password" class="form-control" />
-                <span asp-validation-for="Password" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Gender" class="control-label"></label>
-                <input asp-for="Gender" class="form-control" />
-                <span asp-validation-for="Gender" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Email" class="control-label"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PhoneNumber" class="control-label"></label>
-                <input asp-for="PhoneNumber" class="form-control" />
-                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Address" class="control-label"></label>
-                <input asp-for="Address" class="form-control" />
-                <span asp-validation-for="Address" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Dob" class="control-label"></label>
-                <input asp-for="Dob" class="form-control" />
-                <span asp-validation-for="Dob" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Degree" class="control-label"></label>
-                <input asp-for="Degree" class="form-control" />
-                <span asp-validation-for="Degree" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Image" class="control-label"></label>
-                <input asp-for="Image" class="form-control" />
-                <span asp-validation-for="Image" class="text-danger"></span>
-            </div>
-            <div class="form-group form-check">
-                <label class="form-check-label">
-                    <input class="form-check-input" asp-for="IsDeleted" /> @Html.DisplayNameFor(model => model.IsDeleted)
-                </label>
-            </div>
-            <div class="form-group">
-                <label asp-for="Role" class="control-label"></label>
-                <input asp-for="Role" class="form-control" />
-                <span asp-validation-for="Role" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
-</div>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta name="keywords" content="practo clone, doccure, doctor appointment, Practo clone html template, doctor booking template">
+	<meta name="author" content="Practo Clone HTML Template - Doctor Booking Template">
+	<meta property="og:url" content="https://doccure.dreamstechnologies.com/html/">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Doctors Appointment HTML Website Templates | Doccure">
+	<meta property="og:description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta property="og:image" content="~/admin-assets/assets/img/preview-banner.html">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="twitter:domain" content="https://doccure.dreamstechnologies.com/html/">
+	<meta property="twitter:url" content="https://doccure.dreamstechnologies.com/html/">
+	<meta name="twitter:title" content="Doctors Appointment HTML Website Templates | Doccure">
+	<meta name="twitter:description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta name="twitter:image" content="~/admin-assets/assets/img/preview-banner.html">
+	<title>User Management</title>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+	<!-- Favicon -->
+	<link rel="shortcut icon" type="image/x-icon" href="~/admin-assets/assets/img/favicon.png">
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="~/admin-assets/assets/css/bootstrap.min.css">
+
+	<!-- Fontawesome CSS -->
+	<link rel="stylesheet" href="~/admin-assets/assets/plugins/fontawesome/css/fontawesome.min.css">
+	<link rel="stylesheet" href="~/admin-assets/assets/plugins/fontawesome/css/all.min.css">
+
+	<!-- Feathericon CSS -->
+	<link rel="stylesheet" href="~/admin-assets/assets/css/feathericon.min.css">
+
+	<link rel="stylesheet" href="~/admin-assets/assets/plugins/morris/morris.css">
+
+	<!-- Main CSS -->
+	<link rel="stylesheet" href="~/admin-assets/assets/css/custom.css">
+
+	<link rel="stylesheet" href="~/user-assets/assets/css/feather.css">
+
+</head>
+<body>
+	<div class="main-wrapper">
+		<!-- Header -->
+		<div class="header">
+
+			<!-- Logo -->
+			<div class="header-left">
+				<a href="index.html" class="logo">
+					<img src="~/admin-assets/assets/img/logo.png" alt="Logo">
+				</a>
+				<a href="index.html" class="logo logo-small">
+					<img src="~/admin-assets/assets/img/logo-small.png" alt="Logo" width="30" height="30">
+				</a>
+			</div>
+			<!-- /Logo -->
+
+			<a href="javascript:void(0);" id="toggle_btn">
+				<i class="fe fe-text-align-left"></i>
+			</a>
+
+			<div class="top-nav-search">
+				<form>
+					<input type="text" class="form-control" placeholder="Search here">
+					<button class="btn" type="submit"><i class="fa fa-search"></i></button>
+				</form>
+			</div>
+
+			<!-- Mobile Menu Toggle -->
+			<a class="mobile_btn" id="mobile_btn">
+				<i class="fa fa-bars"></i>
+			</a>
+			<!-- /Mobile Menu Toggle -->
+			<!-- Header Right Menu -->
+			<ul class="nav user-menu">
+
+				<!-- Notifications -->
+				<li class="nav-item dropdown noti-dropdown">
+					<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
+						<i class="fe fe-bell"></i> <span class="badge rounded-pill">3</span>
+					</a>
+					<div class="dropdown-menu notifications">
+						<div class="topnav-dropdown-header">
+							<span class="notification-title">Notifications</span>
+							<a href="javascript:void(0)" class="clear-noti"> Clear All </a>
+						</div>
+						<div class="noti-content">
+							<ul class="notification-list">
+								<li class="notification-message">
+									<a href="#">
+										<div class="notify-block d-flex">
+											<span class="avatar avatar-sm flex-shrink-0">
+												<img class="avatar-img rounded-circle" alt="User Image" src="~/admin-assets/assets/img/doctors/doctor-thumb-01.jpg">
+											</span>
+											<div class="media-body flex-grow-1">
+												<p class="noti-details"><span class="noti-title">Dr. Ruby Perrin</span> Schedule <span class="noti-title">her appointment</span></p>
+												<p class="noti-time"><span class="notification-time">4 mins ago</span></p>
+											</div>
+										</div>
+									</a>
+								</li>
+								<li class="notification-message">
+									<a href="#">
+										<div class="notify-block d-flex">
+											<span class="avatar avatar-sm flex-shrink-0">
+												<img class="avatar-img rounded-circle" alt="User Image" src="~/admin-assets/assets/img/patients/patient1.jpg">
+											</span>
+											<div class="media-body flex-grow-1">
+												<p class="noti-details"><span class="noti-title">Charlene Reed</span> has booked her appointment to <span class="noti-title">Dr. Ruby Perrin</span></p>
+												<p class="noti-time"><span class="notification-time">6 mins ago</span></p>
+											</div>
+										</div>
+									</a>
+								</li>
+								<li class="notification-message">
+									<a href="#">
+										<div class="notify-block d-flex">
+											<span class="avatar avatar-sm flex-shrink-0">
+												<img class="avatar-img rounded-circle" alt="User Image" src="~/admin-assets/assets/img/patients/patient2.jpg">
+											</span>
+											<div class="media-body flex-grow-1">
+												<p class="noti-details"><span class="noti-title">Travis Trimble</span> sent a amount of $210 for his <span class="noti-title">appointment</span></p>
+												<p class="noti-time"><span class="notification-time">8 mins ago</span></p>
+											</div>
+										</div>
+									</a>
+								</li>
+								<li class="notification-message">
+									<a href="#">
+										<div class="notify-block d-flex">
+											<span class="avatar avatar-sm flex-shrink-0">
+												<img class="avatar-img rounded-circle" alt="User Image" src="~/admin-assets/assets/img/patients/patient3.jpg">
+											</span>
+											<div class="media-body flex-grow-1">
+												<p class="noti-details"><span class="noti-title">Carl Kelly</span> send a message <span class="noti-title"> to his doctor</span></p>
+												<p class="noti-time"><span class="notification-time">12 mins ago</span></p>
+											</div>
+										</div>
+									</a>
+								</li>
+							</ul>
+						</div>
+						<div class="topnav-dropdown-footer">
+							<a href="#">View all Notifications</a>
+						</div>
+					</div>
+				</li>
+				<!-- /Notifications -->
+				<!-- User Menu -->
+				<li class="nav-item dropdown has-arrow">
+					<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
+						<span class="user-img"><img class="rounded-circle" src="~/admin-assets/assets/img/profiles/avatar-01.jpg" width="31" alt="Ryan Taylor"></span>
+					</a>
+					<div class="dropdown-menu">
+						<div class="user-header">
+							<div class="avatar avatar-sm">
+								<img src="~/admin-assets/assets/img/profiles/avatar-01.jpg" alt="User Image" class="avatar-img rounded-circle">
+							</div>
+							<div class="user-text">
+								<h6>Ryan Taylor</h6>
+								<p class="text-muted mb-0">Administrator</p>
+							</div>
+						</div>
+						<a class="dropdown-item" href="profile.html">My Profile</a>
+						<a class="dropdown-item" href="settings.html">Settings</a>
+						<a class="dropdown-item" href="login.html">Logout</a>
+					</div>
+				</li>
+				<!-- /User Menu -->
+
+			</ul>
+			<!-- /Header Right Menu -->
+
+		</div>
+		<main class="page-content" style="padding-top: 100px">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="card">
+							<div class="card-body">
+								<h2 class="text-center">Edit User</h2>
+								<form asp-action="Edit" method="post">
+									<input asp-for="UserId" type="hidden" />
+									<div class="row">
+										<div class="col-md-6">
+											<div class="form-group">
+												<label asp-for="Username" class="form-label">Username</label>
+												<input asp-for="Username" class="form-control" placeholder="Enter username" />
+												<span asp-validation-for="Username" class="text-danger"></span>
+											</div>
+											<div class="form-group">
+												<label asp-for="FullName" class="form-label">Full Name</label>
+												<input asp-for="FullName" class="form-control" placeholder="Enter full name" />
+												<span asp-validation-for="FullName" class="text-danger"></span>
+											</div>
+											<div class="form-group">
+												<label asp-for="Password" class="form-label">Password</label>
+												<input asp-for="Password" type="password" class="form-control" placeholder="Enter password" />
+												<span asp-validation-for="Password" class="text-danger"></span>
+											</div>
+											<div class="form-group">
+												<label asp-for="Gender" class="form-label">Gender</label>
+												<select asp-for="Gender" class="form-control">
+													<option value="true">Male</option>
+													<option value="false">Female</option>
+												</select>
+												<span asp-validation-for="Gender" class="text-danger"></span>
+											</div>
+											<div class="form-group">
+												<label asp-for="Email" class="form-label">Email</label>
+												<input asp-for="Email" type="email" class="form-control" placeholder="Enter email" />
+												<span asp-validation-for="Email" class="text-danger"></span>
+											</div>
+										</div>
+										<div class="col-md-6">
+											<div class="form-group">
+												<label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+												<input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number" />
+												<span asp-validation-for="PhoneNumber" class="text-danger"></span>
+											</div>
+											<div class="form-group">
+												<label asp-for="Address" class="form-label">Address</label>
+												<input asp-for="Address" class="form-control" placeholder="Enter address" />
+												<span asp-validation-for="Address" class="text-danger"></span>
+											</div>
+											<div class="form-group">
+												<label asp-for="Dob" class="form-label">Date of Birth</label>
+												<input asp-for="Dob" type="date" class="form-control" />
+												<span asp-validation-for="Dob" class="text-danger"></span>
+											</div>
+											<div class="form-group">
+												<label asp-for="Degree"></label>
+												<input asp-for="Degree" class="form-control" />
+												<span asp-validation-for="Degree" class="text-danger"></span>
+											</div>
+											@* <div class="form-group">
+												<label asp-for="Image">Upload Profile Picture</label>
+												<input asp-for="Image" type="file" class="form-control" accept="image/*" />
+												<span asp-validation-for="Image" class="text-danger"></span>
+											</div> *@
+											<div class="form-group">
+												<label asp-for="Image"></label>
+												<input asp-for="Image" class="form-control" />
+												<span asp-validation-for="Image" class="text-danger"></span>
+											</div>
+											<div class="form-group">
+												<label asp-for="Role" hidden></label>
+												<input type="hidden" asp-for="Role" value="USER" />
+												<span asp-validation-for="Role" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+									<div class="text-end">
+										<button type="submit" class="btn btn-primary">Submit</button>
+										<a asp-action="Index" class="btn btn-secondary">Cancel</a>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

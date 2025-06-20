@@ -26,22 +26,22 @@ namespace PRN222_Final.Controllers
             return View(_userServices.GetAllUsers());
         }
 
-        // GET: Users/Details/5
-        public async Task<IActionResult> Details(Guid? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
+        //// GET: Users/Details/5
+        //public async Task<IActionResult> Details(Guid? id)
+        //{
+        //    if (id == null)
+        //    {
+        //        return NotFound();
+        //    }
 
-            var user = _userServices.GetUserById((Guid) id);
-            if (user == null)
-            {
-                return NotFound();
-            }
+        //    var user = _userServices.GetUserById((Guid) id);
+        //    if (user == null)
+        //    {
+        //        return NotFound();
+        //    }
 
-            return View(user);
-        }
+        //    return View(user);
+        //}
 
         // GET: Users/Create
         public IActionResult Create()
@@ -56,9 +56,18 @@ namespace PRN222_Final.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("UserId,Username,FullName,Password,Gender,Email,PhoneNumber,Address,Dob,Degree,Image,IsDeleted,Role")] User user)
         {
+            //if (!ModelState.IsValid)
+            //{
+            //    var errors = ModelState.Values.SelectMany(v => v.Errors);
+            //    foreach (var error in errors)
+            //    {
+            //        Console.WriteLine(error.ErrorMessage);
+            //    }
+            //}
             if (ModelState.IsValid)
             {
                 user.UserId = Guid.NewGuid();
+                user.IsDeleted = false;
                 _userServices.AddUser(user);
                 return RedirectToAction(nameof(Index));
             }
@@ -91,6 +100,12 @@ namespace PRN222_Final.Controllers
             if (id != user.UserId)
             {
                 return NotFound();
+            }
+
+            var existingUser = _userServices.GetUserById(user.UserId);
+            if (existingUser == null)
+            {
+                return NotFound(); // Ensure the user exists
             }
 
             if (ModelState.IsValid)

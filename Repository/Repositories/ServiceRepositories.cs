@@ -19,14 +19,14 @@ namespace Repository.Repositories
 
         public List<Service> GetServices()
         {
-            return _context.Services.ToList();
+            return _context.Services.Where(s => s.IsActive).ToList();
         }
 
         public Service GetServiceById(Guid serviceId)
         {
             try
             {
-                return _context.Services.FirstOrDefault(s => s.ServiceId == serviceId);
+                return _context.Services.FirstOrDefault(s => s.ServiceId == serviceId && s.IsActive);
             }
             catch (Exception ex)
             {

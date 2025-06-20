@@ -58,7 +58,9 @@ namespace PRN222_Final.Controllers
         {
             if (ModelState.IsValid)
             {
+
                 service.ServiceId = Guid.NewGuid();
+                service.IsActive = true;
                 _serviceServices.AddService(service);
                 return RedirectToAction(nameof(Index));
             }
@@ -93,10 +95,20 @@ namespace PRN222_Final.Controllers
                 return NotFound();
             }
 
+            //if (!ModelState.IsValid)
+            //{
+            //    foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+            //    {
+            //        ModelState.AddModelError(string.Empty, error.ErrorMessage);
+            //        Console.WriteLine(error.ErrorMessage);
+            //    }
+            //}
+
             if (ModelState.IsValid)
             {
                 try
                 {
+                    service.ServiceId = id;
                     _serviceServices.UpdateService(service);
                 }
                 catch (DbUpdateConcurrencyException)
