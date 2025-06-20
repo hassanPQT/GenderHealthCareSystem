@@ -20,10 +20,17 @@ namespace PRN222_Final
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IServiceRepositories, ServiceRepositories>();
+            builder.Services.AddScoped<IServiceServices, ServiceServices>();
+            builder.Services.AddScoped<IUserRepositories, UserRepositories>();
+            builder.Services.AddScoped<IUserServices, UserServices>();
 
 
             builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            
+
             
             // Add Authentication
             builder.Services.AddAuthentication(options =>
