@@ -104,7 +104,7 @@ namespace Repository
                         .WithMany(e => e.MedicalHistories)
                         .HasForeignKey(e => e.TestResultId)
                         .HasConstraintName("FK_Medical_TestResult");
-
+               
 
             });
 
@@ -133,7 +133,7 @@ namespace Repository
                         .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("FK_TestResult_TestBooking");
 
-
+              
 
             });
 
@@ -154,6 +154,8 @@ namespace Repository
                     .HasForeignKey(e => e.StaffId)
                     .OnDelete(DeleteBehavior.NoAction)
                     .HasConstraintName("FK_TestBooking_Staff");
+
+                
             });
 
             modelBuilder.Entity<Appointment>(entity =>
@@ -174,6 +176,7 @@ namespace Repository
                        .OnDelete(DeleteBehavior.NoAction)
                        .HasConstraintName("FK_Appointment_Consultant");
 
+                
             });
 
           
@@ -189,6 +192,8 @@ namespace Repository
                       .WithMany(u => u.Blogs)
                       .HasForeignKey(e => e.UserId)
                       .HasConstraintName("FK_Blog_User");
+
+                
             });
 
             modelBuilder.Entity<Feedback>(entity =>
@@ -206,6 +211,20 @@ namespace Repository
                       .WithOne(s => s.Feedback)
                        .HasForeignKey<Feedback>(e => e.TestBookingId);
 
+                entity.HasData(
+                    new Feedback
+                    {
+                        FeedbackId = Guid.Parse("99999999-9999-9999-9999-999999999999"),
+                        Title = "Great Service",
+                        Content = "The service was excellent!",
+                        Rating = 5,
+                        PublishDate = DateTime.Now.AddDays(-2),
+                        UserId = Guid.Parse("11111111-1111-1111-1111-111111111111"),
+                        TestBookingId = Guid.Parse("44444444-4444-4444-4444-444444444444"),
+                        IsActive = true
+                    }
+                );
+
             });
 
             modelBuilder.Entity<MenstrualCycle>(entity =>
@@ -219,6 +238,8 @@ namespace Repository
                       .WithMany(u => u.MenstrualCycles)
                       .HasForeignKey(e => e.UserId)
                       .HasConstraintName("FK_MenstrualCycle_User");
+
+                
             });
 
             modelBuilder.Entity<Question>(entity =>
@@ -240,6 +261,7 @@ namespace Repository
                       .HasForeignKey(e => e.ConsultantId)
                       .OnDelete(DeleteBehavior.NoAction)
                       .HasConstraintName("FK_Question_Consultant");
+                
             });
 
             modelBuilder.Entity<Payment>(entity =>

@@ -38,13 +38,16 @@ namespace BussinessObject
         public string Username { get; set; }
 
         public string? FullName { get; set; }
+        [Required, MinLength(6), MaxLength(20), RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{6,20}$", ErrorMessage = "Password must be 6-20 characters long and contain at least one uppercase letter, one lowercase letter, and one digit.")]
         public string Password { get; set; }
+
         public bool? Gender { get; set; }
 
         [MaxLength(50)]
+        [EmailAddress(ErrorMessage = "Invalid Email Address")]
         public string Email { get; set; }
 
-        [MaxLength(10)]
+        [MinLength(10), MaxLength(10), RegularExpression(@"^\d{10}$", ErrorMessage = "Phone number must be 10 digits long.")]
         public string? PhoneNumber { get; set; }
 
         [MaxLength(50)]
@@ -60,26 +63,25 @@ namespace BussinessObject
         public string Role { get; set; }
 
         [InverseProperty("User")]
-        public ICollection<TestBooking> TestBookings { get; set; }
-
-        public ICollection<Blog> Blogs { get; set; }
-        public ICollection<Feedback> Feedbacks { get; set; }
-        public ICollection<MenstrualCycle> MenstrualCycles { get; set; }
+        public ICollection<TestBooking>? TestBookings { get; set; }
+        public ICollection<Blog>? Blogs { get; set; }
+        public ICollection<Feedback>? Feedbacks { get; set; }
+        public ICollection<MenstrualCycle>? MenstrualCycles { get; set; }
 
         [InverseProperty("User")]
-        public ICollection<Appointment> Appointments { get; set; }
+        public ICollection<Appointment>? Appointments { get; set; }
 
         [InverseProperty("Consultant")]
-        public ICollection<Appointment> ConsultingAppointments { get; set; }
+        public ICollection<Appointment>? ConsultingAppointments { get; set; }
 
         [InverseProperty("Staff")]
-        public ICollection<TestBooking> HandledTestBookings { get; set; }
+        public ICollection<TestBooking>? HandledTestBookings { get; set; }
 
         [InverseProperty("User")]
-        public ICollection<Question> QuestionsAsked { get; set; }
+        public ICollection<Question>? QuestionsAsked { get; set; }
 
         [InverseProperty("Consultant")]
-        public ICollection<Question> AnsweredQuestions { get; set; }
+        public ICollection<Question>? AnsweredQuestions { get; set; }
     }
 
 }
