@@ -16,5 +16,7 @@ namespace Service.IServices
         Task AddConsultantAsync(User user);
         Task UpdateAsync(User user);
         Task DeleteAsync(Guid id);
-    }
+		Task<User?> GetUserByEmail(string email);
+
+	}
 }

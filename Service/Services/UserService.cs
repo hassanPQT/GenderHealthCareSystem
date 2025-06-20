@@ -36,5 +36,10 @@ namespace Service.Services
 
         public Task UpdateAsync(User user) => _repo.UpdateUserAsync(user);
         public Task DeleteAsync(Guid id) => _repo.DeleteUserAsync(id);
-    }
+
+		public async Task<User?> GetUserByEmail(string email)
+		{
+			return await _repo.GetUserByEmail(email);
+		}
+	}
 }
