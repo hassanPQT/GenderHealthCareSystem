@@ -1,0 +1,90 @@
+﻿@model IEnumerable<BussinessObject.User>
+
+@{
+    ViewData["Title"] = "Consultant Management";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-12">
+        <!-- Consultant List Card -->
+        <div class="card card-table">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="card-title mb-0">Consultant List</h4>
+                <a asp-action="CreateConsultant" class="btn btn-success">
+                    <i class="fe fe-plus-circle me-1"></i> Add New Consultant
+                </a>
+            </div>
+
+            <div class="card-body">
+                <!-- Search Form -->
+                <form method="get" class="mb-3">
+                    <div class="input-group w-50">
+                        <input type="text" name="search" class="form-control" placeholder="Search by name, email..." />
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fe fe-search"></i> Search
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Table -->
+                <div class="table-responsive">
+                    <table class="table table-hover table-center mb-0 text-center">
+                        <thead class="table-light">
+                            <tr>
+                                <th>@Html.DisplayNameFor(m => m.First().Username)</th>
+                                <th>@Html.DisplayNameFor(m => m.First().FullName)</th>
+                                <th>@Html.DisplayNameFor(m => m.First().Gender)</th>
+                                <th>@Html.DisplayNameFor(m => m.First().Email)</th>
+                                <th>@Html.DisplayNameFor(m => m.First().PhoneNumber)</th>
+                                <th>@Html.DisplayNameFor(m => m.First().Dob)</th>
+                                <th>@Html.DisplayNameFor(m => m.First().Degree)</th>
+                                <th>@Html.DisplayNameFor(m => m.First().Role)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (!Model.Any())
+                            {
+                                <tr>
+                                    <td colspan="9" class="text-muted">No consultants found.</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.Username</td>
+                                        <td>@item.FullName</td>
+                                        <td>@(item.Gender == true ? "Male" : "Female")</td>
+                                        <td>@item.Email</td>
+                                        <td>@item.PhoneNumber</td>
+                                        <td>@item.Dob?.ToString("dd/MM/yyyy")</td>
+                                        <td>@item.Degree</td>
+                                        <td>@item.Role</td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <a asp-action="Edit" asp-route-id="@item.UserId" class="btn btn-sm btn-warning">
+                                                    <i class="fe fe-edit"></i>
+                                                </a>
+                                                <a asp-action="Details" asp-route-id="@item.UserId" class="btn btn-sm btn-info">
+                                                    <i class="fe fe-eye"></i>
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.UserId" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete this consultant?');">
+                                                    <i class="fe fe-trash-2"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <!-- /Table -->
+            </div>
+        </div>
+        <!-- /Consultant List Card -->
+    </div>
+</div>

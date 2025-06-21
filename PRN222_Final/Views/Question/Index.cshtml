@@ -1,0 +1,170 @@
+﻿@model PRN222_Final.Models.CreateQuestionDTO
+@{
+	Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from doccure.dreamstechnologies.com/html/template/booking.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:58:07 GMT -->
+<head>
+
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta name="keywords" content="practo clone, doccure, doctor appointment, Practo clone html template, doctor booking template">
+	<meta name="author" content="Practo Clone HTML Template - Doctor Booking Template">
+	<meta property="og:url" content="https://doccure.dreamstechnologies.com/html/">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Doctors Appointment HTML Website Templates | Doccure">
+	<meta property="og:description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta property="og:image" content="~/user-assets/assets/img/preview-banner.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="twitter:domain" content="https://doccure.dreamstechnologies.com/html/">
+	<meta property="twitter:url" content="https://doccure.dreamstechnologies.com/html/">
+	<meta name="twitter:title" content="Doctors Appointment HTML Website Templates | Doccure">
+	<meta name="twitter:description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta name="twitter:image" content="~/user-assets/assets/img/preview-banner.jpg">
+	<title>Doccure</title>
+
+	<!-- Favicon -->
+	<link rel="shortcut icon" href="~/user-assets/assets/img/favicon.png" type="image/x-icon">
+
+	<!-- Apple Touch Icon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="~/user-assets/assets/img/apple-touch-icon.png">
+
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/bootstrap.min.css">
+
+	<!-- Fontawesome CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/fontawesome.min.css">
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/all.min.css">
+
+	<!-- Iconsax CSS-->
+	<link rel="stylesheet" href="~/user-assets/assets/css/iconsax.css">
+
+	<!-- Feathericon CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/feather.css">
+
+	<!-- Datetimepicker CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/bootstrap-datetimepicker.min.css">
+
+	<!-- select CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/select2/css/select2.min.css">
+
+	<!-- Main CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/custom.css">
+
+</head>
+<body>
+
+	<!-- Main Wrapper -->
+	<div class="main-wrapper">
+
+		<!-- Header -->
+		<header class="header header-custom header-fixed inner-header relative">
+			<div class="container">
+				<nav class="navbar navbar-expand-lg header-nav">
+					<div class="navbar-header">
+						<a id="mobile_btn" href="javascript:void(0);">
+							<span class="bar-icon">
+								<span></span>
+								<span></span>
+								<span></span>
+							</span>
+						</a>
+						<a href="index.html" class="navbar-brand logo">
+							<img src="~/user-assets/assets/img/logo.svg" class="img-fluid" alt="Logo">
+						</a>
+					</div>
+				</nav>
+			</div>
+		</header>
+		<!-- /Header -->
+		<!-- Terms -->
+		<div class="doctor-content">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-10 mx-auto">
+						
+						<div class="booking-widget multistep-form mb-5">
+							<form asp-action="Create" asp-controller="Question" method="post">
+								<fieldset id="first">
+									<div class="card booking-card mb-0">
+										<div class="card-body booking-body">
+											<div class="card mb-0">
+												<div class="card-body pb-1">
+													<div class="row">
+														<div class="col-lg-4 col-md-6">
+															<div class="mb-3">
+																<label class="form-label">Title</label>
+																<input asp-for="Title" type="text" class="form-control">
+															</div>
+														</div>
+
+														<div class="col-lg-12">
+															<div class="mb-3">
+																<label class="form-label">Content</label>
+																<textarea asp-for="Content" class="form-control" rows="3"></textarea>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="card-footer">
+											<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+												 @* <a href="javascript:void(0);" class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill">
+												 	Send Question
+												 	<i class="isax isax-arrow-right-3 ms-1"></i>
+												 </a> *@
+												<button type="submit" class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill">
+													Send Question
+													<i class="isax isax-arrow-right-3 ms-1"></i>
+													</button>
+											</div>
+										</div>
+									</div>
+								</fieldset>
+							</form>
+							
+						</div>
+						<div class="text-center">
+							<p class="mb-0">Copyright © 2025. All Rights Reserved, Doccure</p>
+						</div>
+					</div>
+				</div>
+
+
+			</div>
+		</div>
+		<!-- /Terms -->
+		<!-- Cursor -->
+		<div class="mouse-cursor cursor-outer"></div>
+		<div class="mouse-cursor cursor-inner"></div>
+		<!-- /Cursor -->
+
+	</div>
+	<!-- /Main Wrapper -->
+	<!-- jQuery -->
+	<script src="~/user-assets/assets/js/jquery-3.7.1.min.js" ></script>
+
+	<!-- Bootstrap Bundle JS -->
+	<script src="~/user-assets/assets/js/bootstrap.bundle.min.js" ></script>
+
+	<!-- Feather Icon JS -->
+	<script src="~/user-assets/assets/js/feather.min.js" ></script>
+
+	<!-- Datetimepicker JS -->
+	<script src="~/user-assets/assets/js/moment.min.js" ></script>
+	<script src="~/user-assets/assets/js/bootstrap-datetimepicker.min.js"></script>
+
+	<!-- select JS -->
+	<script src="~/user-assets/assets/plugins/select2/js/select2.min.js" ></script>
+
+	<!-- Custom JS -->
+	<script src="~/user-assets/assets/js/script.js" ></script>
+
+</body>
+
+<!-- Mirrored from doccure.dreamstechnologies.com/html/template/booking.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:58:09 GMT -->
+</html>

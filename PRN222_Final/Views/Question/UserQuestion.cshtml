@@ -1,0 +1,188 @@
+﻿@using BussinessObject
+@model PRN222_Final.Models.UpdateQuestionDTO
+@{
+	Layout = "~/Views/Shared/User_Dashboard_Share.cshtml";
+	var list = ViewBag.Questions as List<Question>;
+}
+
+<div class="col-lg-8 col-xl-9">
+
+		
+			<div class="dashboard-card flex-fill">
+				<div class="dashboard-card-head">
+					<div class="header-title">
+						<h5>Question</h5>
+					</div>
+					<div class="card-view-link">
+						<div class="owl-nav slide-nav text-end nav-control"></div>
+					</div>
+				</div>
+				<div class="dashboard-card-body">
+					<div class="apponiment-dates">
+				@foreach (var item in list)
+				{
+					<div class="appointment-dash-card">
+						<div class="doctor-info-profile">
+							<div class="doctor-name-info d-flex justify-content-between align-items-center mb-2">
+								<h5 class="mb-0" style="font-weight:600;">@item.Tittle</h5>
+								@if(item.Status == Question.Statuss.OPEN.ToString())
+								{
+									<span class="question-status" style="font-weight:500;color:yellow;">@item.Status</span>
+								}else if(item.Status == Question.Statuss.ANSWERED.ToString())
+								{
+									<span class="question-status" style="font-weight:500;color:green;">@item.Status</span>
+								}else{
+									<span class="question-status" style="font-weight:500;color:red;">@item.Status</span>
+								}
+							</div>
+						</div>
+						<div class="date-time mb-3">
+							<textarea class="form-control" rows="3" readonly>@item.Content</textarea>
+						</div>
+						@if(item.Status == Question.Statuss.OPEN.ToString())
+						{
+							<div class="card-btns gap-3">
+								<div class="card-btns gap-3">
+									<a class="btn btn-md btn-success rounded-pill update-btn"
+									   data-bs-toggle="modal"
+									   data-bs-target="#update_question"
+									   data-questionId ="@item.QuestionId"
+									   data-title-update="@item.Tittle"
+									   data-content-update="@item.Content">
+										<i class="fe fe-pencil"></i>Update Question
+									</a>
+
+								</div>
+								<form id="cancel-form-@item.QuestionId"
+									  action="@Url.Action("CancelQuestion", "Question")"
+									  method="post" style="display:none;">
+									<input type="hidden" name="questionId" value="@item.QuestionId" />
+								</form>
+
+								<a href="#"
+								   class="btn btn-md btn-primary-gradient rounded-pill cancel-btn"
+								   data-form-id="cancel-form-@item.QuestionId">
+									Cancel
+								</a>
+							</div>
+						}else if(item.Status == Question.Statuss.ANSWERED.ToString())
+						{
+							<div class="card-btns gap-3">
+								<a class="btn btn-md btn-success rounded-pill detail-btn"
+								   data-bs-toggle="modal"
+								   data-bs-target="#detail_question"
+								   data-title="@item.Tittle"
+								   data-content="@item.Content"
+								   data-answer="@item.Answer">
+									<i class="fe fe-pencil"></i> See Answer
+								</a>
+
+							</div>
+						}
+					</div>
+				}
+			</div>
+				</div>
+
+			</div>
+
+		</div>
+<div class="modal fade" id="update_question" aria-hidden="true" role="dialog">
+	<div class="modal-dialog modal-dialog-centered" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Update Question</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<form asp-action="UpdateQuestion" asp-controller="Question" method="post">
+			<div class="modal-body">
+				<input type="hidden" asp-for="QuestionId" id="modal-question-id" name="QuestionId" />
+				<div class="mb-3">
+					<label for="modal-question-title" class="form-label">Title</label>
+					<input asp-for="Title" type="text" id="modal-question-title-update" name="Title" class="form-control" required />
+				</div>
+				<div class="mb-3">
+					<label for="modal-question-content" class="form-label">Content</label>
+					<input type="text" asp-for="Content" id="modal-question-content-update" name="Content" class="form-control" required />
+				</div>
+				<button type="submit" class="btn btn-primary w-100"> Update</button>
+			</div>
+			</form>
+		</div>
+	</div>
+</div>
+<div class="modal fade" id="detail_question" aria-hidden="true" role="dialog">
+	<div class="modal-dialog modal-dialog-centered" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Detail Question</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<div class="mb-3">
+					<label for="modal-question-title" class="form-label">Title</label>
+					<input type="text" id="modal-question-title" name="Title" class="form-control" readonly />
+				</div>
+				<div class="mb-3">
+					<label for="modal-question-content" class="form-label">Content</label>
+					<input type="text" id="modal-question-content-answer" name="Content" class="form-control" readonly />
+				</div>
+				<div class="mb-3">
+					<label for="modal-question-answer" class="form-label">Answer</label>
+					<textarea class="form-control" rows="3" id="modal-question-answer" readonly></textarea>
+				</div>
+				<button type="button" class="btn btn-primary w-100" data-bs-dismiss="modal">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	document.addEventListener("DOMContentLoaded", function () {
+		const detailButtons = document.querySelectorAll(".detail-btn");
+
+		detailButtons.forEach(function (button) {
+			button.addEventListener("click", function () {
+				// Lấy dữ liệu từ attribute
+				const title = button.getAttribute("data-title");
+				const content = button.getAttribute("data-content");
+				const answer = button.getAttribute("data-answer");
+
+				// Đặt dữ liệu vào modal
+				document.getElementById("modal-question-title").value = title;
+				document.getElementById("modal-question-content-answer").value = content;
+				document.getElementById("modal-question-answer").value = answer;
+			});
+		});
+	});
+
+	document.addEventListener("DOMContentLoaded", function () {
+		const updateButtons = document.querySelectorAll(".update-btn");
+
+		updateButtons.forEach(function (button) {
+			button.addEventListener("click", function () {
+				// Lấy dữ liệu từ attribute
+				const questionId = button.getAttribute("data-questionId");
+				const title = button.getAttribute("data-title-update");
+				const content = button.getAttribute("data-content-update");
+
+				// Đặt dữ liệu vào modal
+				document.getElementById("modal-question-id").value = questionId;
+				document.getElementById("modal-question-title-update").value = title;
+				document.getElementById("modal-question-content-update").value = content;
+			});
+		});
+	});		
+	document.addEventListener("DOMContentLoaded", function () {
+		const cancelButtons = document.querySelectorAll(".cancel-btn");
+		cancelButtons.forEach(function (button) {
+			button.addEventListener("click", function (e) {
+				e.preventDefault();
+				const formId = button.getAttribute("data-form-id");
+				if (confirm("Bạn có chắc chắn muốn hủy câu hỏi này không?")) {
+					document.getElementById(formId).submit();
+				}
+			});
+		});
+	});
+</script>

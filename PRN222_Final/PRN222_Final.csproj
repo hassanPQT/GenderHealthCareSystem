@@ -7,16 +7,32 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="wwwroot\Models\ErrorViewModel.cs" />
+    <Content Include="Models\AnswerQuestionDTO.cs" />
+    <Content Include="Models\CreateQuestionDTO.cs" />
+    <Content Include="Models\ErrorViewModel.cs" />
+    <Content Include="Models\LoginModel.cs" />
+    <Content Include="Models\RegisterModel.cs" />
+    <Content Include="Models\UpdateQuestionDTO.cs" />
+    <Content Include="Models\ViewModels.cs" />
   </ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.16">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.11">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
 		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="8.0.17" />
 	</ItemGroup>
 	<ItemGroup>
+	  <ProjectReference Include="..\Repository\Repository.csproj" />
 	  <ProjectReference Include="..\Service\Service.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="wwwroot\static_web\" />
 	</ItemGroup>
 </Project>

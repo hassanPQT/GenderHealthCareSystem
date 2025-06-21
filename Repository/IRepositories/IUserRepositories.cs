@@ -9,7 +9,12 @@ namespace Repository.IRepositories
 {
     public interface IUserRepositories
     {
-        Task<User?> FindAccountById(Guid userId);
-        Task<User?> UpdateAccount(User user);
-	}
+        List<User> GetAllUsers();
+        User GetUserById(Guid userId);
+        void AddUser(User user);
+        void UpdateUser(User user);
+        void DeleteUser(Guid userId);
+        bool GetUserByEmail(string email);
+        
+    }
 }

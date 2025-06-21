@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PRN222_Final.Model;
 using Service.IServices;
+using System.Security.Claims;
 
 namespace PRN222_Final.Controllers
 {
@@ -47,15 +48,15 @@ namespace PRN222_Final.Controllers
 		[HttpPost]
 		public async Task<IActionResult> Create(BlogCreateModel model)
 		{
-			if (!ModelState.IsValid)
+
+			var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+			if (userIdClaim == null)
 			{
-				var errors = ModelState.Values.SelectMany(v => v.Errors);
-				foreach (var error in errors)
-				{
-					Console.WriteLine(error.ErrorMessage); // Hoặc log ra file
-				}
+				ModelState.AddModelError("", "You must be logged in to post a blog.");
 				return View(model);
 			}
+
+			var userId = Guid.Parse(userIdClaim.Value);
 
 			var blog = new Blog
 			{
@@ -63,8 +64,7 @@ namespace PRN222_Final.Controllers
 				Tittle = model.Tittle,
 				Content = model.Content,
 				PublistDate = DateTime.Now,
-				//UserId = GetCurrentUserId(), // Nếu có login
-				UserId = new Guid("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+				UserId = userId,
 				IsActive = true,
 			};
 
