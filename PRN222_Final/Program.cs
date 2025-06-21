@@ -26,7 +26,11 @@ namespace PRN222_Final
             builder.Services.AddScoped<IUserServices, UserServices>();
 
 
-            builder.Services.AddDbContext<AppDbContext>(options =>
+			builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IBlogService, BlogService>();
+			builder.Services.AddScoped<IUserRepositories, UserRepositories>();
+            builder.Services.AddScoped<IBlogRespository, BlogRespository>();
+			builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             
@@ -69,8 +73,10 @@ namespace PRN222_Final
 
 			var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
-            if (!app.Environment.IsDevelopment())
+
+			
+			// Configure the HTTP request pipeline.
+			if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
@@ -89,8 +95,7 @@ namespace PRN222_Final
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
-
-            app.Run();
+			app.Run();
         }
     }
 }

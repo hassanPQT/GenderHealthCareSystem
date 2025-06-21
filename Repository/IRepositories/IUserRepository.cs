@@ -14,5 +14,7 @@ namespace Repository.IRepositories
         Task DeleteUserAsync(Guid id);
 
         Task<User?> GetUserByEmail(string email);
-    }
+		Task<User?> FindAccountById(Guid userId);
+		Task<User?> UpdateAccount(User user);
+	}
 }

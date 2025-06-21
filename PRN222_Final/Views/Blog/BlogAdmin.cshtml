@@ -1,0 +1,486 @@
+﻿@model IEnumerable<PRN222_Final.Model.BlogModel>
+@{
+	Layout = null;
+	ViewBag.Title = "BlogAdmin";
+	int currentPage = ViewBag.CurrentPage;
+	int totalPages = ViewBag.TotalPages;
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from doccure.dreamstechnologies.com/html/template/admin/settings.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:37:55 GMT -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta name="keywords" content="practo clone, doccure, doctor appointment, Practo clone html template, doctor booking template">
+	<meta name="author" content="Practo Clone HTML Template - Doctor Booking Template">
+	<meta property="og:url" content="https://doccure.dreamstechnologies.com/html/">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Doctors Appointment HTML Website Templates | Doccure">
+	<meta property="og:description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta property="og:image" content="~/admin-assets/assets/img/preview-banner.html">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="twitter:domain" content="https://doccure.dreamstechnologies.com/html/">
+	<meta property="twitter:url" content="https://doccure.dreamstechnologies.com/html/">
+	<meta name="twitter:title" content="Doctors Appointment HTML Website Templates | Doccure">
+	<meta name="twitter:description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta name="twitter:image" content="~/admin-assets/assets/img/preview-banner.html">
+	<title>Doccure - Blog Page</title>
+
+	<!-- Favicon -->
+	<link rel="shortcut icon" type="image/x-icon" href="~/admin-assets/assets/img/favicon.png">
+
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="~/admin-assets/assets/css/bootstrap.min.css">
+
+	<!-- Fontawesome CSS -->
+	<link rel="stylesheet" href="~/admin-assets/assets/plugins/fontawesome/css/fontawesome.min.css">
+	<link rel="stylesheet" href="~/admin-assets/assets/plugins/fontawesome/css/all.min.css">
+
+	<!-- Feathericon CSS -->
+	<link rel="stylesheet" href="~/admin-assets/assets/css/feathericon.min.css">
+
+	<!-- Main CSS -->
+	<link rel="stylesheet" href="~/admin-assets/assets/css/custom.css">
+
+	<!-- Favicon -->
+	<link rel="shortcut icon" href="~/user-assets/assets/img/favicon.png" type="image/x-icon">
+
+	<!-- Apple Touch Icon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="~/user-assets/assets/img/apple-touch-icon.png">
+
+	<!-- Theme Settings Js -->
+	<script src="~/user-assets/assets/js/theme-script.js" type="4c6f0a20b4bd2e08437047e3-text/javascript"></script>
+	<script src="~/user-assets/assets/js/theme-script.js" type="0fc4cc339f5e69497dcfdbbe-text/javascript"></script>
+
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/bootstrap.min.css">
+
+	<!-- Fontawesome CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/fontawesome.min.css">
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/all.min.css">
+
+	<!-- Iconsax CSS-->
+	<link rel="stylesheet" href="~/user-assets/assets/css/iconsax.css">
+
+	<!-- Feathericon CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/feather.css">
+
+	<!-- Main CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/custom.css">
+	<!-- Owl carousel CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/owl.carousel.min.css">
+
+	<!-- select CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/select2/css/select2.min.css">
+
+	<!-- Animation CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/aos.css">
+	<style>
+
+	dropdown-menu {
+	background-color: white !important;
+	color: black !important;
+	border: 1px solid #ccc;
+	}
+
+	.dropdown-menu .dropdown-item {
+	color: #000 !important;
+	background-color: transparent !important;
+	}
+
+	.dropdown-menu .dropdown-item:hover {
+	background-color: #f0f0f0 !important;
+	color: #000 !important;
+	}
+	</style>
+</head>
+<body>
+
+	<!-- Main Wrapper -->
+	<div class="main-wrapper">
+
+		<!-- Header -->
+		<div class="header">
+
+			<!-- Logo -->
+			<div class="header-left">
+				<a href="index.html" class="logo">
+					<img src="~/admin-assets/assets/img/logo.png" alt="Logo">
+				</a>
+				<a href="index.html" class="logo logo-small">
+					<img src="~/admin-assets/assets/img/logo-small.png" alt="Logo" width="30" height="30">
+				</a>
+			</div>
+			<!-- /Logo -->
+
+			<a href="javascript:void(0);" id="toggle_btn">
+				<i class="fe fe-text-align-left"></i>
+			</a>
+
+			<div class="top-nav-search">
+				<form>
+					<input type="text" class="form-control" placeholder="Search here">
+					<button class="btn" type="submit"><i class="fa fa-search"></i></button>
+				</form>
+			</div>
+
+			<!-- Mobile Menu Toggle -->
+			<a class="mobile_btn" id="mobile_btn">
+				<i class="fa fa-bars"></i>
+			</a>
+			<!-- /Mobile Menu Toggle -->
+			<!-- Header Right Menu -->
+			<ul class="nav user-menu">
+
+				<!-- Notifications -->
+				<li class="nav-item dropdown noti-dropdown">
+					<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
+						<i class="fas fa-bell"></i>
+					</a>
+					<div class="dropdown-menu notifications">
+						<div class="topnav-dropdown-header">
+							<span class="notification-title">Notifications</span>
+							<a href="javascript:void(0)" class="clear-noti"> Clear All </a>
+						</div>
+						<div class="noti-content">
+							<ul class="notification-list">
+								<li class="notification-message">
+									<a href="#">
+										<div class="notify-block d-flex">
+											<span class="avatar avatar-sm flex-shrink-0">
+												<img class="avatar-img rounded-circle" alt="User Image" src="~/admin-assets/assets/img/doctors/doctor-thumb-01.jpg">
+											</span>
+											<div class="media-body flex-grow-1">
+												<p class="noti-details"><span class="noti-title">Dr. Ruby Perrin</span> Schedule <span class="noti-title">her appointment</span></p>
+												<p class="noti-time"><span class="notification-time">4 mins ago</span></p>
+											</div>
+										</div>
+									</a>
+								</li>
+								<!-- Add more notifications here if needed -->
+							</ul>
+						</div>
+						<div class="topnav-dropdown-footer">
+							<a href="#">View all Notifications</a>
+						</div>
+					</div>
+				</li>
+				<!-- /Notifications -->
+				<!-- Dark/Light Toggle -->
+				<li class="header-theme me-1">
+					<a href="javascript:void(0);" id="dark-mode-toggle" class="theme-toggle">
+						<i class="isax isax-sun-1"></i>
+					</a>
+					<a href="javascript:void(0);" id="light-mode-toggle" class="theme-toggle activate">
+						<i class="isax isax-moon"></i>
+					</a>
+				</li>
+
+				<!-- User Menu -->
+				@{
+					var userEmail = Context.Request.Cookies["UserEmail"];
+					var userName = Context.Request.Cookies["UserName"];
+				}
+
+				@if (!string.IsNullOrEmpty(userEmail))
+				{
+					<li class="nav-item dropdown has-arrow">
+						<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
+							<span class="user-img">
+								<img class="rounded-circle" src="~/user-assets/assets/img/doctor-profiles/doc-profile-01.jpg" width="31" alt="User">
+							</span>
+						</a>
+						<div class="dropdown-menu">
+							<div class="user-header">
+								<div class="avatar avatar-sm">
+									<img src="~/user-assets/assets/img/doctor-profiles/doc-profile-01.jpg" alt="User Image" class="avatar-img rounded-circle">
+								</div>
+								<div class="user-text">
+									<h6>@userName</h6>
+									<p class="text-muted mb-0">User</p>
+								</div>
+							</div>
+							<a class="dropdown-item" href="/Account/Profile">My Profile</a>
+							<a class="dropdown-item" href="/Account/Settings">Settings</a>
+							<a class="dropdown-item" href="/Account/Logout">Logout</a>
+						</div>
+					</li>
+				}
+				else
+				{
+					<li class="nav-item">
+						<a class="nav-link btn btn-primary header-login d-inline-flex align-items-center" href="/Account/Login">
+							<i class="isax isax-user-octagon"></i> Login / Sign up
+						</a>
+					</li>
+				}
+				<!-- /User Menu -->
+
+			</ul>
+			<!-- /Header Right Menu -->
+
+		</div>
+		<!-- /Header -->
+		<!-- Sidebar -->
+		<div class="sidebar" id="sidebar">
+			<div class="sidebar-inner slimscroll">
+				<div id="sidebar-menu" class="sidebar-menu">
+					<ul>
+						<li class="menu-title">
+							<span>Main</span>
+						</li>
+						<li>
+							<a href="index.html"><i class="fe fe-home"></i> <span>Dashboard</span></a>
+						</li>
+						<li>
+							<a href="appointment-list.html"><i class="fe fe-layout"></i> <span>Appointments</span></a>
+						</li>
+						<li>
+							<a href="specialities.html"><i class="fe fe-users"></i> <span>Specialities</span></a>
+						</li>
+						<li>
+							<a href="doctor-list.html"><i class="fe fe-user-plus"></i> <span>Doctors</span></a>
+						</li>
+						<li>
+							<a href="patient-list.html"><i class="fe fe-user"></i> <span>Patients</span></a>
+						</li>
+						<li class="active">
+							<a asp-controller="Blog" asp-action="BlogAdmin">
+								<i class="fe fe-vector"></i> <span>Blogs</span>
+							</a>
+						</li>
+						<li>
+							<a href="reviews.html"><i class="fe fe-star-o"></i> <span>Reviews</span></a>
+						</li>
+						<li>
+							<a href="transactions-list.html"><i class="fe fe-activity"></i> <span>Transactions</span></a>
+						</li>
+						<li>
+							<a href="settings.html"><i class="fe fe-vector"></i> <span>Settings</span></a>
+						</li>
+						<li class="submenu">
+							<a href="#"><i class="fe fe-document"></i> <span> Reports</span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="invoice-report.html">Invoice Reports</a></li>
+							</ul>
+						</li>
+						<li class="menu-title">
+							<span>Pages</span>
+						</li>
+						<li>
+							<a href="profile.html"><i class="fe fe-user-plus"></i> <span>Profile</span></a>
+						</li>
+						<li class="submenu">
+							<a href="#"><i class="fe fe-document"></i> <span> Authentication </span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="login.html"> Login </a></li>
+								<li><a href="register.html"> Register </a></li>
+								<li><a href="forgot-password.html"> Forgot Password </a></li>
+								<li><a href="lock-screen.html"> Lock Screen </a></li>
+							</ul>
+						</li>
+						<li class="submenu">
+							<a href="#"><i class="fe fe-warning"></i> <span> Error Pages </span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="error-404.html">404 Error </a></li>
+								<li><a href="error-500.html">500 Error </a></li>
+							</ul>
+						</li>
+						<li>
+							<a href="blank-page.html"><i class="fe fe-file"></i> <span>Blank Page</span></a>
+						</li>
+						<li class="menu-title">
+							<span>UI Interface</span>
+						</li>
+						<li>
+							<a href="components.html"><i class="fe fe-vector"></i> <span>Components</span></a>
+						</li>
+						<li class="submenu">
+							<a href="#"><i class="fe fe-layout"></i> <span> Forms </span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="form-basic-inputs.html">Basic Inputs </a></li>
+								<li><a href="form-input-groups.html">Input Groups </a></li>
+								<li><a href="form-horizontal.html">Horizontal Form </a></li>
+								<li><a href="form-vertical.html"> Vertical Form </a></li>
+								<li><a href="form-mask.html"> Form Mask </a></li>
+								<li><a href="form-validation.html"> Form Validation </a></li>
+							</ul>
+						</li>
+						<li class="submenu">
+							<a href="#"><i class="fe fe-table"></i> <span> Tables </span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li><a href="tables-basic.html">Basic Tables </a></li>
+								<li><a href="data-tables.html">Data Table </a></li>
+							</ul>
+						</li>
+						<li class="submenu">
+							<a href="javascript:void(0);"><i class="fe fe-code"></i> <span>Multi Level</span> <span class="menu-arrow"></span></a>
+							<ul style="display: none;">
+								<li class="submenu">
+									<a href="javascript:void(0);"> <span>Level 1</span> <span class="menu-arrow"></span></a>
+									<ul style="display: none;">
+										<li><a href="javascript:void(0);"><span>Level 2</span></a></li>
+										<li class="submenu">
+											<a href="javascript:void(0);"> <span> Level 2</span> <span class="menu-arrow"></span></a>
+											<ul style="display: none;">
+												<li><a href="javascript:void(0);">Level 3</a></li>
+												<li><a href="javascript:void(0);">Level 3</a></li>
+											</ul>
+										</li>
+										<li><a href="javascript:void(0);"> <span>Level 2</span></a></li>
+									</ul>
+								</li>
+								<li>
+									<a href="javascript:void(0);"> <span>Level 1</span></a>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- /Sidebar -->
+		<!-- Page Wrapper -->
+		<div class="page-wrapper">
+			<div class="row mb-5">
+				<div class="col">
+					<ul class="nav nav-tabs nav-tabs-solid">
+						<li class="nav-item">
+							<a class="nav-link active" href="doctor-blog.html"> Blog List </a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-auto">
+					<a class="btn btn-primary btn-sm" asp-controller="Blog" asp-action="Create" class="btn btn-primary btn-sm">
+						<i class="fas fa-plus me-1"></i> Add Blog
+					</a>
+				</div>
+
+			</div>
+			<div class="row blog-grid-row">
+
+				<div class="row blog-grid-row">
+					@foreach (var blog in Model)
+					{
+						<div class="col-md-6 col-xl-4 col-sm-12">
+							<div class="blog grid-blog">
+								<div class="blog-image">
+									<a href="/Blog/Detail/@blog.BlogId">
+										<img class="img-fluid" src="~/user-assets/assets/img/blog/blog-01.jpg" alt="Post Image">
+									</a>
+								</div>
+								<div class="blog-content">
+									<ul class="entry-meta meta-item">
+										<li>
+											<div class="post-author">
+												<img src="~/user-assets/assets/img/doctors/doctor-thumb-01.jpg" alt="Post Author">
+												<span>@blog.Author?.FullName</span> <!-- Null-safe nếu User null -->
+											</div>
+										</li>
+										<li><i class="isax isax-clock"></i> @blog.PublistDate.ToString("dd MMM yyyy")</li>
+									</ul>
+									<h3 class="blog-title">
+										<a href="/Blog/Detail/@blog.BlogId">@blog.Tittle</a>
+									</h3>
+									<p class="mb-0">
+										@Html.Raw(blog.Content?.Length > 100 ? blog.Content.Substring(0, 100) + "..." : blog.Content)
+									</p>
+								</div>
+								<div class="row pt-3">
+									<div class="col">
+										<a href="/Blog/Edit/@blog.BlogId" class="text-success"><i class="isax isax-edit"></i> Edit</a>
+									</div>
+									<div class="col text-end">
+										<form asp-controller="Blog" asp-action="Delete" method="post" onsubmit="return confirm('Are you sure you want to delete this blog?');">
+											<input type="hidden" name="id" value="@blog.BlogId" />
+											<button type="submit" class="btn btn-link text-danger p-0 border-0">
+												<i class="isax isax-trash"></i> Delete
+											</button>
+										</form>
+									</div>
+								</div>
+							</div>
+						</div>
+					}
+				</div>
+			</div>
+
+			<!-- Blog Pagination -->
+			<div class="row">
+				<div class="col-md-12">
+					<div class="blog-pagination">
+						<nav>
+							<ul class="pagination justify-content-center">
+
+								<li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+									<a class="page-link" href="/Blog/GetBlogAdmin?page=@(ViewBag.CurrentPage - 1)">
+										<i class="fas fa-angle-double-left"></i>
+									</a>
+								</li>
+
+								@for (int i = 1; i <= ViewBag.TotalPages; i++)
+								{
+									<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+										<a class="page-link" href="/Blog/GetBlogAdmin?page=@i">@i</a>
+									</li>
+								}
+
+								<li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+									<a class="page-link" href="/Blog/GetBlogAdmin?page=@(ViewBag.CurrentPage + 1)">
+										<i class="fas fa-angle-double-right"></i>
+									</a>
+								</li>
+
+							</ul>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- /Page Wrapper -->
+
+	</div>
+	<!-- /Main Wrapper -->
+	<!-- jQuery -->
+	<script src="~/admin-assets/assets/js/jquery-3.7.1.min.js" type="ebc71e2b3896a6b5b8d70307-text/javascript"></script>
+
+	<!-- Bootstrap Core JS -->
+	<script src="~/admin-assets/assets/js/bootstrap.bundle.min.js" type="ebc71e2b3896a6b5b8d70307-text/javascript"></script>
+	<script src="~/user-assets/assets/js/bootstrap.bundle.min.js"></script>
+	<!-- Slimscroll JS -->
+	<script src="~/admin-assets/assets/plugins/slimscroll/jquery.slimscroll.min.js" type="ebc71e2b3896a6b5b8d70307-text/javascript"></script>
+
+	<!-- Custom JS -->
+	<script src="~/admin-assets/assets/js/script.js" type="ebc71e2b3896a6b5b8d70307-text/javascript"></script>
+
+	<script src="../../../cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="ebc71e2b3896a6b5b8d70307-|49" defer></script>
+	<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"94fa90b529fec7c6","version":"2025.6.2","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"3ca157e612a14eccbb30cf6db6691c29","b":1}' crossorigin="anonymous"></script>
+	<!-- /Model -->
+	<!-- jQuery -->
+	<script src="~/user-assets/assets/js/jquery-3.7.1.min.js" type="4c6f0a20b4bd2e08437047e3-text/javascript"></script>
+	<!-- Owl Carousel JS -->
+	<script src="~/user-assets/assets/js/owl.carousel.min.js"></script>
+	<!-- Bootstrap Core JS -->
+	<script src="~/user-assets/assets/js/bootstrap.bundle.min.js" type="4c6f0a20b4bd2e08437047e3-text/javascript"></script>
+
+	<!-- Sticky Sidebar JS -->
+	<script src="~/user-assets/assets/plugins/theia-sticky-sidebar/ResizeSensor.js" type="4c6f0a20b4bd2e08437047e3-text/javascript"></script>
+	<script src="~/user-assets/assets/plugins/theia-sticky-sidebar/theia-sticky-sidebar.js" type="4c6f0a20b4bd2e08437047e3-text/javascript"></script>
+	<script src="~/user-assets/assets/js/slick.js"></script>
+	<!-- Custom JS -->
+	<script src="~/user-assets/assets/js/script.js" type="4c6f0a20b4bd2e08437047e3-text/javascript"></script>
+	<!-- BacktoTop JS -->
+	<script src="~/user-assets/assets/js/backToTop.js"></script>
+	<!-- select JS -->
+	<script src="~/user-assets/assets/plugins/select2/js/select2.min.js"></script>
+	<!-- Animation JS -->
+	<script src="~/user-assets/assets/js/aos.js"></script>
+	<script src="../../cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="4c6f0a20b4bd2e08437047e3-|49" defer></script>
+	<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"94fa98b33986c7ba","version":"2025.6.2","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"3ca157e612a14eccbb30cf6db6691c29","b":1}' crossorigin="anonymous"></script>
+
+</body>
+
+<!-- Mirrored from doccure.dreamstechnologies.com/html/template/admin/settings.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:37:55 GMT -->
+</html>

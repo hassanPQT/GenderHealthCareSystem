@@ -1,4 +1,4 @@
-namespace PRN222_Final.Models
+namespace PRN222_Final.Model
 {
     public class ErrorViewModel
     {
