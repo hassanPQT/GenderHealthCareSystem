@@ -52,6 +52,7 @@
 
 	<!-- Theme Settings Js -->
 	<script src="~/user-assets/assets/js/theme-script.js" type="4c6f0a20b4bd2e08437047e3-text/javascript"></script>
+	<script src="~/user-assets/assets/js/theme-script.js" type="0fc4cc339f5e69497dcfdbbe-text/javascript"></script>
 
 	<!-- Bootstrap CSS -->
 	<link rel="stylesheet" href="~/user-assets/assets/css/bootstrap.min.css">
@@ -68,7 +69,32 @@
 
 	<!-- Main CSS -->
 	<link rel="stylesheet" href="~/user-assets/assets/css/custom.css">
+	<!-- Owl carousel CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/owl.carousel.min.css">
 
+	<!-- select CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/select2/css/select2.min.css">
+
+	<!-- Animation CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/aos.css">
+	<style>
+
+	dropdown-menu {
+	background-color: white !important;
+	color: black !important;
+	border: 1px solid #ccc;
+	}
+
+	.dropdown-menu .dropdown-item {
+	color: #000 !important;
+	background-color: transparent !important;
+	}
+
+	.dropdown-menu .dropdown-item:hover {
+	background-color: #f0f0f0 !important;
+	color: #000 !important;
+	}
+	</style>
 </head>
 <body>
 
@@ -110,6 +136,9 @@
 
 				<!-- Notifications -->
 				<li class="nav-item dropdown noti-dropdown">
+					<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
+						<i class="fas fa-bell"></i>
+					</a>
 					<div class="dropdown-menu notifications">
 						<div class="topnav-dropdown-header">
 							<span class="notification-title">Notifications</span>
@@ -130,45 +159,7 @@
 										</div>
 									</a>
 								</li>
-								<li class="notification-message">
-									<a href="#">
-										<div class="notify-block d-flex">
-											<span class="avatar avatar-sm flex-shrink-0">
-												<img class="avatar-img rounded-circle" alt="User Image" src="~/admin-assets/assets/img/patients/patient1.jpg">
-											</span>
-											<div class="media-body flex-grow-1">
-												<p class="noti-details"><span class="noti-title">Charlene Reed</span> has booked her appointment to <span class="noti-title">Dr. Ruby Perrin</span></p>
-												<p class="noti-time"><span class="notification-time">6 mins ago</span></p>
-											</div>
-										</div>
-									</a>
-								</li>
-								<li class="notification-message">
-									<a href="#">
-										<div class="notify-block d-flex">
-											<span class="avatar avatar-sm flex-shrink-0">
-												<img class="avatar-img rounded-circle" alt="User Image" src="~/admin-assets/assets/img/patients/patient2.jpg">
-											</span>
-											<div class="media-body flex-grow-1">
-												<p class="noti-details"><span class="noti-title">Travis Trimble</span> sent a amount of $210 for his <span class="noti-title">appointment</span></p>
-												<p class="noti-time"><span class="notification-time">8 mins ago</span></p>
-											</div>
-										</div>
-									</a>
-								</li>
-								<li class="notification-message">
-									<a href="#">
-										<div class="notify-block d-flex">
-											<span class="avatar avatar-sm flex-shrink-0">
-												<img class="avatar-img rounded-circle" alt="User Image" src="~/admin-assets/assets/img/patients/patient3.jpg">
-											</span>
-											<div class="media-body flex-grow-1">
-												<p class="noti-details"><span class="noti-title">Carl Kelly</span> send a message <span class="noti-title"> to his doctor</span></p>
-												<p class="noti-time"><span class="notification-time">12 mins ago</span></p>
-											</div>
-										</div>
-									</a>
-								</li>
+								<!-- Add more notifications here if needed -->
 							</ul>
 						</div>
 						<div class="topnav-dropdown-footer">
@@ -177,57 +168,55 @@
 					</div>
 				</li>
 				<!-- /Notifications -->
-				<ul class="nav header-navbar-rht">
-					<li class="header-theme me-1">
-						<a href="javascript:void(0);" id="dark-mode-toggle" class="theme-toggle">
-							<i class="isax isax-sun-1"></i>
+				<!-- Dark/Light Toggle -->
+				<li class="header-theme me-1">
+					<a href="javascript:void(0);" id="dark-mode-toggle" class="theme-toggle">
+						<i class="isax isax-sun-1"></i>
+					</a>
+					<a href="javascript:void(0);" id="light-mode-toggle" class="theme-toggle activate">
+						<i class="isax isax-moon"></i>
+					</a>
+				</li>
+
+				<!-- User Menu -->
+				@{
+					var userEmail = Context.Request.Cookies["UserEmail"];
+					var userName = Context.Request.Cookies["UserName"];
+				}
+
+				@if (!string.IsNullOrEmpty(userEmail))
+				{
+					<li class="nav-item dropdown has-arrow">
+						<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
+							<span class="user-img">
+								<img class="rounded-circle" src="~/user-assets/assets/img/doctor-profiles/doc-profile-01.jpg" width="31" alt="User">
+							</span>
 						</a>
-						<a href="javascript:void(0);" id="light-mode-toggle" class="theme-toggle activate">
-							<i class="isax isax-moon"></i>
+						<div class="dropdown-menu">
+							<div class="user-header">
+								<div class="avatar avatar-sm">
+									<img src="~/user-assets/assets/img/doctor-profiles/doc-profile-01.jpg" alt="User Image" class="avatar-img rounded-circle">
+								</div>
+								<div class="user-text">
+									<h6>@userName</h6>
+									<p class="text-muted mb-0">User</p>
+								</div>
+							</div>
+							<a class="dropdown-item" href="/Account/Profile">My Profile</a>
+							<a class="dropdown-item" href="/Account/Settings">Settings</a>
+							<a class="dropdown-item" href="/Account/Logout">Logout</a>
+						</div>
+					</li>
+				}
+				else
+				{
+					<li class="nav-item">
+						<a class="nav-link btn btn-primary header-login d-inline-flex align-items-center" href="/Account/Login">
+							<i class="isax isax-user-octagon"></i> Login / Sign up
 						</a>
 					</li>
-
-					
-
-					@{
-						var userEmail = Context.Request.Cookies["UserEmail"];
-						var userName = Context.Request.Cookies["UserName"];
-						var userId = Context.Request.Cookies["UserId"];
-					}
-
-					@if (!string.IsNullOrEmpty(userEmail))
-					{
-						<li class="nav-item dropdown has-arrow">
-							<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
-								<span class="user-img">
-									<img class="rounded-circle" src="~/user-assets/assets/img/doctor-profiles/doc-profile-01.jpg" width="31" alt="User">
-								</span>
-							</a>
-							<div class="dropdown-menu">
-								<div class="user-header">
-									<div class="avatar avatar-sm">
-										<img src="~/user-assets/assets/img/doctor-profiles/doc-profile-01.jpg" alt="User Image" class="avatar-img rounded-circle">
-									</div>
-									<div class="user-text">
-										<h6>@userName</h6>
-										<p class="text-muted mb-0">User</p>
-									</div>
-								</div>
-								<a class="dropdown-item" href="/Account/Profile">My Profile</a>
-								<a class="dropdown-item" href="/Account/Settings">Settings</a>
-								<a class="dropdown-item" href="/Account/Logout">Logout</a>
-							</div>
-						</li>
-					}
-					else
-					{
-						<li class="nav-item">
-							<a class="nav-link btn btn-primary header-login d-inline-flex align-items-center" href="/Account/Login">
-								<i class="isax isax-user-octagon"></i> Login / Sign up
-							</a>
-						</li>
-					}
-				</ul>
+				}
+				<!-- /User Menu -->
 
 			</ul>
 			<!-- /Header Right Menu -->
@@ -459,7 +448,7 @@
 
 	<!-- Bootstrap Core JS -->
 	<script src="~/admin-assets/assets/js/bootstrap.bundle.min.js" type="ebc71e2b3896a6b5b8d70307-text/javascript"></script>
-
+	<script src="~/user-assets/assets/js/bootstrap.bundle.min.js"></script>
 	<!-- Slimscroll JS -->
 	<script src="~/admin-assets/assets/plugins/slimscroll/jquery.slimscroll.min.js" type="ebc71e2b3896a6b5b8d70307-text/javascript"></script>
 
@@ -471,17 +460,23 @@
 	<!-- /Model -->
 	<!-- jQuery -->
 	<script src="~/user-assets/assets/js/jquery-3.7.1.min.js" type="4c6f0a20b4bd2e08437047e3-text/javascript"></script>
-
+	<!-- Owl Carousel JS -->
+	<script src="~/user-assets/assets/js/owl.carousel.min.js"></script>
 	<!-- Bootstrap Core JS -->
 	<script src="~/user-assets/assets/js/bootstrap.bundle.min.js" type="4c6f0a20b4bd2e08437047e3-text/javascript"></script>
 
 	<!-- Sticky Sidebar JS -->
 	<script src="~/user-assets/assets/plugins/theia-sticky-sidebar/ResizeSensor.js" type="4c6f0a20b4bd2e08437047e3-text/javascript"></script>
 	<script src="~/user-assets/assets/plugins/theia-sticky-sidebar/theia-sticky-sidebar.js" type="4c6f0a20b4bd2e08437047e3-text/javascript"></script>
-
+	<script src="~/user-assets/assets/js/slick.js"></script>
 	<!-- Custom JS -->
 	<script src="~/user-assets/assets/js/script.js" type="4c6f0a20b4bd2e08437047e3-text/javascript"></script>
-
+	<!-- BacktoTop JS -->
+	<script src="~/user-assets/assets/js/backToTop.js"></script>
+	<!-- select JS -->
+	<script src="~/user-assets/assets/plugins/select2/js/select2.min.js"></script>
+	<!-- Animation JS -->
+	<script src="~/user-assets/assets/js/aos.js"></script>
 	<script src="../../cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="4c6f0a20b4bd2e08437047e3-|49" defer></script>
 	<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"94fa98b33986c7ba","version":"2025.6.2","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"3ca157e612a14eccbb30cf6db6691c29","b":1}' crossorigin="anonymous"></script>
 
