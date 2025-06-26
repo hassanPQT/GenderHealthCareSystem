@@ -1,0 +1,101 @@
+@model List<BussinessObject.TestBooking>
+@{
+    ViewData["Title"] = "My Test Bookings";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">My Test Bookings</h4>
+                </div>
+                <div class="card-body">
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+                    
+                    @if (Model == null || !Model.Any())
+                    {
+                        <div class="text-center py-5">
+                            <i class="fa fa-calendar-times fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No test bookings found</h5>
+                            <p class="text-muted">You haven't made any test bookings yet.</p>
+                            <a href="@Url.Action("Index", "Booking")" class="btn btn-primary">Create New Booking</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Booking ID</th>
+                                        <th>Booking Date</th>
+                                        <th>Status</th>
+                                        <th>Total Price</th>
+                                        <th>Note</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var booking in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span class="badge bg-primary">TB@(booking.TestBookingId.ToString("N")[..6].ToUpper())</span>
+                                            </td>
+                                            <td>@booking.BookingDate.ToString("dd MMM yyyy")</td>
+                                            <td>
+                                                @switch (booking.Status)
+                                                {
+                                                    case "PENDING":
+                                                        <span class="badge bg-warning">@booking.Status</span>
+                                                        break;
+                                                    case "CONFIRMED":
+                                                        <span class="badge bg-success">@booking.Status</span>
+                                                        break;
+                                                    case "COMPLETED":
+                                                        <span class="badge bg-info">@booking.Status</span>
+                                                        break;
+                                                    case "CANCELLED":
+                                                        <span class="badge bg-danger">@booking.Status</span>
+                                                        break;
+                                                    default:
+                                                        <span class="badge bg-secondary">@booking.Status</span>
+                                                        break;
+                                                }
+                                            </td>
+                                            <td>$@booking.TotalPrice.ToString("F2")</td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(booking.Note))
+                                                {
+                                                    <span title="@booking.Note">
+                                                        @(booking.Note.Length > 30 ? booking.Note.Substring(0, 30) + "..." : booking.Note)
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">No notes</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <a href="@Url.Action("TestBookingDetails", "Booking", new { id = booking.TestBookingId })" 
+                                                   class="btn btn-sm btn-outline-primary">
+                                                    <i class="fa fa-eye"></i> View
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -24,6 +24,8 @@ namespace PRN222_Final
             builder.Services.AddScoped<IServiceServices, ServiceServices>();
             builder.Services.AddScoped<IUserRepositories, UserRepositories>();
             builder.Services.AddScoped<IUserServices, UserServices>();
+            builder.Services.AddScoped<ITestBookingRepository, TestBookingRepository>();
+            builder.Services.AddScoped<ITestBookingService, TestBookingService>();
 
 
 			builder.Services.AddScoped<IUserService, UserService>();
