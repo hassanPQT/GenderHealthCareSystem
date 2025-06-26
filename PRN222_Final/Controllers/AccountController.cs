@@ -24,12 +24,10 @@ namespace PRN222_Final.Controllers
     {
 		private readonly IUserService _userService;
         private readonly IConfiguration _configuration;
-		private readonly AppDbContext _context;
-		public AccountController(IUserService userService, IConfiguration configuration, AppDbContext context)
+		public AccountController(IUserService userService, IConfiguration configuration)
         {
 			_userService = userService;
             _configuration = configuration;
-			_context = context;
 		}
 
 		[HttpGet("Login")]
@@ -54,7 +52,7 @@ namespace PRN222_Final.Controllers
             // TODO: De sau nay cho ADMIN 
             //var appEmail = _configuration["Account:AppEmail"];
             //var appPassword = _configuration["Account:AppPassword"];
-            var user = _context.Users.FirstOrDefault(u => u.Email == model.Email);
+            var user = await _userService.GetUserByEmail(model.Email);
             if (user == null) return View(model);
 
             // Validate credentials
@@ -106,7 +104,7 @@ namespace PRN222_Final.Controllers
                 return View(model);
             }
 
-            var existingUser = _context.Users.FirstOrDefault(u => u.Email == model.Email);
+            var existingUser = await _userService.GetUserByEmail(model.Email);
             if (existingUser != null)
             {
                 ModelState.AddModelError("Email", "Email is already registered.");
@@ -131,8 +129,7 @@ namespace PRN222_Final.Controllers
                 IsDeleted = false
             };
 
-            _context.Users.Add(user);
-            await _context.SaveChangesAsync();
+            await _userService.AddConsultantAsync(user);
 
             return RedirectToAction("Login");
         }
@@ -183,7 +180,7 @@ namespace PRN222_Final.Controllers
                     return RedirectToAction("Login");
                 }
 
-                var user = _context.Users.FirstOrDefault(u => u.Email == email);
+                var user = await _userService.GetUserByEmail(email);
                 if (user == null)
                 {
                     user = new User
@@ -197,8 +194,7 @@ namespace PRN222_Final.Controllers
                         Degree = "None",
                         IsDeleted = false
                     };
-                    _context.Users.Add(user);
-                    await _context.SaveChangesAsync();
+                    await _userService.AddConsultantAsync(user);
                 }
 
                 // Create claims
