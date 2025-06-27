@@ -473,7 +473,10 @@
 													<div class="col-lg-5">
 														<div class="card">
 															<div class="card-body p-2 pt-3">
-																<div id="datetimepickershow"></div>
+																<div class="mb-3">
+																	<label class="form-label">Select Date</label>
+																	<input type="date" class="form-control" id="appointmentDate" min="@DateTime.Today.ToString("yyyy-MM-dd")">
+																</div>
 															</div>
 														</div>
 													</div>
@@ -486,90 +489,50 @@
 																<div class="token-slot mt-2 mb-2">
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment" checked>
-																			<span class="visit-rsn">09:45</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="09:00" data-end="09:30">
+																			<span class="visit-rsn">09:00</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">-</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="09:30" data-end="10:00">
+																			<span class="visit-rsn">09:30</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="10:00" data-end="10:30">
+																			<span class="visit-rsn">10:00</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="10:30" data-end="11:00">
+																			<span class="visit-rsn">10:30</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="11:00" data-end="11:30">
+																			<span class="visit-rsn">11:00</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">-</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">09:45</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">-</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="11:30" data-end="12:00">
+																			<span class="visit-rsn">11:30</span>
 																		</label>
 																	</div>
 																</div>
@@ -579,42 +542,42 @@
 																<div class="token-slot mt-2 mb-2">
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment" checked>
-																			<span class="visit-rsn">09:45</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="12:00" data-end="12:30">
+																			<span class="visit-rsn">12:00</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">-</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="12:30" data-end="13:00">
+																			<span class="visit-rsn">12:30</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="13:00" data-end="13:30">
+																			<span class="visit-rsn">13:00</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="13:30" data-end="14:00">
+																			<span class="visit-rsn">13:30</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="14:00" data-end="14:30">
+																			<span class="visit-rsn">14:00</span>
 																		</label>
 																	</div>
 																</div>
@@ -624,98 +587,42 @@
 																<div class="token-slot mt-2 mb-2">
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment" checked>
-																			<span class="visit-rsn">09:45</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="15:00" data-end="15:30">
+																			<span class="visit-rsn">15:00</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">-</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="15:30" data-end="16:00">
+																			<span class="visit-rsn">15:30</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="16:00" data-end="16:30">
+																			<span class="visit-rsn">16:00</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="16:30" data-end="17:00">
+																			<span class="visit-rsn">16:30</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">-</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">09:45</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">-</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">10:45</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="checkbox"
-																				class="form-check-input"
-																				name="appintment">
-																			<span class="visit-rsn">-</span>
+																			<input type="radio"
+																				class="form-check-input time-slot-radio"
+																				name="selectedTimeSlot" value="17:00" data-end="17:30">
+																			<span class="visit-rsn">17:00</span>
 																		</label>
 																	</div>
 																</div>
@@ -885,6 +792,11 @@
 														</div>
 													</div>
 													<input asp-for="CreateTestBooking" type="hidden" value="true" />
+													
+													<!-- Hidden inputs for date and time -->
+													<input asp-for="AppointmentDate" type="hidden" id="appointmentDateHidden" />
+													<input asp-for="StartTime" type="hidden" id="startTimeHidden" />
+													<input asp-for="EndTime" type="hidden" id="endTimeHidden" />
 												</div>
 											</div>
 										</div>
@@ -1128,11 +1040,12 @@
 												<i class="isax isax-arrow-left-2 me-1"></i>
 												Back
 											</a>
-											<a href="javascript:void(0);"
-												class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill">
+											<button type="submit" 
+												class="btn btn-md btn-primary-gradient inline-flex align-items-center rounded-pill"
+												id="confirmPayBtn">
 												Confirm & Pay
 												<i class="isax isax-arrow-right-3 ms-1"></i>
-											</a>
+											</button>
 										</div>
 									</div>
 								</div>
@@ -1325,42 +1238,94 @@
 	<!-- Booking Form JS -->
 	<script>
 		$(document).ready(function() {
-			// Load services dynamically if needed
-			// loadServices();
+			console.log('Booking form initialized');
 			
 			// Handle service selection and price calculation
 			$('input[name="SelectedServiceIds"]').change(function() {
+				console.log('Service selection changed');
 				updateBookingInfo();
 			});
 			
 			// Handle appointment type selection
 			$('input[name="AppointmentType"]').change(function() {
+				console.log('Appointment type changed:', $(this).val());
 				updateBookingInfo();
 			});
 			
 			// Handle time slot selection
 			$('input[name="selectedTimeSlot"]').change(function() {
 				const selectedTime = $(this).val();
-				if (selectedTime) {
-					// Calculate end time (assuming 30-minute appointments)
-					const startTime = selectedTime;
-					const endTime = addMinutes(selectedTime, 30);
-					
-					$('#startTime').val(startTime);
-					$('#endTime').val(endTime);
-					
+				const endTime = $(this).data('end');
+				console.log('Time slot selected:', selectedTime, 'to', endTime);
+				
+				if (selectedTime && endTime) {
+					$('#startTimeHidden').val(selectedTime);
+					$('#endTimeHidden').val(endTime);
 					updateBookingInfo();
 				}
 			});
 			
 			// Handle date selection
 			$('#appointmentDate').change(function() {
+				const selectedDate = $(this).val();
+				console.log('Date selected:', selectedDate);
+				$('#appointmentDateHidden').val(selectedDate);
 				updateBookingInfo();
 			});
 			
-			// Handle time input changes
-			$('#startTime, #endTime').change(function() {
-				updateBookingInfo();
+			// Handle form submission
+			$('#confirmPayBtn').click(function(e) {
+				e.preventDefault();
+				console.log('Confirm & Pay button clicked');
+				
+				// Validate form before submission
+				const selectedServices = $('input[name="SelectedServiceIds"]:checked').length;
+				const appointmentType = $('input[name="AppointmentType"]:checked').val();
+				const appointmentDate = $('#appointmentDate').val();
+				const selectedTimeSlot = $('input[name="selectedTimeSlot"]:checked').val();
+				const firstName = $('input[name="FirstName"]').val();
+				const lastName = $('input[name="LastName"]').val();
+				const email = $('input[name="EmailAddress"]').val();
+				
+				console.log('Form validation:', {
+					selectedServices,
+					appointmentType,
+					appointmentDate,
+					selectedTimeSlot,
+					firstName,
+					lastName,
+					email
+				});
+				
+				if (selectedServices === 0) {
+					alert('Please select at least one service.');
+					return;
+				}
+				
+				if (!appointmentType) {
+					alert('Please select an appointment type.');
+					return;
+				}
+				
+				if (!appointmentDate) {
+					alert('Please select an appointment date.');
+					return;
+				}
+				
+				if (!selectedTimeSlot) {
+					alert('Please select a time slot.');
+					return;
+				}
+				
+				if (!firstName || !lastName || !email) {
+					alert('Please fill in all required personal information.');
+					return;
+				}
+				
+				console.log('All validations passed, submitting form...');
+				
+				// Submit the form
+				$('form').submit();
 			});
 			
 			function addMinutes(time, minutes) {
@@ -1372,6 +1337,8 @@
 			}
 			
 			function updateBookingInfo() {
+				console.log('Updating booking info...');
+				
 				// Get selected services
 				const selectedServices = [];
 				$('input[name="SelectedServiceIds"]:checked').each(function() {
@@ -1385,8 +1352,8 @@
 				
 				// Get selected date and time
 				const appointmentDate = $('#appointmentDate').val();
-				const startTime = $('#startTime').val();
-				const endTime = $('#endTime').val();
+				const startTime = $('#startTimeHidden').val() || $('input[name="selectedTimeSlot"]:checked').val();
+				const endTime = $('#endTimeHidden').val() || $('input[name="selectedTimeSlot"]:checked').data('end');
 				
 				let dateTimeText = 'Not selected';
 				if (appointmentDate && startTime && endTime) {
@@ -1398,6 +1365,12 @@
 					});
 					dateTimeText = `${startTime} - ${endTime}, ${dateStr}`;
 				}
+				
+				console.log('Booking info:', {
+					services: selectedServices,
+					appointmentType,
+					dateTime: dateTimeText
+				});
 				
 				// Update all booking info sections
 				updateAllBookingInfoSections(selectedServices, appointmentType, dateTimeText);
