@@ -1,0 +1,158 @@
+@model List<PRN222_Final.Models.TestResultListViewModel>
+@{
+    ViewData["Title"] = "My Test Results";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Breadcrumb -->
+<div class="breadcrumb-bar">
+    <div class="container">
+        <div class="row align-items-center inner-banner">
+            <div class="col-md-12 col-12 text-center">
+                <nav aria-label="breadcrumb" class="page-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")"><i class="isax isax-home-15"></i></a></li>
+                        <li class="breadcrumb-item active">Test Results</li>
+                    </ol>
+                    <h2 class="breadcrumb-title">My Test Results</h2>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Breadcrumb -->
+
+<!-- Page Content -->
+<div class="content">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">Test Results</h4>
+                            <a href="@Url.Action("MyTestBookings", "Booking")" class="btn btn-outline-primary">
+                                <i class="fa fa-arrow-left"></i> Back to Bookings
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        @if (TempData["SuccessMessage"] != null)
+                        {
+                            <div class="alert alert-success">
+                                <i class="fa fa-check-circle"></i> @TempData["SuccessMessage"]
+                            </div>
+                        }
+                        @if (TempData["ErrorMessage"] != null)
+                        {
+                            <div class="alert alert-danger">
+                                @TempData["ErrorMessage"]
+                            </div>
+                        }
+                        @if (TempData["InfoMessage"] != null)
+                        {
+                            <div class="alert alert-info">
+                                <i class="fa fa-info-circle"></i> @TempData["InfoMessage"]
+                            </div>
+                        }
+
+                        @if (!Model.Any())
+                        {
+                            <div class="text-center py-5">
+                                <div class="mb-3">
+                                    <i class="fa fa-file-medical-alt fa-3x text-muted"></i>
+                                </div>
+                                <h5 class="text-muted">No Test Results Available</h5>
+                                <p class="text-muted">You don't have any test results yet. Test results will appear here once your tests are completed.</p>
+                                <a href="@Url.Action("Index", "Booking")" class="btn btn-primary">Create New Booking</a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="row">
+                                @foreach (var testResult in Model)
+                                {
+                                    <div class="col-lg-6 col-md-12 mb-4">
+                                        <div class="card border-left-primary">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                                    <div>
+                                                        <h6 class="card-title mb-1">@testResult.BookingNumber</h6>
+                                                        <small class="text-muted">Patient: @testResult.PatientName</small>
+                                                    </div>
+                                                    <span class="badge @(testResult.Status == "COMPLETED" ? "bg-success" : "bg-warning")">
+                                                        @testResult.Status
+                                                    </span>
+                                                </div>
+                                                
+                                                <div class="mb-3">
+                                                    <div class="row">
+                                                        <div class="col-6">
+                                                            <small class="text-muted d-block">Test Date</small>
+                                                            <span>@testResult.TestDate.ToString("dd MMM yyyy")</span>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <small class="text-muted d-block">Total Tests</small>
+                                                            <span>@testResult.TestResults.Count test(s)</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                @if (testResult.TestResults.Any())
+                                                {
+                                                    <div class="mb-3">
+                                                        <small class="text-muted d-block mb-2">Test Summary</small>
+                                                        @foreach (var test in testResult.TestResults.Take(3))
+                                                        {
+                                                            <div class="d-flex justify-content-between align-items-center py-1">
+                                                                <span class="small">@test.TestName</span>
+                                                                <span class="badge @(test.Status == "NORMAL" ? "bg-success" : test.Status == "HIGH" || test.Status == "LOW" ? "bg-warning" : "bg-danger") badge-sm">
+                                                                    @test.Status
+                                                                </span>
+                                                            </div>
+                                                        }
+                                                        @if (testResult.TestResults.Count > 3)
+                                                        {
+                                                            <small class="text-muted">and @(testResult.TestResults.Count - 3) more...</small>
+                                                        }
+                                                    </div>
+                                                }
+
+                                                <div class="d-flex gap-2">
+                                                    <a href="@Url.Action("Details", "TestResult", new { bookingId = testResult.TestBookingId })" 
+                                                       class="btn btn-sm btn-primary flex-fill">
+                                                        <i class="fa fa-eye"></i> View Details
+                                                    </a>
+                                                    <a href="@Url.Action("DownloadReport", "TestResult", new { bookingId = testResult.TestBookingId })" 
+                                                       class="btn btn-sm btn-outline-secondary">
+                                                        <i class="fa fa-download"></i> Download
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Page Content -->
+
+<style>
+.border-left-primary {
+    border-left: 4px solid #4e73df !important;
+}
+
+.badge-sm {
+    font-size: 0.75em;
+}
+
+.card:hover {
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    transition: all 0.3s;
+}
+</style>

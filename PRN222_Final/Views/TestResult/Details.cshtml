@@ -1,0 +1,263 @@
+@model PRN222_Final.Models.TestResultListViewModel
+@{
+    ViewData["Title"] = "Test Result Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Breadcrumb -->
+<div class="breadcrumb-bar">
+    <div class="container">
+        <div class="row align-items-center inner-banner">
+            <div class="col-md-12 col-12 text-center">
+                <nav aria-label="breadcrumb" class="page-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")"><i class="isax isax-home-15"></i></a></li>
+                        <li class="breadcrumb-item"><a href="@Url.Action("Index", "TestResult")">Test Results</a></li>
+                        <li class="breadcrumb-item active">Result Details</li>
+                    </ol>
+                    <h2 class="breadcrumb-title">Test Result Details</h2>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Breadcrumb -->
+
+<!-- Page Content -->
+<div class="content">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">Test Results - @Model.BookingNumber</h4>
+                            <div class="d-flex gap-2">
+                                <a href="@Url.Action("DownloadReport", "TestResult", new { bookingId = Model.TestBookingId })" 
+                                   class="btn btn-outline-primary">
+                                    <i class="fa fa-download"></i> Download Report
+                                </a>
+                                <a href="@Url.Action("Index", "TestResult")" class="btn btn-outline-secondary">
+                                    <i class="fa fa-arrow-left"></i> Back to Results
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        @if (TempData["SuccessMessage"] != null)
+                        {
+                            <div class="alert alert-success">
+                                <i class="fa fa-check-circle"></i> @TempData["SuccessMessage"]
+                            </div>
+                        }
+                        @if (TempData["ErrorMessage"] != null)
+                        {
+                            <div class="alert alert-danger">
+                                @TempData["ErrorMessage"]
+                            </div>
+                        }
+                        @if (TempData["InfoMessage"] != null)
+                        {
+                            <div class="alert alert-info">
+                                <i class="fa fa-info-circle"></i> @TempData["InfoMessage"]
+                            </div>
+                        }
+
+                        <!-- Patient Information -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Patient Information</h6>
+                                        <div class="row">
+                                            <div class="col-sm-4"><strong>Name:</strong></div>
+                                            <div class="col-sm-8">@Model.PatientName</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-4"><strong>Booking ID:</strong></div>
+                                            <div class="col-sm-8">@Model.BookingNumber</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-4"><strong>Test Date:</strong></div>
+                                            <div class="col-sm-8">@Model.TestDate.ToString("dd MMM yyyy")</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-4"><strong>Status:</strong></div>
+                                            <div class="col-sm-8">
+                                                <span class="badge @(Model.Status == "COMPLETED" ? "bg-success" : "bg-warning")">
+                                                    @Model.Status
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @if (Model.TestBooking != null)
+                            {
+                                <div class="col-md-6">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Booking Information</h6>
+                                            <div class="row">
+                                                <div class="col-sm-4"><strong>Booking Date:</strong></div>
+                                                <div class="col-sm-8">@Model.TestBooking.BookingDate.ToString("dd MMM yyyy")</div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-4"><strong>Total Price:</strong></div>
+                                                <div class="col-sm-8">$@Model.TestBooking.TotalPrice.ToString("F2")</div>
+                                            </div>
+                                            @if (!string.IsNullOrEmpty(Model.TestBooking.Note))
+                                            {
+                                                <div class="row">
+                                                    <div class="col-sm-4"><strong>Notes:</strong></div>
+                                                    <div class="col-sm-8">@Model.TestBooking.Note</div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Test Results -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fa fa-flask text-primary me-2"></i>
+                                    Test Results (@Model.TestResults.Count test(s))
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                @if (!Model.TestResults.Any())
+                                {
+                                    <div class="text-center py-4">
+                                        <i class="fa fa-flask fa-3x text-muted mb-3"></i>
+                                        <h5 class="text-muted">No Test Results Available</h5>
+                                        <p class="text-muted">Test results are not available yet. Please check back later or contact the laboratory.</p>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Test Name</th>
+                                                    <th>Result Value</th>
+                                                    <th>Reference Range</th>
+                                                    <th>Unit</th>
+                                                    <th>Status</th>
+                                                    <th>Result Date</th>
+                                                    <th>Notes</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var result in Model.TestResults)
+                                                {
+                                                    <tr class="@(result.Status != "NORMAL" ? "table-warning" : "")">
+                                                        <td>
+                                                            <strong>@result.TestName</strong>
+                                                        </td>
+                                                        <td>
+                                                            <span class="@(result.Status != "NORMAL" ? "fw-bold" : "")">
+                                                                @result.ResultValue
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            @(!string.IsNullOrEmpty(result.ReferenceRange) ? result.ReferenceRange : "N/A")
+                                                        </td>
+                                                        <td>
+                                                            @(!string.IsNullOrEmpty(result.Unit) ? result.Unit : "N/A")
+                                                        </td>
+                                                        <td>
+                                                            <span class="badge @(GetStatusBadgeClass(result.Status))">
+                                                                @result.Status
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <small>@result.ResultDate.ToString("dd MMM yyyy HH:mm")</small>
+                                                        </td>
+                                                        <td>
+                                                            @if (!string.IsNullOrEmpty(result.DoctorNotes))
+                                                            {
+                                                                <span title="@result.DoctorNotes">
+                                                                    @(result.DoctorNotes.Length > 50 ? result.DoctorNotes.Substring(0, 50) + "..." : result.DoctorNotes)
+                                                                </span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span class="text-muted">-</span>
+                                                            }
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <!-- Summary -->
+                                    <div class="mt-4">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="alert alert-info">
+                                                    <h6><i class="fa fa-info-circle"></i> Test Summary</h6>
+                                                    <div class="row">
+                                                        <div class="col-6">
+                                                            <small class="text-muted">Total Tests:</small><br>
+                                                            <strong>@Model.TestResults.Count</strong>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <small class="text-muted">Normal Results:</small><br>
+                                                            <strong class="text-success">@Model.TestResults.Count(r => r.Status == "NORMAL")</strong>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mt-2">
+                                                        <div class="col-6">
+                                                            <small class="text-muted">Abnormal Results:</small><br>
+                                                            <strong class="text-warning">@Model.TestResults.Count(r => r.Status != "NORMAL")</strong>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <small class="text-muted">Completion Rate:</small><br>
+                                                            <strong>100%</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            @if (Model.TestResults.Any(r => r.Status != "NORMAL"))
+                                            {
+                                                <div class="col-md-6">
+                                                    <div class="alert alert-warning">
+                                                        <h6><i class="fa fa-exclamation-triangle"></i> Important Notice</h6>
+                                                        <p class="mb-0">
+                                                            Some of your test results are outside the normal range. 
+                                                            Please consult with your healthcare provider for proper interpretation and next steps.
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Page Content -->
+
+@functions {
+    public string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "NORMAL" => "bg-success",
+            "HIGH" => "bg-warning",
+            "LOW" => "bg-warning", 
+            "ABNORMAL" => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+}

@@ -115,6 +115,13 @@
                                                            class="btn btn-sm btn-outline-primary">
                                                             <i class="fa fa-eye"></i> View
                                                         </a>
+                                                        @if (booking.Status == "COMPLETED")
+                                                        {
+                                                            <a href="@Url.Action("Details", "TestResult", new { bookingId = booking.TestBookingId })" 
+                                                               class="btn btn-sm btn-success">
+                                                                <i class="fa fa-flask"></i> Results
+                                                            </a>
+                                                        }
                                                         @if (booking.Status == "PENDING")
                                                         {
                                                             <a href="@Url.Action("CancelBooking", "Booking", new { id = booking.TestBookingId })" 

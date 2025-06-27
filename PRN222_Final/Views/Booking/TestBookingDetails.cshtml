@@ -183,12 +183,23 @@
                             <a href="@Url.Action("MyTestBookings", "Booking")" class="btn btn-secondary">
                                 <i class="fa fa-arrow-left"></i> Back to My Bookings
                             </a>
-                            @if (Model.Status == "PENDING")
-                            {
-                                <button class="btn btn-outline-danger" onclick="if(confirm('Are you sure you want to cancel this booking?')) { window.location.href = '@Url.Action("CancelBooking", "Booking", new { id = Model.TestBookingId })'; }">
-                                    <i class="fa fa-times"></i> Cancel Booking
-                                </button>
-                            }
+                            <div class="d-flex gap-2">
+                                @if (Model.Status == "COMPLETED")
+                                {
+                                    <a href="@Url.Action("Details", "TestResult", new { bookingId = Model.TestBookingId })" class="btn btn-success">
+                                        <i class="fa fa-flask"></i> View Test Results
+                                    </a>
+                                    <a href="@Url.Action("Create", "TestResult", new { bookingId = Model.TestBookingId })" class="btn btn-outline-primary">
+                                        <i class="fa fa-plus"></i> Add Results
+                                    </a>
+                                }
+                                @if (Model.Status == "PENDING")
+                                {
+                                    <button class="btn btn-outline-danger" onclick="if(confirm('Are you sure you want to cancel this booking?')) { window.location.href = '@Url.Action("CancelBooking", "Booking", new { id = Model.TestBookingId })'; }">
+                                        <i class="fa fa-times"></i> Cancel Booking
+                                    </button>
+                                }
+                            </div>
                         </div>
                     </div>
                 </div>
