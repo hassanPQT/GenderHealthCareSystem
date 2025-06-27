@@ -24,12 +24,13 @@ namespace PRN222_Final
             builder.Services.AddScoped<IServiceServices, ServiceServices>();
             builder.Services.AddScoped<IUserRepositories, UserRepositories>();
             builder.Services.AddScoped<IUserServices, UserServices>();
-
+            builder.Services.AddScoped<IMenstrualCycleService, MenstrualCycleService>();
 
 			builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IBlogService, BlogService>();
 			builder.Services.AddScoped<IUserRepositories, UserRepositories>();
             builder.Services.AddScoped<IBlogRespository, BlogRespository>();
+			builder.Services.AddScoped<IMenstrualCycleRespository, MenstrualCycleRespository>();
 			builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 

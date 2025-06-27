@@ -211,19 +211,6 @@ namespace Repository
                       .WithOne(s => s.Feedback)
                        .HasForeignKey<Feedback>(e => e.TestBookingId);
 
-                entity.HasData(
-                    new Feedback
-                    {
-                        FeedbackId = Guid.Parse("99999999-9999-9999-9999-999999999999"),
-                        Title = "Great Service",
-                        Content = "The service was excellent!",
-                        Rating = 5,
-                        PublishDate = DateTime.Now.AddDays(-2),
-                        UserId = Guid.Parse("11111111-1111-1111-1111-111111111111"),
-                        TestBookingId = Guid.Parse("44444444-4444-4444-4444-444444444444"),
-                        IsActive = true
-                    }
-                );
 
             });
 
