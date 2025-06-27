@@ -1,153 +1,195 @@
 @model BussinessObject.TestBooking
 @{
     ViewData["Title"] = "Test Booking Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="container">
-    <div class="row">
-        <div class="col-lg-8 mx-auto">
-            <div class="card">
-                <div class="card-header">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h4 class="mb-0">Test Booking Details</h4>
-                        <span class="badge bg-primary">TB@(Model.TestBookingId.ToString("N")[..6].ToUpper())</span>
+<!-- Breadcrumb -->
+<div class="breadcrumb-bar">
+    <div class="container">
+        <div class="row align-items-center inner-banner">
+            <div class="col-md-12 col-12 text-center">
+                <nav aria-label="breadcrumb" class="page-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")"><i class="isax isax-home-15"></i></a></li>
+                        <li class="breadcrumb-item"><a href="@Url.Action("MyTestBookings", "Booking")">Test Bookings</a></li>
+                        <li class="breadcrumb-item active">Booking Details</li>
+                    </ol>
+                    <h2 class="breadcrumb-title">Test Booking Details</h2>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Breadcrumb -->
+
+<!-- Page Content -->
+<div class="content">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">Test Booking Details</h4>
+                            <span class="badge bg-primary">TB@(Model.TestBookingId.ToString("N")[..6].ToUpper())</span>
+                        </div>
                     </div>
-                </div>
-                <div class="card-body">
-                    @if (TempData["ErrorMessage"] != null)
-                    {
-                        <div class="alert alert-danger">
-                            @TempData["ErrorMessage"]
-                        </div>
-                    }
-                    
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Booking ID</label>
-                                <div class="form-control-plaintext">TB@(Model.TestBookingId.ToString("N")[..6].ToUpper())</div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Booking Date</label>
-                                <div class="form-control-plaintext">@Model.BookingDate.ToString("dd MMMM yyyy")</div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Status</label>
-                                <div class="form-control-plaintext">
-                                    @switch (Model.Status)
-                                    {
-                                        case "PENDING":
-                                            <span class="badge bg-warning">@Model.Status</span>
-                                            break;
-                                        case "CONFIRMED":
-                                            <span class="badge bg-success">@Model.Status</span>
-                                            break;
-                                        case "COMPLETED":
-                                            <span class="badge bg-info">@Model.Status</span>
-                                            break;
-                                        case "CANCELLED":
-                                            <span class="badge bg-danger">@Model.Status</span>
-                                            break;
-                                        default:
-                                            <span class="badge bg-secondary">@Model.Status</span>
-                                            break;
-                                    }
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Total Price</label>
-                                <div class="form-control-plaintext">$@Model.TotalPrice.ToString("F2")</div>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">User Information</label>
-                                <div class="form-control-plaintext">
-                                    @if (Model.User != null)
-                                    {
-                                        <div>
-                                            <strong>Name:</strong> @Model.User.FullName<br/>
-                                            <strong>Email:</strong> @Model.User.Email<br/>
-                                            <strong>Phone:</strong> @Model.User.PhoneNumber
-                                        </div>
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted">User information not available</span>
-                                    }
-                                </div>
-                            </div>
-                        </div>
-                        @if (!string.IsNullOrEmpty(Model.Note))
+                    <div class="card-body">
+                        @if (TempData["SuccessMessage"] != null)
                         {
-                            <div class="col-md-12">
-                                <div class="mb-3">
-                                    <label class="form-label fw-bold">Notes</label>
-                                    <div class="form-control-plaintext">@Model.Note</div>
-                                </div>
+                            <div class="alert alert-success">
+                                <i class="fa fa-check-circle"></i> @TempData["SuccessMessage"]
                             </div>
                         }
-                        @if (Model.Staff != null)
+                        @if (TempData["ErrorMessage"] != null)
                         {
-                            <div class="col-md-12">
+                            <div class="alert alert-danger">
+                                @TempData["ErrorMessage"]
+                            </div>
+                        }
+                        
+                        <div class="row">
+                            <div class="col-md-6">
                                 <div class="mb-3">
-                                    <label class="form-label fw-bold">Assigned Staff</label>
+                                    <label class="form-label fw-bold">Booking ID</label>
+                                    <div class="form-control-plaintext">TB@(Model.TestBookingId.ToString("N")[..6].ToUpper())</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Booking Date</label>
+                                    <div class="form-control-plaintext">@Model.BookingDate.ToString("dd MMMM yyyy")</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Status</label>
                                     <div class="form-control-plaintext">
-                                        <strong>Name:</strong> @Model.Staff.FullName<br/>
-                                        <strong>Email:</strong> @Model.Staff.Email
+                                        @switch (Model.Status)
+                                        {
+                                            case "PENDING":
+                                                <span class="badge bg-warning">@Model.Status</span>
+                                                break;
+                                            case "CONFIRMED":
+                                                <span class="badge bg-success">@Model.Status</span>
+                                                break;
+                                            case "COMPLETED":
+                                                <span class="badge bg-info">@Model.Status</span>
+                                                break;
+                                            case "CANCELLED":
+                                                <span class="badge bg-danger">@Model.Status</span>
+                                                break;
+                                            default:
+                                                <span class="badge bg-secondary">@Model.Status</span>
+                                                break;
+                                        }
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Total Price</label>
+                                    <div class="form-control-plaintext">$@Model.TotalPrice.ToString("F2")</div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">User Information</label>
+                                    <div class="form-control-plaintext">
+                                        @if (Model.User != null)
+                                        {
+                                            <div>
+                                                <strong>Name:</strong> @Model.User.FullName<br/>
+                                                <strong>Email:</strong> @Model.User.Email<br/>
+                                                @if (!string.IsNullOrEmpty(Model.User.PhoneNumber))
+                                                {
+                                                    <strong>Phone:</strong> @Model.User.PhoneNumber
+                                                }
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">User information not available</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            @if (!string.IsNullOrEmpty(Model.Note))
+                            {
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Notes</label>
+                                        <div class="form-control-plaintext">@Model.Note</div>
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.Staff != null)
+                            {
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Assigned Staff</label>
+                                        <div class="form-control-plaintext">
+                                            <strong>Name:</strong> @Model.Staff.FullName<br/>
+                                            <strong>Email:</strong> @Model.Staff.Email
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        
+                        @if (Model.TestResults != null && Model.TestResults.Any())
+                        {
+                            <div class="mt-4">
+                                <h5>Test Results</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Result Date</th>
+                                                <th>Result Details</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var result in Model.TestResults)
+                                            {
+                                                <tr>
+                                                    <td>@result.ResultDate?.ToString("dd MMM yyyy")</td>
+                                                    <td>@result.ResultDetail</td>
+                                                    <td>
+                                                        <span class="badge bg-info">@result.Status</span>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="mt-4">
+                                <div class="text-center py-3">
+                                    <i class="fa fa-flask fa-2x text-muted mb-2"></i>
+                                    <h6 class="text-muted">No Test Results Available</h6>
+                                    <p class="text-muted small">Test results will appear here once available.</p>
+                                </div>
+                            </div>
                         }
                     </div>
-                    
-                    @if (Model.TestResults != null && Model.TestResults.Any())
-                    {
-                        <div class="mt-4">
-                            <h5>Test Results</h5>
-                            <div class="table-responsive">
-                                <table class="table table-sm">
-                                    <thead>
-                                        <tr>
-                                            <th>Result Date</th>
-                                            <th>Result Details</th>
-                                            <th>Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach (var result in Model.TestResults)
-                                        {
-                                            <tr>
-                                                <td>@result.ResultDate</td>
-                                                <td>@result.ResultDetail</td>
-                                                <td>
-                                                    <span class="badge bg-info">@result.Status</span>
-                                                </td>
-                                            </tr>
-                                        }
-                                    </tbody>
-                                </table>
-                            </div>
+                    <div class="card-footer">
+                        <div class="d-flex justify-content-between">
+                            <a href="@Url.Action("MyTestBookings", "Booking")" class="btn btn-secondary">
+                                <i class="fa fa-arrow-left"></i> Back to My Bookings
+                            </a>
+                            @if (Model.Status == "PENDING")
+                            {
+                                <button class="btn btn-outline-danger" onclick="if(confirm('Are you sure you want to cancel this booking?')) { window.location.href = '@Url.Action("CancelBooking", "Booking", new { id = Model.TestBookingId })'; }">
+                                    <i class="fa fa-times"></i> Cancel Booking
+                                </button>
+                            }
                         </div>
-                    }
-                </div>
-                <div class="card-footer">
-                    <div class="d-flex justify-content-between">
-                        <a href="@Url.Action("MyTestBookings", "Booking")" class="btn btn-secondary">
-                            <i class="fa fa-arrow-left"></i> Back to My Bookings
-                        </a>
-                        @if (Model.Status == "PENDING")
-                        {
-                            <button class="btn btn-danger" onclick="if(confirm('Are you sure you want to cancel this booking?')) { /* Add cancel logic here */ }">
-                                <i class="fa fa-times"></i> Cancel Booking
-                            </button>
-                        }
                     </div>
                 </div>
             </div>

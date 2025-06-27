@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using BussinessObject;
 using Service.IServices;
 using PRN222_Final.Models;
@@ -40,7 +41,6 @@ namespace PRN222_Final.Controllers
 
         public ActionResult Create()
         {
-            // Get all available services for the booking form
             var services = _serviceServices.GetServices();
             var viewModel = new BookingViewModel
             {
@@ -52,36 +52,23 @@ namespace PRN222_Final.Controllers
         [HttpPost]
         public async Task<ActionResult> Create(BookingViewModel model)
         {
-            // Remove optional fields from validation
             ModelState.Remove(nameof(BookingViewModel.Symptoms));
             ModelState.Remove(nameof(BookingViewModel.Notes));
             ModelState.Remove(nameof(BookingViewModel.ReasonForVisit));
 
             try
             {
-                // Debug: Log received data
-                Console.WriteLine($"DEBUG: Received booking data - Services: {model.SelectedServiceIds?.Count}, Date: {model.AppointmentDate}, StartTime: {model.StartTime}, EndTime: {model.EndTime}");
-                Console.WriteLine($"DEBUG: Personal Info - Name: {model.FirstName} {model.LastName}, Email: {model.EmailAddress}");
                 
-                // Validate the model
                 if (!ModelState.IsValid)
                 {
-                    // Debug: Log validation errors
-                    foreach (var error in ModelState)
-                    {
-                        Console.WriteLine($"DEBUG: Validation error - {error.Key}: {string.Join(", ", error.Value.Errors.Select(e => e.ErrorMessage))}");
-                    }
-                    
                     model.AvailableServices = _serviceServices.GetServices();
                     TempData["ErrorMessage"] = "Please fill in all required fields correctly.";
                     return View("Index", model);
                 }
 
-                // For now, we'll use the seeded test user ID
                 var currentUserId = Guid.Parse("DDE644C5-7FD0-49BF-9055-ED2BABAD4D2D");
                 Console.WriteLine($"DEBUG: Using test user ID: {currentUserId}");
                 
-                // Create TestBooking if requested
                 if (model.CreateTestBooking && model.AppointmentDate.HasValue)
                 {
                     var testBooking = new TestBooking
@@ -103,19 +90,22 @@ namespace PRN222_Final.Controllers
                     // Store the booking ID in TempData for confirmation page
                     TempData["TestBookingId"] = createdTestBooking.TestBookingId.ToString();
                     TempData["BookingNumber"] = $"TB{createdTestBooking.TestBookingId.ToString("N")[..6].ToUpper()}";
+                    TempData["SuccessMessage"] = "Booking created successfully!";
+                    
+                    return RedirectToAction("TestBookingDetails", new { id = createdTestBooking.TestBookingId });
                 }
 
                 // TODO: Process payment
                 // TODO: Send confirmation email
                 
                 TempData["SuccessMessage"] = "Booking created successfully!";
-                return View("Index", model); // Return to the same view to show confirmation
+                return View("Index", model);
             }
             catch (Exception ex)
             {
-                // Log the error (in a real app, use a logging framework)
-                Console.WriteLine($"DEBUG: Error creating booking - {ex.Message}");
+                TempData["ErrorMessage"] = $"Error creating booking: {ex.Message}";
                 
+                // Reload services if there's an error
                 model.AvailableServices = _serviceServices.GetServices();
                 return View("Index", model);
             }
@@ -158,11 +148,24 @@ namespace PRN222_Final.Controllers
         }
 
         // GET: TestBookings for current user
+        [Authorize]
         public async Task<ActionResult> MyTestBookings()
         {
             try
             {
-                var currentUserId = Guid.Parse("11111111-1111-1111-1111-111111111111");
+                // Get current user ID from session/cookies or claims
+                var userIdString = Request.Cookies["UserId"];
+                if (string.IsNullOrEmpty(userIdString))
+                {
+                    TempData["ErrorMessage"] = "Please login to view your test bookings.";
+                    return RedirectToAction("Login", "Account");
+                }
+
+                if (!Guid.TryParse(userIdString, out Guid currentUserId))
+                {
+                    TempData["ErrorMessage"] = "Invalid user session.";
+                    return RedirectToAction("Login", "Account");
+                }
                 
                 var testBookings = await _testBookingService.GetTestBookingsByUserIdAsync(currentUserId);
                 return View(testBookings);
@@ -175,21 +178,100 @@ namespace PRN222_Final.Controllers
         }
 
         // GET: TestBooking details
+        [Authorize]
         public async Task<ActionResult> TestBookingDetails(Guid id)
         {
             try
             {
+                // Get current user ID to ensure user can only view their own bookings
+                var userIdString = Request.Cookies["UserId"];
+                if (string.IsNullOrEmpty(userIdString))
+                {
+                    TempData["ErrorMessage"] = "Please login to view test booking details.";
+                    return RedirectToAction("Login", "Account");
+                }
+
+                if (!Guid.TryParse(userIdString, out Guid currentUserId))
+                {
+                    TempData["ErrorMessage"] = "Invalid user session.";
+                    return RedirectToAction("Login", "Account");
+                }
+
                 var testBooking = await _testBookingService.GetTestBookingByIdAsync(id);
                 if (testBooking == null)
                 {
                     TempData["ErrorMessage"] = "Test booking not found.";
                     return RedirectToAction(nameof(MyTestBookings));
                 }
+
+                // Ensure the booking belongs to the current user
+                if (testBooking.UserId != currentUserId)
+                {
+                    TempData["ErrorMessage"] = "You are not authorized to view this test booking.";
+                    return RedirectToAction(nameof(MyTestBookings));
+                }
+
                 return View(testBooking);
             }
             catch (Exception ex)
             {
                 TempData["ErrorMessage"] = $"Error retrieving test booking: {ex.Message}";
+                return RedirectToAction(nameof(MyTestBookings));
+            }
+        }
+
+        // POST: Cancel TestBooking
+        [Authorize]
+        [HttpGet]
+        public async Task<ActionResult> CancelBooking(Guid id)
+        {
+            try
+            {
+                // Get current user ID to ensure user can only cancel their own bookings
+                var userIdString = Request.Cookies["UserId"];
+                if (string.IsNullOrEmpty(userIdString))
+                {
+                    TempData["ErrorMessage"] = "Please login to cancel test booking.";
+                    return RedirectToAction("Login", "Account");
+                }
+
+                if (!Guid.TryParse(userIdString, out Guid currentUserId))
+                {
+                    TempData["ErrorMessage"] = "Invalid user session.";
+                    return RedirectToAction("Login", "Account");
+                }
+
+                var testBooking = await _testBookingService.GetTestBookingByIdAsync(id);
+                if (testBooking == null)
+                {
+                    TempData["ErrorMessage"] = "Test booking not found.";
+                    return RedirectToAction(nameof(MyTestBookings));
+                }
+
+                // Ensure the booking belongs to the current user
+                if (testBooking.UserId != currentUserId)
+                {
+                    TempData["ErrorMessage"] = "You are not authorized to cancel this test booking.";
+                    return RedirectToAction(nameof(MyTestBookings));
+                }
+
+                // Check if booking can be cancelled
+                if (testBooking.Status != "PENDING")
+                {
+                    TempData["ErrorMessage"] = "Only pending bookings can be cancelled.";
+                    return RedirectToAction(nameof(TestBookingDetails), new { id = id });
+                }
+
+                // Update booking status to cancelled
+                testBooking.Status = "CANCELLED";
+                await _testBookingService.UpdateTestBookingAsync(testBooking);
+
+                TempData["SuccessMessage"] = "Test booking has been cancelled successfully.";
+                return RedirectToAction(nameof(TestBookingDetails), new { id = id });
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = $"Error cancelling test booking: {ex.Message}";
                 return RedirectToAction(nameof(MyTestBookings));
             }
         }
