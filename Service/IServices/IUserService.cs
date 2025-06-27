@@ -17,6 +17,7 @@ namespace Service.IServices
         Task UpdateAsync(User user);
         Task DeleteAsync(Guid id);
 		Task<User?> GetUserByEmail(string email);
+		Task<List<User>> GetUsersByRoleAsync(string role);
 
 	}
 }

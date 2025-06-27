@@ -41,5 +41,10 @@ namespace Service.Services
 		{
 			return await _repo.GetUserByEmail(email);
 		}
+
+		public async Task<List<User>> GetUsersByRoleAsync(string role)
+		{
+            return await _repo.GetUsersByRoleAsync(role);
+		}
 	}
 }

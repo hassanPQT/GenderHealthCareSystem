@@ -1,0 +1,481 @@
+﻿@using BussinessObject
+
+@{
+	Layout = null;
+	var consultants = ViewBag.Consultant as List<User>;
+	var appointment  = ViewBag.Appointment as Appointment;
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from doccure.dreamstechnologies.com/html/template/booking.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:58:07 GMT -->
+<head>
+
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta name="keywords" content="practo clone, doccure, doctor appointment, Practo clone html template, doctor booking template">
+	<meta name="author" content="Practo Clone HTML Template - Doctor Booking Template">
+	<meta property="og:url" content="https://doccure.dreamstechnologies.com/html/">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Doctors Appointment HTML Website Templates | Doccure">
+	<meta property="og:description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta property="og:image" content="~/user-assets/assets/img/preview-banner.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="twitter:domain" content="https://doccure.dreamstechnologies.com/html/">
+	<meta property="twitter:url" content="https://doccure.dreamstechnologies.com/html/">
+	<meta name="twitter:title" content="Doctors Appointment HTML Website Templates | Doccure">
+	<meta name="twitter:description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta name="twitter:image" content="~/user-assets/assets/img/preview-banner.jpg">
+	<title>Doccure</title>
+
+	<!-- Favicon -->
+	<link rel="shortcut icon" href="~/user-assets/assets/img/favicon.png" type="image/x-icon">
+
+	<!-- Apple Touch Icon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="~/user-assets/assets/img/apple-touch-icon.png">
+
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/bootstrap.min.css">
+
+	<!-- Fontawesome CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/fontawesome.min.css">
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/all.min.css">
+
+	<!-- Iconsax CSS-->
+	<link rel="stylesheet" href="~/user-assets/assets/css/iconsax.css">
+
+	<!-- Feathericon CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/feather.css">
+
+	<!-- Datetimepicker CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/bootstrap-datetimepicker.min.css">
+
+	<!-- select CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/select2/css/select2.min.css">
+
+	<!-- Main CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/custom.css">
+	<style>
+		.slot-checkbox {
+			position: absolute;
+			opacity: 0;
+		}
+
+		/* Label container */
+		.visit-btns {
+			display: inline-block;
+			width: 150px !important;
+			text-align: center;
+			border: 1px solid #007bff;
+			border-radius: 30px;
+			padding: 10px 0;
+			background-color: white !important;
+			color: #007bff !important;
+			font-weight: 500;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			margin: 6px;
+			position: relative;
+			user-select: none;
+		}
+
+			/* Khi hover */
+			.visit-btns:hover {
+				background-color: #007bff !important;
+				color: white !important;
+			}
+
+				.visit-btns:hover .visit-rsn {
+					color: white !important;
+					background-color: transparent !important;
+				}
+
+			/* Khi được chọn */
+			.visit-btns.slot-selected {
+				background-color: #007bff !important;
+				color: white !important;
+			}
+
+				.visit-btns.slot-selected .visit-rsn {
+					color: white !important;
+					background-color: transparent !important;
+				}
+
+		/* Nội dung slot giờ */
+		.visit-rsn {
+			color: #007bff;
+			background-color: transparent !important;
+			font-weight: 500;
+			display: inline-block;
+			width: auto;
+			padding: 0;
+			margin: 0;
+			margin-left: 10px;
+			border-radius: 30px;
+			transition: background-color 0.3s ease, color 0.3s ease;
+		}
+
+
+
+		textarea {
+			width: 100%;
+			min-height: 100px;
+			padding: 12px 16px;
+			border: 1px solid #ccc;
+			border-radius: 12px;
+			font-size: 15px;
+			font-family: inherit;
+			resize: vertical;
+			transition: border-color 0.3s ease, box-shadow 0.3s ease;
+			outline: none;
+		}
+
+			textarea:focus {
+				border-color: #007bff;
+				box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+			}
+
+	</style>
+</head>
+<body>
+
+	<!-- Main Wrapper -->
+	<div class="main-wrapper">
+
+		<!-- Header -->
+		<header class="header header-custom header-fixed inner-header relative">
+			<div class="container">
+				<nav class="navbar navbar-expand-lg header-nav">
+					<div class="navbar-header">
+						<a id="mobile_btn" href="javascript:void(0);">
+							<span class="bar-icon">
+								<span></span>
+								<span></span>
+								<span></span>
+							</span>
+						</a>
+						<a href="index.html" class="navbar-brand logo">
+							<img src="~/user-assets/assets/img/logo.svg" class="img-fluid" alt="Logo">
+						</a>
+					</div>
+				</nav>
+			</div>
+		</header>
+		<!-- /Header -->
+		<!-- Terms -->
+		<div class="doctor-content">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-10 mx-auto">
+						<div class="booking-wizard">
+							<ul class="form-wizard-steps d-sm-flex align-items-center justify-content-center" id="progressbar2">
+								<li class="progress-active">
+									<div class="profile-step">
+										<span class="multi-steps">1</span>
+										<div class="step-section">
+											<h6>Choose Consultant</h6>
+										</div>
+									</div>
+								</li>
+								<li>
+									<div class="profile-step">
+										<span class="multi-steps">2</span>
+										<div class="step-section">
+											<h6>Choose Date & Time</h6>
+										</div>
+									</div>
+								</li>
+
+								@* <li>
+								<div class="profile-step">
+								<span class="multi-steps">4</span>
+								<div class="step-section">
+								<h6>Payment</h6>
+								</div>
+								</div>
+								</li> *@
+
+							</ul>
+						</div>
+						<div class="booking-widget multistep-form mb-5">
+							<form asp-controller="Appointment" asp-action="Update" method="post">
+								<input type="hidden" name="appointmentId" id="appointmentId"/>
+								<input type="hidden" name="consultantId" id="consultantId" />
+								<input type="hidden" name="appointmentDate" id="appointmentDate" />
+								@* 								 <input type="hidden" name="SlotIds" id="hiddenSlotIds" />
+								*@
+								<fieldset id="first">
+									<div class="card booking-card mb-0">
+										@* 									 <div class="card-header">
+										<div class="booking-header pb-0">
+										<div class="card mb-0">
+										<div class="card-body">
+										<div class="d-flex align-items-center flex-wrap rpw-gap-2 flex-wrap row-gap-2">
+										<span class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0"><img src="~/user-assets/assets/img/clients/client-15.jpg" alt=""></span>
+										<div>
+										<h4 class="mb-1">Dr. Michael Brown <span class="badge bg-orange fs-12"><i class="fa-solid fa-star me-1"></i>5.0</span></h4>
+										<p class="text-indigo mb-3 fw-medium">Psychologist</p>
+										<p class="mb-0"><i class="isax isax-location me-2"></i>5th Street - 1011 W 5th St, Suite 120, Austin, TX 78703</p>
+										</div>
+										</div>
+										</div>
+										</div>
+										</div>
+										</div> *@
+										<h6 class="mb-3">Consultant</h6>
+										@if (consultants != null)
+										{
+											<div class="d-flex flex-wrap gap-3">
+												@foreach (var item in consultants)
+												{
+													<div class="card text-center shadow-sm p-3 position-relative" style="width: 200px; border: 1px solid #007bff; border-radius: 10px;">
+														<input class="form-check-input position-absolute top-0 end-0 m-2"
+															   name="selectedConsultant" type="radio" id="@item.UserId" value="@item.UserId"
+														@(appointment != null && appointment.ConsultantId == item.UserId ? "checked" : "") />
+
+														<img src="~/user-assets/assets/img/doctors/doctor-04.jpg"
+															 class="rounded-circle mb-2"
+															 alt=""
+															 style="width: 100px; height: 100px; object-fit: cover;" />
+
+														<label class="fw-bold d-block" for="@item.UserId">@item.FullName</label>
+													</div>
+												}
+
+											</div>
+										}
+
+
+
+										<div class="card-footer">
+											<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+												<a href="javascript:void(0);" class="btn btn-md btn-dark inline-flex align-items-center rounded-pill">
+													<i class="isax isax-arrow-left-2 me-1"></i>
+													Back
+												</a>
+												<a href="javascript:void(0);" class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill"
+												   id="next-to-date">
+													Select Date and Time
+													<i class="isax isax-arrow-right-3 ms-1"></i>
+												</a>
+											</div>
+										</div>
+									</div>
+								</fieldset>
+								<fieldset>
+									<div class="card booking-card mb-0">
+										<div class="card-body booking-body">
+											<div class="card mb-0">
+												<div class="card-body pb-1">
+													<div class="row">
+														<div class="col-lg-5">
+															<div class="card">
+																<div class="card-body p-2 pt-3">
+																	<div id="datetimepickershow"></div>
+																</div>
+															</div>
+														</div>
+														<div class="col-lg-7">
+															<div class="card booking-wizard-slots">
+																<div class="card-body" id="slots-container">
+																</div>
+																<div>
+																	<label>Reason for book appointment</label>
+																	<textarea name="note" rows="4" required>@appointment?.Note</textarea>
+
+																</div>
+															</div>
+
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="card-footer">
+											<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+												<a href="javascript:void(0);" class="btn btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
+													<i class="isax isax-arrow-left-2 me-1"></i>
+													Back
+												</a>
+												<button type="submit" id="confirm-btn" class="btn btn-primary">Confirm</button>
+											</div>
+										</div>
+									</div>
+								</fieldset>
+							</form>
+
+
+
+						</div>
+						<div class="text-center">
+							<p class="mb-0">Copyright © 2025. All Rights Reserved, Doccure</p>
+						</div>
+					</div>
+				</div>
+
+
+			</div>
+		</div>
+		<!-- /Terms -->
+		<!-- Cursor -->
+		<div class="mouse-cursor cursor-outer"></div>
+		<div class="mouse-cursor cursor-inner"></div>
+		<!-- /Cursor -->
+
+	</div>
+	<!-- /Main Wrapper -->
+	<!-- jQuery -->
+	<script src="~/user-assets/assets/js/jquery-3.7.1.min.js"></script>
+
+	<!-- Bootstrap Bundle JS -->
+	<script src="~/user-assets/assets/js/bootstrap.bundle.min.js"></script>
+
+	<!-- Feather Icon JS -->
+	<script src="~/user-assets/assets/js/feather.min.js"></script>
+
+	<!-- Datetimepicker JS -->
+	<script src="~/user-assets/assets/js/moment.min.js"></script>
+	<script src="~/user-assets/assets/js/bootstrap-datetimepicker.min.js"></script>
+
+	<!-- select JS -->
+	<script src="~/user-assets/assets/plugins/select2/js/select2.min.js"></script>
+
+	<!-- Custom JS -->
+	<script src="~/user-assets/assets/js/script.js"></script>
+	<script>
+		const selectedSlotIdsFromServer = @Html.Raw(Json.Serialize(appointment?.AppointmentSlots?.Select(s => s.SlotId) ?? new List<Guid>()));
+		const appointmentDateFromServer = "@(appointment?.AppointmentDate.ToString("yyyy-MM-dd") ?? "")";
+
+		let selectedConsultantId = null;
+		let selectedSlotIds = [];
+
+		$("#next-to-date").on("click", function () {
+			const selectedRadio = document.querySelector('input[name="selectedConsultant"]:checked');
+			if (!selectedRadio) {
+				alert("Please select a consultant");
+				return;
+			}
+
+			selectedConsultantId = selectedRadio.value;
+			document.getElementById("consultantId").value = selectedConsultantId;
+			// document.querySelector("fieldset").style.display = "none";
+			// document.getElementById("date-slot-fieldset").style.display = "block";
+			const selectedDate = appointmentDateFromServer || moment().format("YYYY-MM-DD");
+			console.log("selectedDate: ", selectedDate);
+			$('#datetimepickershow').datetimepicker({
+				format: 'YYYY-MM-DD',
+				useCurrent: false, 
+				inline: true,
+				date: moment(selectedDate, "YYYY-MM-DD")
+			});
+
+
+			// Lấy ngày hiện tại ngay khi khởi tạo
+			
+			document.getElementById("appointmentDate").value = selectedDate;
+			console.log("consultantId : ", selectedConsultantId);
+			console.log("date (default): ", selectedDate);
+			$('#datetimepickershow').data("DateTimePicker").date(moment(selectedDate, "YYYY-MM-DD"));
+
+			fetchSlots(selectedConsultantId, selectedDate);
+
+			// Bắt sự kiện đổi ngày
+			$('#datetimepickershow').on("dp.change", function (e) {
+				const selectedDate = e.date.format("YYYY-MM-DD");
+				document.getElementById("appointmentDate").value = selectedDate;
+				console.log("consultantId : ", selectedConsultantId);
+				console.log("date (selected): ", selectedDate);
+				fetchSlots(selectedConsultantId, selectedDate);
+			});
+
+		});
+
+		function fetchSlots(consultantId, date) {
+			const appointmentId = window.location.pathname.split("/").pop();
+			document.getElementById("appointmentId").value = appointmentId;
+			fetch(`/appointment/slots/update?id=${appointmentId}`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					consultantId: consultantId,
+					date: date
+				})
+			})
+				.then(res => {
+					if (!res.ok) throw new Error("HTTP error " + res.status);
+					return res.json();
+				})
+				.then(slots => renderSlots(slots))
+				.catch(err => console.error("Fetch error:", err));
+		}
+
+
+
+
+		function renderSlots(slots) {
+			const container = document.getElementById("slots-container");
+			container.innerHTML = "";
+
+			if (slots.length === 0) {
+				container.innerHTML = "<p class='text-muted'>No available slots for this date.</p>";
+				return;
+			}
+
+			const selectedDate = document.getElementById("appointmentDate").value;
+
+			const row = document.createElement("div");
+			row.className = "token-slot mt-2 mb-2 d-flex flex-wrap gap-2";
+
+			slots.forEach(slot => {
+				const div = document.createElement("div");
+				div.className = "form-check-inline visits me-0";
+
+				const inputId = `slot-${slot.id}`;
+
+				const isChecked = selectedSlotIdsFromServer.includes(slot.id) && selectedDate === appointmentDateFromServer;
+
+				div.innerHTML = `
+					<input type="checkbox" class="slot-checkbox" name="SlotIds" id="${inputId}" value="${slot.id}" ${isChecked ? "checked" : ""}>
+					<label class="visit-btns ${isChecked ? "slot-selected" : ""}" for="${inputId}">
+						<span class="visit-rsn">${slot.startTime} - ${slot.endTime}</span>
+					</label>
+				`;
+
+				row.appendChild(div);
+			});
+
+			container.appendChild(row);
+
+			container.querySelectorAll(".slot-checkbox").forEach(checkbox => {
+				checkbox.addEventListener("change", function () {
+					const label = container.querySelector(`label[for="${this.id}"]`);
+					const slotId = this.value;
+
+					if (this.checked) {
+						label.classList.add("slot-selected");
+						if (!selectedSlotIds.includes(slotId)) {
+							selectedSlotIds.push(slotId);
+						}
+					} else {
+						label.classList.remove("slot-selected");
+						selectedSlotIds = selectedSlotIds.filter(id => id !== slotId);
+					}
+					console.log("Current selectedSlotIds:", selectedSlotIds);
+				});
+			});
+		}
+
+
+
+
+
+
+
+	</script>
+</body>
+
+<!-- Mirrored from doccure.dreamstechnologies.com/html/template/booking.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:58:09 GMT -->
+</html>

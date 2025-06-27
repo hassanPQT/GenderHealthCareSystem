@@ -30,21 +30,19 @@ namespace Repository.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasDefaultValueSql("NEWID()");
 
-                    b.Property<DateTime>("AppointmentDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("AppointmentDate")
+                        .HasColumnType("date");
 
                     b.Property<Guid?>("ConsultantId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<TimeOnly>("EndTime")
-                        .HasColumnType("time");
 
                     b.Property<string>("MeetingUrl")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<TimeOnly>("StartTime")
-                        .HasColumnType("time");
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -61,6 +59,21 @@ namespace Repository.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Appointment", (string)null);
+                });
+
+            modelBuilder.Entity("BussinessObject.AppointmentSlots", b =>
+                {
+                    b.Property<Guid>("AppointmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SlotId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("AppointmentId", "SlotId");
+
+                    b.HasIndex("SlotId");
+
+                    b.ToTable("AppointmentSlots", (string)null);
                 });
 
             modelBuilder.Entity("BussinessObject.Blog", b =>
@@ -353,6 +366,24 @@ namespace Repository.Migrations
                         });
                 });
 
+            modelBuilder.Entity("BussinessObject.Slot", b =>
+                {
+                    b.Property<Guid>("SlotId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValueSql("NEWID()");
+
+                    b.Property<TimeOnly>("EndTime")
+                        .HasColumnType("time");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time");
+
+                    b.HasKey("SlotId");
+
+                    b.ToTable("Slot", (string)null);
+                });
+
             modelBuilder.Entity("BussinessObject.TestBooking", b =>
                 {
                     b.Property<Guid>("TestBookingId")
@@ -469,7 +500,8 @@ namespace Repository.Migrations
 
                     b.Property<string>("Password")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("PhoneNumber")
                         .HasMaxLength(10)
@@ -513,6 +545,27 @@ namespace Repository.Migrations
                     b.Navigation("Consultant");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("BussinessObject.AppointmentSlots", b =>
+                {
+                    b.HasOne("BussinessObject.Appointment", "Appointment")
+                        .WithMany("AppointmentSlots")
+                        .HasForeignKey("AppointmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_AppointmentSlots_Appointment");
+
+                    b.HasOne("BussinessObject.Slot", "Slot")
+                        .WithMany("AppointmentSlots")
+                        .HasForeignKey("SlotId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_AppointmentSlots_Slot");
+
+                    b.Navigation("Appointment");
+
+                    b.Navigation("Slot");
                 });
 
             modelBuilder.Entity("BussinessObject.Blog", b =>
@@ -649,6 +702,8 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("BussinessObject.Appointment", b =>
                 {
+                    b.Navigation("AppointmentSlots");
+
                     b.Navigation("Payment")
                         .IsRequired();
                 });
@@ -656,6 +711,11 @@ namespace Repository.Migrations
             modelBuilder.Entity("BussinessObject.Service", b =>
                 {
                     b.Navigation("TestResults");
+                });
+
+            modelBuilder.Entity("BussinessObject.Slot", b =>
+                {
+                    b.Navigation("AppointmentSlots");
                 });
 
             modelBuilder.Entity("BussinessObject.TestBooking", b =>

@@ -24,7 +24,10 @@ namespace Repository
         public DbSet<Feedback> Feedbacks { get; set; }
         public DbSet<MenstrualCycle> MenstrualCycles { get; set; }
         public DbSet<Question> Questions { get; set; }
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+
+        public DbSet<Slot> Slots { get; set; }
+        public DbSet<AppointmentSlots> AppointmentSlots { get; set; }
+		protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<User>(entity =>
             {
@@ -178,7 +181,28 @@ namespace Repository
 
                 
             });
+            modelBuilder.Entity<Slot>(entity =>
+            {
+                entity.ToTable("Slot");
+				entity.HasKey(e => e.SlotId);
+                entity.Property(e => e.SlotId).HasDefaultValueSql("NEWID()").ValueGeneratedOnAdd();
+			});
 
+            modelBuilder.Entity<AppointmentSlots>(entity =>
+            {
+                entity.ToTable("AppointmentSlots");
+				entity.HasKey(e => new { e.AppointmentId, e.SlotId });
+
+				entity.HasOne(e => e.Appointment)
+					  .WithMany(a => a.AppointmentSlots)
+					  .HasForeignKey(e => e.AppointmentId)
+					  .HasConstraintName("FK_AppointmentSlots_Appointment");
+
+				entity.HasOne(e => e.Slot)
+					  .WithMany(s => s.AppointmentSlots)
+					  .HasForeignKey(e => e.SlotId)
+					  .HasConstraintName("FK_AppointmentSlots_Slot");
+			});
           
 
             modelBuilder.Entity<Blog>(entity =>
@@ -210,20 +234,6 @@ namespace Repository
                 entity.HasOne(f => f.TestBooking)
                       .WithOne(s => s.Feedback)
                        .HasForeignKey<Feedback>(e => e.TestBookingId);
-
-                entity.HasData(
-                    new Feedback
-                    {
-                        FeedbackId = Guid.Parse("99999999-9999-9999-9999-999999999999"),
-                        Title = "Great Service",
-                        Content = "The service was excellent!",
-                        Rating = 5,
-                        PublishDate = DateTime.Now.AddDays(-2),
-                        UserId = Guid.Parse("11111111-1111-1111-1111-111111111111"),
-                        TestBookingId = Guid.Parse("44444444-4444-4444-4444-444444444444"),
-                        IsActive = true
-                    }
-                );
 
             });
 

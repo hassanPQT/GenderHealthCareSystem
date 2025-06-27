@@ -167,7 +167,15 @@ namespace PRN222_Final.Controllers
                 var name = claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
                 var picture = claims.FirstOrDefault(c => c.Type == "picture")?.Value;
 
-                if (string.IsNullOrEmpty(email))
+				var accessToken = result.Properties.GetTokenValue("access_token");
+				var refreshToken = result.Properties.GetTokenValue("refresh_token");
+				var expiry = result.Properties.GetTokenValue("expires_at");
+
+				HttpContext.Session.SetString("GoogleAccessToken", accessToken ?? "");
+				HttpContext.Session.SetString("GoogleRefreshToken", refreshToken ?? "");
+				HttpContext.Session.SetString("TokenExpireAt", expiry ?? "");
+
+				if (string.IsNullOrEmpty(email))
                 {
                     return RedirectToAction("Login");
                 }
