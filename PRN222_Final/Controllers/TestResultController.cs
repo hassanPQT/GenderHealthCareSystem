@@ -10,10 +10,14 @@ namespace PRN222_Final.Controllers
     public class TestResultController : Controller
     {
         private readonly ITestBookingService _testBookingService;
+        private readonly ITestResultService _testResultService;
+        private readonly IUserService _userService;
 
-        public TestResultController(ITestBookingService testBookingService)
+        public TestResultController(ITestBookingService testBookingService, ITestResultService testResultService, IUserService userService)
         {
             _testBookingService = testBookingService;
+            _testResultService = testResultService;
+            _userService = userService;
         }
 
         // GET: TestResult
@@ -40,17 +44,20 @@ namespace PRN222_Final.Controllers
 
                 foreach (var booking in testBookings.Where(b => b.Status == "COMPLETED"))
                 {
-                    // Mock test results for demonstration
-                    var mockTestResults = GetMockTestResults(booking.TestBookingId);
+                    // Get actual test results from the database
+                    var testResults = await _testResultService.GetTestResultsByBookingIdAsync(booking.TestBookingId);
                     
                     testResultsList.Add(new TestResultListViewModel
                     {
                         TestBookingId = booking.TestBookingId,
                         BookingNumber = $"TB{booking.TestBookingId.ToString("N")[..6].ToUpper()}",
-                        PatientName = "John Doe", // Mock data - you would get this from user service
+                        PatientName = "Patient", // You can get this from user service if needed
                         TestDate = booking.BookingDate,
-                        Status = booking.Status,
-                        TestResults = mockTestResults,
+                        SampleReceivedDate = testResults.FirstOrDefault()?.SampleReceivedDate,
+                        ResultDate = testResults.FirstOrDefault()?.ResultDate,
+                        Status = testResults.Any() && testResults.All(r => r.Status),
+                        ServiceId = testResults.FirstOrDefault()?.ServiceId ?? Guid.Empty,
+                        TestResults = testResults.ToList(),
                         TestBooking = booking
                     });
                 }
@@ -96,17 +103,20 @@ namespace PRN222_Final.Controllers
                     return RedirectToAction(nameof(Index));
                 }
 
-                // Mock test results for demonstration
-                var mockTestResults = GetMockTestResults(bookingId);
+                // Get actual test results from the database
+                var testResults = await _testResultService.GetTestResultsByBookingIdAsync(bookingId);
 
                 var viewModel = new TestResultListViewModel
                 {
                     TestBookingId = testBooking.TestBookingId,
                     BookingNumber = $"TB{testBooking.TestBookingId.ToString("N")[..6].ToUpper()}",
-                    PatientName = "John Doe", // Mock data
+                    PatientName = "Patient", // You can get this from user service if needed
                     TestDate = testBooking.BookingDate,
-                    Status = testBooking.Status,
-                    TestResults = mockTestResults,
+                    SampleReceivedDate = testResults.FirstOrDefault()?.SampleReceivedDate,
+                    ResultDate = testResults.FirstOrDefault()?.ResultDate,
+                    Status = testResults.Any() && testResults.All(r => r.Status),
+                    ServiceId = testResults.FirstOrDefault()?.ServiceId ?? Guid.Empty,
+                    TestResults = testResults.ToList(),
                     TestBooking = testBooking
                 };
 
@@ -131,17 +141,39 @@ namespace PRN222_Final.Controllers
                     return RedirectToAction("MyTestBookings", "Booking");
                 }
 
+                // Get existing test results for this booking
+                var existingResults = await _testResultService.GetTestResultsByBookingIdAsync(bookingId);
+
                 var viewModel = new TestResultCreateViewModel
                 {
                     TestBookingId = bookingId,
                     TestBooking = testBooking,
-                    PatientName = "John Doe", // Mock data
+                    PatientName = "Patient", // You can get this from user service
                     BookingNumber = $"TB{testBooking.TestBookingId.ToString("N")[..6].ToUpper()}",
-                    TestResults = new List<TestResultItemViewModel>
+                    TestResults = existingResults.Select(r => new TestResultItemViewModel
                     {
-                        new TestResultItemViewModel() // Start with one empty test result
-                    }
+                        TestName = r.TestName,
+                        ResultDetail = r.ResultDetail,
+                        TestDate = r.TestDate,
+                        SampleReceivedDate = r.SampleReceivedDate,
+                        ResultDate = r.ResultDate,
+                        Status = r.Status,
+                        ServiceId = r.ServiceId,
+                        TestBookingId = r.TestBookingId
+                    }).ToList()
                 };
+
+                // If no existing results, add one empty template
+                if (!viewModel.TestResults.Any())
+                {
+                    viewModel.TestResults.Add(new TestResultItemViewModel
+                    {
+                        TestBookingId = bookingId,
+                        TestDate = testBooking.BookingDate,
+                        SampleReceivedDate = DateTime.Now.AddDays(-1), // Default to yesterday
+                        ResultDate = DateTime.Now
+                    });
+                }
 
                 return View(viewModel);
             }
@@ -164,25 +196,61 @@ namespace PRN222_Final.Controllers
                     // Reload the test booking data
                     var testBooking = await _testBookingService.GetTestBookingByIdAsync(model.TestBookingId);
                     model.TestBooking = testBooking;
-                    model.PatientName = "John Doe"; // Mock data
+                    model.PatientName = "Patient"; // You can get this from user service
                     model.BookingNumber = $"TB{testBooking.TestBookingId.ToString("N")[..6].ToUpper()}";
                     
                     TempData["ErrorMessage"] = "Please fill in all required fields correctly.";
                     return View(model);
                 }
 
-                // For now, just simulate saving test results
-                // In a real implementation, you would save to database here
+                // Save or update test results
+                foreach (var testResultItem in model.TestResults)
+                {
+                    // Check if this is an update or new result
+                    var existingResults = await _testResultService.GetTestResultsByBookingIdAsync(model.TestBookingId);
+                    var existingResult = existingResults.FirstOrDefault(r => r.TestName == testResultItem.TestName);
+
+                    if (existingResult != null)
+                    {
+                        // Update existing result
+                        existingResult.ResultDetail = testResultItem.ResultDetail;
+                        existingResult.TestDate = testResultItem.TestDate;
+                        existingResult.SampleReceivedDate = testResultItem.SampleReceivedDate;
+                        existingResult.ResultDate = testResultItem.ResultDate;
+                        existingResult.Status = testResultItem.Status;
+                        existingResult.ServiceId = testResultItem.ServiceId;
+
+                        await _testResultService.UpdateTestResultAsync(existingResult);
+                    }
+                    else
+                    {
+                        // Create new result
+                        var newTestResult = new TestResult
+                        {
+                            TestResultId = Guid.NewGuid(),
+                            TestBookingId = model.TestBookingId,
+                            TestName = testResultItem.TestName,
+                            ResultDetail = testResultItem.ResultDetail,
+                            TestDate = testResultItem.TestDate,
+                            SampleReceivedDate = testResultItem.SampleReceivedDate,
+                            ResultDate = testResultItem.ResultDate,
+                            Status = testResultItem.Status,
+                            ServiceId = testResultItem.ServiceId
+                        };
+
+                        await _testResultService.CreateTestResultAsync(newTestResult);
+                    }
+                }
                 
-                // Update test booking status to COMPLETED
+                // Update test booking status to COMPLETED if all results are completed
                 var booking = await _testBookingService.GetTestBookingByIdAsync(model.TestBookingId);
-                if (booking != null)
+                if (booking != null && model.TestResults.All(r => r.Status))
                 {
                     booking.Status = "COMPLETED";
                     await _testBookingService.UpdateTestBookingAsync(booking);
                 }
 
-                TempData["SuccessMessage"] = "Test results have been created successfully.";
+                TempData["SuccessMessage"] = "Test results have been saved successfully.";
                 return RedirectToAction(nameof(Details), new { bookingId = model.TestBookingId });
             }
             catch (Exception ex)
@@ -229,51 +297,111 @@ namespace PRN222_Final.Controllers
             }
         }
 
-        // Mock data method for demonstration
-        private List<PRN222_Final.Models.TestResult> GetMockTestResults(Guid bookingId)
+        // GET: TestResult/Edit/{testResultId}
+        public async Task<ActionResult> Edit(Guid testResultId)
         {
-            return new List<PRN222_Final.Models.TestResult>
+            try
             {
-                new PRN222_Final.Models.TestResult
+                var testResult = await _testResultService.GetTestResultByIdAsync(testResultId);
+                if (testResult == null)
                 {
-                    TestResultId = Guid.NewGuid(),
-                    TestBookingId = bookingId,
-                    TestName = "Blood Glucose",
-                    ResultValue = "95",
-                    ReferenceRange = "70-100",
-                    Unit = "mg/dL",
-                    Status = "NORMAL",
-                    DoctorNotes = "Within normal range",
-                    TestDate = DateTime.Now.AddDays(-1),
-                    ResultDate = DateTime.Now
-                },
-                new PRN222_Final.Models.TestResult
-                {
-                    TestResultId = Guid.NewGuid(),
-                    TestBookingId = bookingId,
-                    TestName = "Cholesterol Total",
-                    ResultValue = "220",
-                    ReferenceRange = "< 200",
-                    Unit = "mg/dL",
-                    Status = "HIGH",
-                    DoctorNotes = "Slightly elevated, recommend dietary changes",
-                    TestDate = DateTime.Now.AddDays(-1),
-                    ResultDate = DateTime.Now
-                },
-                new PRN222_Final.Models.TestResult
-                {
-                    TestResultId = Guid.NewGuid(),
-                    TestBookingId = bookingId,
-                    TestName = "Blood Pressure Systolic",
-                    ResultValue = "125",
-                    ReferenceRange = "90-140",
-                    Unit = "mmHg",
-                    Status = "NORMAL",
-                    DoctorNotes = "Good blood pressure reading",
-                    TestDate = DateTime.Now.AddDays(-1),
-                    ResultDate = DateTime.Now
+                    TempData["ErrorMessage"] = "Test result not found.";
+                    return RedirectToAction(nameof(Index));
                 }
-            };
+
+                var viewModel = new TestResultViewModel
+                {
+                    TestResultId = testResult.TestResultId,
+                    TestBookingId = testResult.TestBookingId,
+                    TestName = testResult.TestName,
+                    ResultDetail = testResult.ResultDetail,
+                    TestDate = testResult.TestDate,
+                    SampleReceivedDate = testResult.SampleReceivedDate,
+                    ResultDate = testResult.ResultDate,
+                    Status = testResult.Status,
+                    ServiceId = testResult.ServiceId
+                };
+
+                return View(viewModel);
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = $"Error loading test result: {ex.Message}";
+                return RedirectToAction(nameof(Index));
+            }
         }
+
+        // POST: TestResult/Edit
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> Edit(TestResultViewModel model)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return View(model);
+                }
+
+                if (!model.TestResultId.HasValue)
+                {
+                    TempData["ErrorMessage"] = "Invalid test result ID.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                var testResult = await _testResultService.GetTestResultByIdAsync(model.TestResultId.Value);
+                if (testResult == null)
+                {
+                    TempData["ErrorMessage"] = "Test result not found.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                // Update test result
+                testResult.TestName = model.TestName;
+                testResult.ResultDetail = model.ResultDetail;
+                testResult.TestDate = model.TestDate;
+                testResult.SampleReceivedDate = model.SampleReceivedDate;
+                testResult.ResultDate = model.ResultDate;
+                testResult.Status = model.Status;
+                testResult.ServiceId = model.ServiceId;
+
+                await _testResultService.UpdateTestResultAsync(testResult);
+
+                TempData["SuccessMessage"] = "Test result updated successfully.";
+                return RedirectToAction(nameof(Details), new { bookingId = testResult.TestBookingId });
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = $"Error updating test result: {ex.Message}";
+                return View(model);
+            }
+        }
+
+        // POST: TestResult/Delete/{testResultId}
+        [HttpPost]
+        public async Task<ActionResult> Delete(Guid testResultId)
+        {
+            try
+            {
+                var testResult = await _testResultService.GetTestResultByIdAsync(testResultId);
+                if (testResult == null)
+                {
+                    TempData["ErrorMessage"] = "Test result not found.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                var bookingId = testResult.TestBookingId;
+                await _testResultService.DeleteTestResultAsync(testResultId);
+
+                TempData["SuccessMessage"] = "Test result deleted successfully.";
+                return RedirectToAction(nameof(Details), new { bookingId = bookingId });
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = $"Error deleting test result: {ex.Message}";
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
     }
 }

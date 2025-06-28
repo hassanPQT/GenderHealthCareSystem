@@ -2,31 +2,7 @@ using BussinessObject;
 using System.ComponentModel.DataAnnotations;
 
 namespace PRN222_Final.Models
-{
-    // Simple TestResult entity (you might need to add this to your BussinessObject project)
-    public class TestResult
-    {
-        public Guid TestResultId { get; set; }
-        public Guid TestBookingId { get; set; }
-        public string TestName { get; set; } = string.Empty;
-        public string ResultValue { get; set; } = string.Empty;
-        public string? ReferenceRange { get; set; }
-        public string? Unit { get; set; }
-        public string Status { get; set; } = "NORMAL"; // NORMAL, ABNORMAL, HIGH, LOW
-        public string? DoctorNotes { get; set; }
-        public DateTime TestDate { get; set; }
-        public DateTime ResultDate { get; set; }
-    }
-
-    // Simple service interface (you might need to add this to your Service project)
-    public interface ITestResultService
-    {
-        Task<IEnumerable<TestResult>> GetTestResultsByBookingIdAsync(Guid bookingId);
-        Task<TestResult?> GetTestResultByIdAsync(Guid id);
-        Task<TestResult> CreateTestResultAsync(TestResult testResult);
-        Task<TestResult> UpdateTestResultAsync(TestResult testResult);
-        Task<bool> DeleteTestResultAsync(Guid id);
-    }
+{   
     public class TestResultViewModel
     {
         public Guid? TestResultId { get; set; }
@@ -39,30 +15,32 @@ namespace PRN222_Final.Models
         public string TestName { get; set; } = string.Empty;
         
         [Required]
-        [Display(Name = "Result Value")]
-        public string ResultValue { get; set; } = string.Empty;
-        
-        [Display(Name = "Reference Range")]
-        public string? ReferenceRange { get; set; }
-        
-        [Display(Name = "Unit")]
-        public string? Unit { get; set; }
+        [MaxLength(50)]
+        [Display(Name = "Result Detail")]
+        public string? ResultDetail { get; set; }
         
         [Required]
-        [Display(Name = "Status")]
-        public string Status { get; set; } = "NORMAL"; // NORMAL, ABNORMAL, HIGH, LOW
-        
-        [Display(Name = "Doctor Notes")]
-        public string? DoctorNotes { get; set; }
-        
         [Display(Name = "Test Date")]
         public DateTime TestDate { get; set; } = DateTime.Now;
         
+        [Required]
+        [Display(Name = "Sample Received Date")]
+        public DateTime? SampleReceivedDate { get; set; }
+        
+        [Required]
         [Display(Name = "Result Date")]
-        public DateTime ResultDate { get; set; } = DateTime.Now;
+        public DateTime? ResultDate { get; set; }
+        
+        [Display(Name = "Status")]
+        public bool Status { get; set; }
+        
+        [Required]
+        [Display(Name = "Service")]
+        public Guid ServiceId { get; set; }
         
         // Navigation properties for display
         public TestBooking? TestBooking { get; set; }
+        public BussinessObject.Service? Service { get; set; }
         public string? PatientName { get; set; }
         public string? BookingNumber { get; set; }
     }
@@ -90,21 +68,31 @@ namespace PRN222_Final.Models
         public string TestName { get; set; } = string.Empty;
         
         [Required]
-        [Display(Name = "Result Value")]
-        public string ResultValue { get; set; } = string.Empty;
-        
-        [Display(Name = "Reference Range")]
-        public string? ReferenceRange { get; set; }
-        
-        [Display(Name = "Unit")]
-        public string? Unit { get; set; }
+        [MaxLength(50)]
+        [Display(Name = "Result Detail")]
+        public string? ResultDetail { get; set; }
         
         [Required]
-        [Display(Name = "Status")]
-        public string Status { get; set; } = "NORMAL";
+        [Display(Name = "Test Date")]
+        public DateTime TestDate { get; set; } = DateTime.Now;
         
-        [Display(Name = "Notes")]
-        public string? Notes { get; set; }
+        [Required]
+        [Display(Name = "Sample Received Date")]
+        public DateTime? SampleReceivedDate { get; set; }
+        
+        [Required]
+        [Display(Name = "Result Date")]
+        public DateTime? ResultDate { get; set; }
+        
+        [Display(Name = "Status")]
+        public bool Status { get; set; }
+        
+        [Required]
+        [Display(Name = "Service")]
+        public Guid ServiceId { get; set; }
+        
+        [Required]
+        public Guid TestBookingId { get; set; }
     }
 
     public class TestResultListViewModel
@@ -113,8 +101,12 @@ namespace PRN222_Final.Models
         public string BookingNumber { get; set; } = string.Empty;
         public string PatientName { get; set; } = string.Empty;
         public DateTime TestDate { get; set; }
-        public string Status { get; set; } = string.Empty;
+        public DateTime? SampleReceivedDate { get; set; }
+        public DateTime? ResultDate { get; set; }
+        public bool Status { get; set; }
+        public Guid ServiceId { get; set; }
         public List<TestResult> TestResults { get; set; } = new List<TestResult>();
         public TestBooking? TestBooking { get; set; }
+        public BussinessObject.Service? Service { get; set; }
     }
 }

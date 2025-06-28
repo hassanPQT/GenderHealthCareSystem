@@ -32,7 +32,9 @@ namespace PRN222_Final
             builder.Services.AddScoped<IBlogService, BlogService>();
 			builder.Services.AddScoped<IUserRepositories, UserRepositories>();
             builder.Services.AddScoped<IBlogRespository, BlogRespository>();
-			builder.Services.AddDbContext<AppDbContext>(options =>
+            builder.Services.AddScoped<ITestResultRepository, TestResultRepository>();
+            builder.Services.AddScoped<ITestResultService, TestResultService>();
+            builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             
