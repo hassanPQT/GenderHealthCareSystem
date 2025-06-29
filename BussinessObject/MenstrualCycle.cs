@@ -17,7 +17,7 @@ namespace BussinessObject
 		public Guid UserId { get; set; }
 
 		public DateOnly StartDate { get; set; }
-		public DateOnly EndDate { get; set; }
+		public DateOnly? EndDate { get; set; }
 		public int? PeriodLength { get; set; }
 		public int? CycleLength { get; set; }
 		public DateOnly? OvulationDate { get; set; }

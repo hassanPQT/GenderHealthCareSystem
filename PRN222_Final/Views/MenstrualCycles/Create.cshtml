@@ -1,4 +1,4 @@
-﻿@model PRN222_Final.Models.CreateMenstrualCyclesModel
+﻿@model PRN222_Final.Models.CycleInputViewModel
 @{
     Layout = "~/Views/Shared/User_Dashboard_Share.cshtml";
 }
@@ -15,15 +15,6 @@
         padding: 20px;
         min-height: 100vh;
     }
-
-    /* .container {
-                        max-width: 400px;
-                        margin: 0 auto;
-                        background: white;
-                        border-radius: 16px;
-                        padding: 24px;
-                        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-                    } */
 
     .header {
         text-align: center;
@@ -133,7 +124,7 @@
 
     .form-select {
         width: 100%;
-        padding: 5px;
+        padding: 16px;
         border: 2px solid #e5e7eb;
         border-radius: 8px;
         font-size: 16px;
@@ -189,120 +180,305 @@
     .period-icon::before {
         content: '🩸';
     }
+
+    .setting-card {
+        margin-bottom: 24px;
+    }
+
+    .form-section {
+        display: none;
+    }
+
+        .form-section.active {
+            display: block;
+        }
 </style>
+
 <div class="col-lg-8 col-xl-9">
     <div class="card">
         <div class="card-body">
             <div class="border-bottom pb-3 mb-3">
                 <h5>Track Menstrual Cycle</h5>
             </div>
+
+            <!-- Chọn loại chu kỳ -->
+            <div class="setting-card">
+                <label class="form-label mb-2">
+                    Choose Calculation Method <span class="text-danger">*</span>
+                </label>
+                <p class="text-muted mb-2">
+                    Choose the calculation method that suits you best.
+                </p>
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <div class="option-card selected text-center py-3 border rounded"
+                             data-value="regular" id="regularOption">
+                            <div class="option-icon calendar-icon mb-2"></div>
+                            <div class="option-text fw-bold">Regular menstrual cycle</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="option-card text-center py-3 border rounded"
+                             data-value="irregular" id="irregularOption">
+                            <div class="option-icon period-icon mb-2"></div>
+                            <div class="option-text fw-bold">Irregular menstrual cycle</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORM dùng chung -->
             <form asp-action="Create" asp-controller="MenstrualCycles" method="post">
-                <!-- Phương pháp tính -->
-                <div class="setting-card">
-                    <label class="form-label mb-2">
-                        Choose Calculation Method <span class="text-danger">*</span>
-                    </label>
-                    <p class="text-muted mb-2">
-                        Choose the calculation method that suits you best.
-                    </p>
-                    <div class="row g-2">
-                        <div class="col-md-6">
-                            <div class="option-card selected text-center py-3 border rounded"
-                                 data-value="regular">
-                                <div class="option-icon calendar-icon mb-2"></div>
-                                <div class="option-text fw-bold">Regular menstrual cycle</div>
-                            </div>
+                <input type="hidden" asp-for="CycleType" id="cycleTypeInput" value="regular" />
+
+                <!-- REGULAR FORM -->
+                <div id="regularForm" class="form-section active">
+                    <div class="setting-card">
+                        <label class="form-label">First day of your most recent menstrual period <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" asp-for="RegularCycle.StartDate" />
+                        <span asp-validation-for="RegularCycle.StartDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Last day of your most recent menstrual period <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" asp-for="RegularCycle.EndDate" />
+                        <span asp-validation-for="RegularCycle.EndDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Number of menstruation days <span class="text-danger">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-select" asp-for="RegularCycle.PeriodLength">
+                                <option value="">-- Select --</option>
+                                @for (int i = 3; i <= 10; i++)
+                                {
+                                    <option value="@i">@i days</option>
+                                }
+                            </select>
                         </div>
-                        <div class="col-md-6">
-                            <div class="option-card text-center py-3 border rounded"
-                                 data-value="irregular">
-                                <div class="option-icon period-icon mb-2"></div>
-                                <div class="option-text fw-bold">Irregular menstrual cycle</div>
-                            </div>
-                        </div>
-                        <!-- OPTIONAL: nếu backend có xử lý kiểu kỳ kinh -->
-                        <input type="hidden" id="CycleType" name="Note" value="regular" />
+                        <span asp-validation-for="RegularCycle.PeriodLength" class="text-danger"></span>
                     </div>
                 </div>
 
-                <!-- Ngày bắt đầu -->
-                <div class="setting-card">
-                    <label class="form-label">
-                        First day of your most recent menstrual period <span class="text-danger">*</span>
-                    </label>
-                    <input type="date" class="form-control" asp-for="StartDate" required />
-                    <span asp-validation-for="StartDate" class="text-danger"></span>
-                </div>
-
-                <!-- Ngày kết thúc -->
-                <div class="setting-card">
-                    <label class="form-label">
-                        Last day of your most recent menstrual period <span class="text-danger">*</span>
-                    </label>
-                    <input type="date" class="form-control" asp-for="EndDate" required />
-                    <span asp-validation-for="EndDate" class="text-danger"></span>
-                </div>
-
-                <!-- Số ngày hành kinh -->
-                <div class="setting-card">
-                    <label class="form-label">
-                        Number of menstruation days <span class="text-danger">*</span>
-                    </label>
-                    <div class="select-wrapper">
-                        <select class="form-select" asp-for="PeriodLength" required>
-                            <option value="">-- Select --</option>
-                            @for (int i = 3; i <= 10; i++)
-                            {
-                                <option value="@i">@i days</option>
-                            }
-                        </select>
+                <!-- IRREGULAR FORM -->
+                <div id="irregularForm" class="form-section">
+                    <div class="setting-card">
+                        <label class="form-label">First day of your most recent menstrual period <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" asp-for="IrregularCycle.StartDate" />
+                        <span asp-validation-for="IrregularCycle.StartDate" class="text-danger"></span>
                     </div>
-                    <span asp-validation-for="PeriodLength" class="text-danger"></span>
+
+                    <div class="setting-card">
+                        <label class="form-label">Shortest menstrual cycle length <span class="text-danger">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-select" asp-for="IrregularCycle.ShortestCycleLength">
+                                <option value="">-- Select --</option>
+                                @for (int i = 21; i <= 35; i++)
+                                {
+                                    <option value="@i">@i days</option>
+                                }
+                            </select>
+                        </div>
+                        <span asp-validation-for="IrregularCycle.ShortestCycleLength" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Longest menstrual cycle length <span class="text-danger">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-select" asp-for="IrregularCycle.LongestCycleLength">
+                                <option value="">-- Select --</option>
+                                @for (int i = 21; i <= 45; i++)
+                                {
+                                    <option value="@i">@i days</option>
+                                }
+                            </select>
+                        </div>
+                        <span asp-validation-for="IrregularCycle.LongestCycleLength" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Number of menstruation days <span class="text-danger">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-select" asp-for="IrregularCycle.PeriodLength">
+                                <option value="">-- Select --</option>
+                                @for (int i = 3; i <= 10; i++)
+                                {
+                                    <option value="@i">@i days</option>
+                                }
+                            </select>
+                        </div>
+                        <span asp-validation-for="IrregularCycle.PeriodLength" class="text-danger"></span>
+                    </div>
                 </div>
 
                 <!-- Submit -->
                 <div class="modal-btn text-end mt-3">
-                    <button type="submit" class="btn btn-md btn-primary-gradient rounded-pill">
-                        Calculate
-                    </button>
+                    <button type="submit" class="btn btn-md btn-primary-gradient rounded-pill">Calculate</button>
                 </div>
             </form>
         </div>
     </div>
-
 </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="border-bottom pb-3 mb-3">
+                <h5>Track Menstrual Cycle</h5>
+            </div>
+
+            <!-- Phương pháp tính -->
+            <div class="setting-card">
+                <label class="form-label mb-2">
+                    Choose Calculation Method <span class="text-danger">*</span>
+                </label>
+                <p class="text-muted mb-2">
+                    Choose the calculation method that suits you best.
+                </p>
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <div class="option-card selected text-center py-3 border rounded"
+                             data-value="regular" id="regularOption">
+                            <div class="option-icon calendar-icon mb-2"></div>
+                            <div class="option-text fw-bold">Regular menstrual cycle</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="option-card text-center py-3 border rounded"
+                             data-value="irregular" id="irregularOption">
+                            <div class="option-icon period-icon mb-2"></div>
+                            <div class="option-text fw-bold">Irregular menstrual cycle</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORM dùng chung -->
+            <form asp-action="Create" asp-controller="MenstrualCycles" method="post">
+                <input type="hidden" asp-for="CycleType" id="cycleTypeInput" />
+
+                <!-- REGULAR FORM -->
+                <div id="regularForm" class="form-section active">
+                    <div class="setting-card">
+                        <label class="form-label">First day of your most recent menstrual period <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" asp-for="RegularCycle.StartDate" />
+                        <span asp-validation-for="RegularCycle.StartDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Last day of your most recent menstrual period <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" asp-for="RegularCycle.EndDate" />
+                        <span asp-validation-for="RegularCycle.EndDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Number of menstruation days <span class="text-danger">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-select" asp-for="RegularCycle.PeriodLength">
+                                <option value="">-- Select --</option>
+                                @for (int i = 3; i <= 10; i++)
+                                {
+                                    <option value="@i">@i days</option>
+                                }
+                            </select>
+                        </div>
+                        <span asp-validation-for="RegularCycle.PeriodLength" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- IRREGULAR FORM -->
+                <div id="irregularForm" class="form-section">
+                    <div class="setting-card">
+                        <label class="form-label">First day of your most recent menstrual period <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" asp-for="IrregularCycle.StartDate" />
+                        <span asp-validation-for="IrregularCycle.StartDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Shortest menstrual cycle length <span class="text-danger">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-select" asp-for="IrregularCycle.ShortestCycleLength">
+                                <option value="">-- Select --</option>
+                                @for (int i = 21; i <= 35; i++)
+                                {
+                                    <option value="@i">@i days</option>
+                                }
+                            </select>
+                        </div>
+                        <span asp-validation-for="IrregularCycle.ShortestCycleLength" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Longest menstrual cycle length <span class="text-danger">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-select" asp-for="IrregularCycle.LongestCycleLength">
+                                <option value="">-- Select --</option>
+                                @for (int i = 21; i <= 45; i++)
+                                {
+                                    <option value="@i">@i days</option>
+                                }
+                            </select>
+                        </div>
+                        <span asp-validation-for="IrregularCycle.LongestCycleLength" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Number of menstruation days <span class="text-danger">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-select" asp-for="IrregularCycle.PeriodLength">
+                                <option value="">-- Select --</option>
+                                @for (int i = 3; i <= 10; i++)
+                                {
+                                    <option value="@i">@i days</option>
+                                }
+                            </select>
+                        </div>
+                        <span asp-validation-for="IrregularCycle.PeriodLength" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="modal-btn text-end mt-3">
+                    <button type="submit" class="btn btn-md btn-primary-gradient rounded-pill">Calculate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <script>
-    // Gán class selected và cập nhật hidden input
-    document.querySelectorAll('.option-card').forEach(card => {
-        card.addEventListener('click', function () {
-            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
-            this.classList.add('selected');
-            document.getElementById('CycleType').value = this.dataset.value;
+    document.addEventListener('DOMContentLoaded', function () {
+        const regularOption = document.getElementById('regularOption');
+        const irregularOption = document.getElementById('irregularOption');
+        const regularForm = document.getElementById('regularForm');
+        const irregularForm = document.getElementById('irregularForm');
+        const cycleTypeInput = document.getElementById('cycleTypeInput');
+
+        regularOption.addEventListener('click', function () {
+            regularOption.classList.add('selected');
+            irregularOption.classList.remove('selected');
+            regularForm.classList.add('active');
+            irregularForm.classList.remove('active');
+            cycleTypeInput.value = 'regular';
         });
-    });
 
-    // Submit form
-    document.getElementById('periodForm').addEventListener('submit', function (e) {
-        e.preventDefault();
+        irregularOption.addEventListener('click', function () {
+            irregularOption.classList.add('selected');
+            regularOption.classList.remove('selected');
+            irregularForm.classList.add('active');
+            regularForm.classList.remove('active');
+            cycleTypeInput.value = 'irregular';
+        });
 
-        const selectedMethod = document.getElementById('CycleType').value;
-        const startDate = document.getElementById('startDate').value;
-        const endDate = document.getElementById('endDate').value;
-        const periodDays = document.getElementById('periodDays').value;
+        document.querySelector('form').addEventListener('submit', function (e) {
+            const cycleType = document.getElementById('cycleTypeInput').value;
+            if (cycleType === 'irregular') {
+                const shortest = document.querySelector('[name="IrregularCycle.ShortestCycleLength"]').value;
+                const longest = document.querySelector('[name="IrregularCycle.LongestCycleLength"]').value;
 
-        // Validate required fields
-        if (!startDate || !endDate || !periodDays) {
-            alert('Vui lòng điền đầy đủ thông tin bắt buộc.');
-            return;
-        }
-
-        // Hiển thị kết quả (hoặc gửi về backend tại đây)
-        alert(
-            `Thông tin đã được ghi nhận:\n` +
-            `Phương pháp: ${selectedMethod === 'regular' ? 'Chu kỳ đều' : 'Chu kỳ không đều'}\n` +
-            `Ngày bắt đầu: ${startDate}\n` +
-            `Ngày kết thúc: ${endDate}\n` +
-            `Số ngày hành kinh: ${periodDays} ngày`
-        );
+                if (shortest && longest && parseInt(shortest) > parseInt(longest)) {
+                    e.preventDefault();
+                    alert('Shortest cycle length cannot be longer than longest cycle length.');
+                }
+            }
+        });
     });
 </script>

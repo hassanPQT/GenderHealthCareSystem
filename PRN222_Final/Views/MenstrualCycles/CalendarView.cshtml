@@ -1,1284 +1,478 @@
 ﻿@using BussinessObject.Enums
 @model List<(DateOnly Date, BussinessObject.Enums.CycleDayType DayType)>
 @{
-    Layout = null;
+    Layout = "~/Views/Shared/User_Dashboard_Share.cshtml";
     var daysDictionary = ViewBag.DaysDictionary as Dictionary<DateOnly, CycleDayType> ?? new Dictionary<DateOnly, CycleDayType>();
-    var selectedYear = (int)ViewBag.SelectedYear;
-    var selectedMonth = (int)ViewBag.SelectedMonth;
-    var startGrid = (DateTime)ViewBag.StartGrid;
-    var endGrid = (DateTime)ViewBag.EndGrid;
+    var selectedYear = ViewBag.SelectedYear as int? ?? DateTime.Now.Year;
+    var selectedMonth = ViewBag.SelectedMonth as int? ?? DateTime.Now.Month;
+    var startGrid = ViewBag.StartGrid as DateTime? ?? new DateTime(selectedYear, selectedMonth, 1);
+    var endGrid = ViewBag.EndGrid as DateTime? ?? startGrid.AddMonths(1).AddDays(-1);
 }
-<!DOCTYPE html>
-<html lang="en">
+<style>
+    /* Main container that works with sidebar layout */
+    .main-content-wrapper {
+        display: flex;
+        min-height: 100vh;
+        background: #f8fafc;
+    }
 
-<!-- Mirrored from doccure.dreamstechnologies.com/html/template/chat.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:58:19 GMT -->
+    .calendar-main-content {
+        flex: 1;
+        padding: 20px;
+        margin-left: 0; /* Remove any default margin */
+        overflow-x: auto;
+    }
 
-<head>
+    .containercalendar {
+        max-width: 100%;
+        width: 100%;
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        margin: 0;
+    }
 
-    <meta charset="utf-8">
-    <title>Doccure</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-          content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
-    <meta name="keywords"
-          content="practo clone, doccure, doctor appointment, Practo clone html template, doctor booking template">
-    <meta name="author" content="Practo Clone HTML Template - Doctor Booking Template">
-    <meta property="og:url" content="https://doccure.dreamstechnologies.com/html/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Doctors Appointment HTML Website Templates | Doccure">
-    <meta property="og:description"
-          content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
-    <meta property="og:image" content="~/user-assets/assets/img/preview-banner.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta property="twitter:domain" content="https://doccure.dreamstechnologies.com/html/">
-    <meta property="twitter:url" content="https://doccure.dreamstechnologies.com/html/">
-    <meta name="twitter:title" content="Doctors Appointment HTML Website Templates | Doccure">
-    <meta name="twitter:description"
-          content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
-    <meta name="twitter:image" content="~/user-assets/assets/img/preview-banner.jpg">
+    .header {
+        text-align: center;
+        margin-bottom: 32px;
+        font-size: 24px;
+        font-weight: 600;
+        color: #1f2937;
+    }
 
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="~/user-assets/assets/img/favicon.png" type="image/x-icon">
+    .calendar-container {
+        margin-bottom: 40px;
+        width: 100%;
+    }
 
-    <!-- Apple Touch Icon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="~/user-assets/assets/img/apple-touch-icon.png">
+    .calendar-header {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        margin-bottom: 20px;
+        padding: 0 8px;
+        gap: 20px;
+    }
 
-    <!-- Theme Settings Js -->
-    <script src="~/user-assets/assets/js/theme-script.js" type="de35520b886e111fafd06b19-text/javascript"></script>
+    .nav-btn {
+        background: none;
+        border: 1px solid #a1a1aa;
+        font-size: 22px;
+        cursor: pointer;
+        padding: 4px 12px;
+        color: #6b7280;
+        border-radius: 6px;
+        transition: background 0.2s, color 0.2s;
+    }
 
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="~/user-assets/assets/css/bootstrap.min.css">
-
-    <!-- Fontawesome CSS -->
-    <link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/fontawesome.min.css">
-    <link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/all.min.css">
-
-    <!-- Iconsax CSS-->
-    <link rel="stylesheet" href="~/user-assets/assets/css/iconsax.css">
-
-    <!-- Feathericon CSS -->
-    <link rel="stylesheet" href="~/user-assets/assets/css/feather.css">
-
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="~/user-assets/assets/plugins/swiper/swiper.min.css">
-
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="~/user-assets/assets/css/custom.css">
-
-    <style>
-        .containercalendar {
-            max-width: 900px;
-            margin: 0 auto;
-            background: #fff;
-            border-radius: 16px;
-            padding: 24px 16px 32px 16px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 32px;
-            font-size: 24px;
-            font-weight: 600;
+        .nav-btn:hover {
             color: #1f2937;
+            background: #e5e7eb;
         }
 
-        .calendar-container {
-            margin-bottom: 40px;
-            width: 100%;
+    .month-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #6CA6FD;
+    }
+
+    .calendar {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        width: 100%;
+    }
+
+    .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        width: 100%;
+        font-size: 18px;
+    }
+
+    .day-header {
+        background: #f9fafb;
+        padding: 12px 8px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 16px;
+        color: #6b7280;
+        border-right: 1px solid #e5e7eb;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+        .day-header:last-child {
+            border-right: none;
         }
 
-        .calendar-header {
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-            margin-bottom: 20px;
-            padding: 0 8px;
-            gap: 20px;
+    .day-cell {
+        min-height: 80px;
+        border-right: 1px solid #e5e7eb;
+        border-bottom: 1px solid #e5e7eb;
+        padding: 8px 4px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        background: #fff;
+        transition: background 0.2s;
+        font-size: 18px;
+    }
+
+        .day-cell:nth-child(7n) {
+            border-right: none;
         }
 
-        .nav-btn {
-            background: none;
-            border: 1px solid #a1a1aa;
-            font-size: 22px;
-            cursor: pointer;
-            padding: 4px 12px;
-            color: #6b7280;
-            border-radius: 6px;
-            transition: background 0.2s, color 0.2s;
+        .day-cell.other-month {
+            background: #f3f4f6;
         }
 
-            .nav-btn:hover {
-                color: #1f2937;
-                background: #e5e7eb;
-            }
-
-        .month-title {
-            font-size: 20px;
-            font-weight: 600;
-            color: #6CA6FD;
-        }
-
-        .calendar {
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            overflow: auto;
-            background: #fff;
-            width: 100%;
-        }
-
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            min-width: 520px;
-            font-size: 18px;
-        }
-
-        .day-header {
-            background: #f9fafb;
-            padding: 10px 0;
-            text-align: center;
-            font-weight: 600;
+        .day-cell .day-number {
+            font-weight: 500;
+            margin-bottom: 4px;
             font-size: 16px;
-            color: #6b7280;
-            border-right: 1px solid #e5e7eb;
-            border-bottom: 1px solid #e5e7eb;
         }
 
-            .day-header:last-child {
-                border-right: none;
-            }
+        .day-cell.other-month .day-number {
+            color: #9ca3af;
+        }
 
-        .day-cell {
-            min-height: 60px;
-            border-right: 1px solid #e5e7eb;
-            border-bottom: 1px solid #e5e7eb;
-            padding: 8px 0;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            background: #fff;
-            transition: background 0.2s;
+        /* Phase backgrounds */
+        .day-cell.menstruation {
+            background: #fce7f3;
+        }
+
+        .day-cell.follicular {
+            background: #dcfce7;
+        }
+
+        .day-cell.ovulation {
+            background: #fef3c7;
+        }
+
+        .day-cell.luteal {
+            background: #e0e7ff;
+        }
+
+    /* Icons */
+    .day-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        margin-top: 4px;
+    }
+
+    .icon-period {
+        background: #dc2626;
+        color: white;
+    }
+
+        .icon-period::before {
+            content: '🍓';
             font-size: 18px;
         }
 
-            .day-cell:nth-child(7n) {
-                border-right: none;
-            }
+    .icon-ovulation-start,
+    .icon-ovulation {
+        background: #f59e0b;
+        color: white;
+    }
 
-            .day-cell.other-month {
-                background: #f3f4f6;
-            }
-
-            .day-cell .day-number {
-                font-weight: 500;
-                margin-bottom: 4px;
-                font-size: 16px;
-            }
-
-            .day-cell.other-month .day-number {
-                color: #9ca3af;
-            }
-
-            /* Phase backgrounds */
-            .day-cell.menstruation {
-                background: #fce7f3;
-            }
-
-            .day-cell.follicular {
-                background: #dcfce7;
-            }
-
-            .day-cell.ovulation {
-                background: #fef3c7;
-            }
-
-            .day-cell.luteal {
-                background: #e0e7ff;
-            }
-
-        /* Icons */
-        .day-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            margin-top: 4px;
+        .icon-ovulation-start::before,
+        .icon-ovulation::before {
+            content: '♥';
+            font-size: 17px;
         }
 
-        .icon-period {
-            background: #dc2626;
-            color: white;
+    .icon-ovulation-high,
+    .icon-ovulation-peak {
+        background: #dc2626;
+        color: white;
+    }
+
+        .icon-ovulation-high::before,
+        .icon-ovulation-peak::before {
+            content: '♥';
+            font-size: 17px;
         }
 
-            .icon-period::before {
-                content: '🍓';
-                font-size: 18px;
-            }
+    .icon-fertility-decline {
+        background: #6b7280;
+        color: white;
+    }
 
-        .icon-ovulation-start,
-        .icon-ovulation {
-            background: #f59e0b;
-            color: white;
+        .icon-fertility-decline::before {
+            content: '↘';
+            font-size: 17px;
         }
 
-            .icon-ovulation-start::before,
-            .icon-ovulation::before {
-                content: '♥';
-                font-size: 17px;
-            }
+    .icon-safe-relative {
+        background: #10b981;
+        color: white;
+    }
 
-        .icon-ovulation-high,
-        .icon-ovulation-peak {
-            background: #dc2626;
-            color: white;
+        .icon-safe-relative::before {
+            content: '◐';
+            font-size: 17px;
         }
 
-            .icon-ovulation-high::before,
-            .icon-ovulation-peak::before {
-                content: '♥';
-                font-size: 17px;
-            }
+    .icon-safe-absolute {
+        background: #059669;
+        color: white;
+    }
 
-        .icon-fertility-decline {
-            background: #6b7280;
-            color: white;
+        .icon-safe-absolute::before {
+            content: '✓';
+            font-size: 17px;
         }
 
-            .icon-fertility-decline::before {
-                content: '↘';
-                font-size: 17px;
-            }
+    /* Legend */
+    .legend {
+        margin-top: 36px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
 
-        .icon-safe-relative {
-            background: #10b981;
-            color: white;
-        }
+    .legend-item {
+        display: flex;
+        align-items: center;
+        padding: 16px 18px;
+        background: #f9fafb;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px 0 rgba(31, 41, 55, .05);
+    }
 
-            .icon-safe-relative::before {
-                content: '◐';
-                font-size: 17px;
-            }
+    .legend-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 18px;
+        flex-shrink: 0;
+        font-size: 21px;
+    }
 
-        .icon-safe-absolute {
-            background: #059669;
-            color: white;
-        }
+    .legend-title-text {
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 2px;
+        color: #1f2937;
+    }
 
-            .icon-safe-absolute::before {
-                content: '✓';
-                font-size: 17px;
-            }
+    .legend-description {
+        font-size: 14px;
+        color: #6b7280;
+    }
 
-        /* Legend */
-        .legend {
-            margin-top: 36px;
-            width: 100%;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
+    .legend-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
 
-        .legend-item {
-            display: flex;
-            align-items: center;
-            padding: 16px 18px;
-            background: #f9fafb;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px 0 rgba(31, 41, 55, .05);
-        }
+</style>
 
-        .legend-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 18px;
-            flex-shrink: 0;
-            font-size: 21px;
-        }
+<div class="calendar-main-content">
+    <div class="containercalendar">
+        <div class="header d-flex justify-content-between align-items-center">
+            <span>Kết quả của bạn</span>
+            <a class="btn btn-primary" href="/MenstrualCycles/Create">
+                + Create New
+            </a>
+        </div>
 
-        .legend-title-text {
-            font-weight: 600;
-            font-size: 16px;
-            margin-bottom: 2px;
-            color: #1f2937;
-        }
-
-        .legend-description {
-            font-size: 14px;
-            color: #6b7280;
-        }
-
-        .legend-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-       
-          
-    </style>
-    
-</head>
-
-<body class="main-chat-blk">
-
-    <!-- Main Wrapper -->
-    <div class="main-wrapper">
-
-        <!-- Header -->
-        <header class="header header-custom header-fixed inner-header relative">
-            <div class="container">
-                <nav class="navbar navbar-expand-lg header-nav">
-                    <div class="navbar-header">
-                        <a id="mobile_btn" href="javascript:void(0);">
-                            <span class="bar-icon">
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                            </span>
-                        </a>
-                        <a href="index.html" class="navbar-brand logo">
-                            <img src="~/user-assets/assets/img/logo.svg" class="img-fluid" alt="Logo">
-                        </a>
-                    </div>
-                    <div class="header-menu">
-                        <div class="main-menu-wrapper">
-                            <div class="menu-header">
-                                <a href="index.html" class="menu-logo">
-                                    <img src="~/user-assets/assets/img/logo.svg" class="img-fluid" alt="Logo">
-                                </a>
-                                <a id="menu_close" class="menu-close" href="javascript:void(0);">
-                                    <i class="fas fa-times"></i>
-                                </a>
-                            </div>
-                            <ul class="main-nav">
-                                <li class="has-submenu megamenu">
-                                    <a href="javascript:void(0);">Home <i class="fas fa-chevron-down"></i></a>
-                                    <ul class="submenu mega-submenu">
-                                        <li>
-                                            <div class="megamenu-wrapper">
-                                                <div class="row">
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="index.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index.html" class="inner-demo-img">
-                                                                    General Home
-                                                                    1
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo ">
-                                                            <div class="demo-img">
-                                                                <a href="index-4.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-01.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-4.html" class="inner-demo-img">
-                                                                    General
-                                                                    Home 2
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="index-2.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-02.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-2.html" class="inner-demo-img">
-                                                                    General
-                                                                    Home 3
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="index-3.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-03.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-3.html" class="inner-demo-img">
-                                                                    General
-                                                                    Home 4
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="index-5.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-04.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-5.html"
-                                                                   class="inner-demo-img">Cardiology</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="index-6.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-05.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-6.html"
-                                                                   class="inner-demo-img">Eyecare</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo ">
-                                                            <div class="demo-img">
-                                                                <a href="index-7.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-06.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-7.html"
-                                                                   class="inner-demo-img">Veterinary</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="index-8.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-07.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-8.html"
-                                                                   class="inner-demo-img">Pediatric</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="index-9.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-08.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-9.html"
-                                                                   class="inner-demo-img">Fertility</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="index-10.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-09.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-10.html" class="inner-demo-img">ENT</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="index-11.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-10.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-11.html"
-                                                                   class="inner-demo-img">Cosmetics</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="index-12.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-11.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-12.html" class="inner-demo-img">
-                                                                    Lab
-                                                                    Test
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="pharmacy-index.html"
-                                                                   class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-12.jpg"
-                                                                         class="img-fluid" alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-12.html"
-                                                                   class="inner-demo-img">Pharmacy</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="index-13.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-13.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-13.html" class="inner-demo-img">
-                                                                    Home
-                                                                    Care
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-2">
-                                                        <div class="single-demo">
-                                                            <div class="demo-img">
-                                                                <a href="index-14.html" class="inner-demo-img">
-                                                                    <img src="~/user-assets/assets/img/home/home-14.jpg"
-                                                                         class="img-fluid " alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="demo-info">
-                                                                <a href="index-14.html"
-                                                                   class="inner-demo-img">Dentists</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li class="has-submenu">
-                                    <a href="javascript:void(0);">Doctors <i class="fas fa-chevron-down"></i></a>
-                                    <ul class="submenu">
-                                        <li><a href="doctor-dashboard.html">Doctor Dashboard</a></li>
-                                        <li><a href="appointments.html">Appointments</a></li>
-                                        <li><a href="available-timings.html">Available Timing</a></li>
-                                        <li><a href="my-patients.html">Patients List</a></li>
-                                        <li><a href="patient-profile.html">Patients Profile</a></li>
-                                        <li><a href="chat-doctor.html">Chat</a></li>
-                                        <li><a href="invoices.html">Invoices</a></li>
-                                        <li><a href="doctor-profile-settings.html">Profile Settings</a></li>
-                                        <li><a href="reviews.html">Reviews</a></li>
-                                        <li><a href="doctor-register.html">Doctor Register</a></li>
-                                        <li class="has-submenu">
-                                            <a href="doctor-blog.html">Blog</a>
-                                            <ul class="submenu">
-                                                <li><a href="doctor-blog.html">Blog</a></li>
-                                                <li><a href="blog-details.html">Blog view</a></li>
-                                                <li><a href="doctor-add-blog.html">Add Blog</a></li>
-                                            </ul>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li class="has-submenu active">
-                                    <a href="javascript:void(0);">Patients <i class="fas fa-chevron-down"></i></a>
-                                    <ul class="submenu">
-                                        <li><a href="patient-dashboard.html">Patient Dashboard</a></li>
-                                        <li class="has-submenu">
-                                            <a href="javascript:void(0);">Doctors</a>
-                                            <ul class="submenu inner-submenu">
-                                                <li><a href="map-grid.html">Map Grid</a></li>
-                                                <li><a href="map-list.html">Map List</a></li>
-                                                <li><a href="map-list-availability.html">Map with Availability</a></li>
-                                            </ul>
-                                        </li>
-                                        <li class="has-submenu">
-                                            <a href="javascript:void(0);">Search Doctor</a>
-                                            <ul class="submenu inner-submenu">
-                                                <li><a href="search.html">Search Doctor 1</a></li>
-                                                <li><a href="search-2.html">Search Doctor 2</a></li>
-                                            </ul>
-                                        </li>
-                                        <li class="has-submenu">
-                                            <a href="javascript:void(0);">Doctor Profile</a>
-                                            <ul class="submenu inner-submenu">
-                                                <li><a href="doctor-profile.html">Doctor Profile 1</a></li>
-                                                <li><a href="doctor-profile-2.html">Doctor Profile 2</a></li>
-                                            </ul>
-                                        </li>
-                                        <li class="has-submenu">
-                                            <a href="javascript:void(0);">Booking</a>
-                                            <ul class="submenu inner-submenu">
-                                                <li><a href="booking.html">Booking</a></li>
-                                                <li><a href="booking-1.html">Booking 1</a></li>
-                                                <li><a href="booking-2.html">Booking 2</a></li>
-                                                <li><a href="booking-popup.html">Booking Popup</a></li>
-                                            </ul>
-                                        </li>
-                                        <li><a href="checkout.html">Checkout</a></li>
-                                        <li><a href="booking-success.html">Booking Success</a></li>
-                                        <li><a href="favourites.html">Favourites</a></li>
-                                        <li class="active"><a href="chat.html">Chat</a></li>
-                                        <li><a href="profile-settings.html">Profile Settings</a></li>
-                                        <li><a href="change-password.html">Change Password</a></li>
-                                    </ul>
-                                </li>
-                                <li class="has-submenu">
-                                    <a href="javascript:void(0);">Pharmacy <i class="fas fa-chevron-down"></i></a>
-                                    <ul class="submenu">
-                                        <li><a href="pharmacy-index.html">Pharmacy</a></li>
-                                        <li><a href="pharmacy-details.html">Pharmacy Details</a></li>
-                                        <li><a href="pharmacy-search.html">Pharmacy Search</a></li>
-                                        <li><a href="product-all.html">Product</a></li>
-                                        <li><a href="product-description.html">Product Description</a></li>
-                                        <li><a href="cart.html">Cart</a></li>
-                                        <li><a href="product-checkout.html">Product Checkout</a></li>
-                                        <li><a href="payment-success.html">Payment Success</a></li>
-                                        <li><a href="pharmacy-register.html">Pharmacy Register</a></li>
-                                    </ul>
-                                </li>
-                                <li class="has-submenu">
-                                    <a href="javascript:void(0);">Pages <i class="fas fa-chevron-down"></i></a>
-                                    <ul class="submenu">
-                                        <li><a href="about-us.html">About Us</a></li>
-                                        <li><a href="contact-us.html">Contact Us</a></li>
-                                        <li class="has-submenu">
-                                            <a href="javascript:void(0);">Other Pages</a>
-                                            <ul class="submenu inner-submenu">
-                                                <li><a href="blank-page.html">Starter Page</a></li>
-                                                <li><a href="pricing.html">Pricing Plan</a></li>
-                                                <li><a href="faq.html">FAQ</a></li>
-                                                <li><a href="maintenance.html">Maintenance</a></li>
-                                                <li><a href="coming-soon.html">Coming Soon</a></li>
-                                                <li><a href="terms-condition.html">Terms & Condition</a></li>
-                                                <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                                                <li><a href="components.html">Components</a></li>
-                                            </ul>
-                                        </li>
-                                        <li class="has-submenu">
-                                            <a href="javascript:void(0);">Authentication</a>
-                                            <ul class="submenu inner-submenu">
-                                                <li><a href="login-email.html">Login Email</a></li>
-                                                <li><a href="login-phone.html">Login Phone</a></li>
-                                                <li><a href="doctor-signup.html">Doctor Signup</a></li>
-                                                <li><a href="patient-signup.html">Patient Signup</a></li>
-                                                <li><a href="forgot-password.html">Forgot Password 1</a></li>
-                                                <li><a href="forgot-password2.html">Forgot Password 2</a></li>
-                                                <li><a href="login-email-otp.html">Email OTP</a></li>
-                                                <li><a href="login-phone-otp.html">Phone OTP</a></li>
-                                            </ul>
-                                        </li>
-                                        <li class="has-submenu">
-                                            <a href="javascript:void(0);">Error Pages</a>
-                                            <ul class="submenu inner-submenu">
-                                                <li><a href="error-404.html">404 Error</a></li>
-                                                <li><a href="error-500.html">500 Error</a></li>
-                                            </ul>
-                                        </li>
-                                        <li><a href="hospitals.html">Hospitals</a></li>
-                                        <li><a href="speciality.html">Speciality</a></li>
-                                        <li><a href="clinic.html">Clinic</a></li>
-                                        <li class="has-submenu">
-                                            <a href="javascript:void(0);">Call</a>
-                                            <ul class="submenu inner-submenu">
-                                                <li><a href="voice-call.html">Voice Call</a></li>
-                                                <li><a href="video-call.html">Video Call</a></li>
-                                            </ul>
-                                        </li>
-                                        <li class="has-submenu">
-                                            <a href="javascript:void(0);">Invoices</a>
-                                            <ul class="submenu inner-submenu">
-                                                <li><a href="invoices.html">Invoices</a></li>
-                                                <li><a href="invoice-view.html">Invoice View</a></li>
-                                            </ul>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li class="has-submenu">
-                                    <a href="#">Blog <i class="fas fa-chevron-down"></i></a>
-                                    <ul class="submenu">
-                                        <li><a href="blog-list.html">Blog List</a></li>
-                                        <li><a href="blog-grid.html">Blog Grid</a></li>
-                                        <li><a href="blog-details.html">Blog Details</a></li>
-                                    </ul>
-                                </li>
-                                <li class="has-submenu">
-                                    <a href="#">Admin <i class="fas fa-chevron-down"></i></a>
-                                    <ul class="submenu">
-                                        <li><a href="admin/index.html" target="_blank">Admin</a></li>
-                                        <li><a href="pharmacy/index.html" target="_blank">Pharmacy Admin</a></li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </div>
-                        <ul class="nav header-navbar-rht">
-                            <li class="searchbar">
-                                <a href="javascript:void(0);"><i class="feather-search"></i></a>
-                                <div class="togglesearch">
-                                    <form action="https://doccure.dreamstechnologies.com/html/template/search.html">
-                                        <div class="input-group">
-                                            <input type="text" class="form-control">
-                                            <button type="submit" class="btn">Search</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </li>
-                            <li class="header-theme noti-nav">
-                                <a href="javascript:void(0);" id="dark-mode-toggle" class="theme-toggle">
-                                    <i class="isax isax-sun-1"></i>
-                                </a>
-                                <a href="javascript:void(0);" id="light-mode-toggle" class="theme-toggle activate">
-                                    <i class="isax isax-moon"></i>
-                                </a>
-                            </li>
-
-                            <!-- Notifications -->
-                            <li class="nav-item dropdown noti-nav me-3 pe-0">
-                                <a href="#" class="dropdown-toggle active-dot active-dot-danger nav-link p-0"
-                                   data-bs-toggle="dropdown">
-                                    <i class="isax isax-notification-bing"></i>
-                                </a>
-                                <div class="dropdown-menu notifications dropdown-menu-end ">
-                                    <div class="topnav-dropdown-header">
-                                        <span class="notification-title">Notifications</span>
-                                    </div>
-                                    <div class="noti-content">
-                                        <ul class="notification-list">
-                                            <li class="notification-message">
-                                                <a href="#">
-                                                    <div class="notify-block d-flex">
-                                                        <span class="avatar">
-                                                            <img class="avatar-img" alt="Ruby perin"
-                                                                 src="~/user-assets/assets/img/clients/client-01.jpg">
-                                                        </span>
-                                                        <div class="media-body">
-                                                            <h6>
-                                                                Travis Tremble <span class="notification-time">
-                                                                    18.30
-                                                                    PM
-                                                                </span>
-                                                            </h6>
-                                                            <p class="noti-details">
-                                                                Sent a amount of $210 for his
-                                                                Appointment <span class="noti-title">
-                                                                    Dr.Ruby perin
-                                                                </span>
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                </a>
-                                            </li>
-                                            <li class="notification-message">
-                                                <a href="#">
-                                                    <div class="notify-block d-flex">
-                                                        <span class="avatar">
-                                                            <img class="avatar-img" alt="Hendry Watt"
-                                                                 src="~/user-assets/assets/img/clients/client-02.jpg">
-                                                        </span>
-                                                        <div class="media-body">
-                                                            <h6>
-                                                                Travis Tremble <span class="notification-time">
-                                                                    12 Min
-                                                                    Ago
-                                                                </span>
-                                                            </h6>
-                                                            <p class="noti-details">
-                                                                has booked her appointment to <span class="noti-title">Dr. Hendry Watt</span>
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                </a>
-                                            </li>
-                                            <li class="notification-message">
-                                                <a href="#">
-                                                    <div class="notify-block d-flex">
-                                                        <div class="avatar">
-                                                            <img class="avatar-img" alt="Maria Dyen"
-                                                                 src="~/user-assets/assets/img/clients/client-03.jpg">
-                                                        </div>
-                                                        <div class="media-body">
-                                                            <h6>
-                                                                Travis Tremble <span class="notification-time">
-                                                                    6 Min
-                                                                    Ago
-                                                                </span>
-                                                            </h6>
-                                                            <p class="noti-details">
-                                                                Sent a amount $210 for his
-                                                                Appointment <span class="noti-title">
-                                                                    Dr.Maria
-                                                                    Dyen
-                                                                </span>
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                </a>
-                                            </li>
-                                            <li class="notification-message">
-                                                <a href="#">
-                                                    <div class="notify-block d-flex">
-                                                        <div class="avatar avatar-sm">
-                                                            <img class="avatar-img" alt="client-image"
-                                                                 src="~/user-assets/assets/img/clients/client-04.jpg">
-                                                        </div>
-                                                        <div class="media-body">
-                                                            <h6>
-                                                                Travis Tremble <span class="notification-time">
-                                                                    8.30
-                                                                    AM
-                                                                </span>
-                                                            </h6>
-                                                            <p class="noti-details"> Send a message to his doctor</p>
-                                                        </div>
-                                                    </div>
-                                                </a>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </li>
-                            <!-- /Notifications -->
-                            <!-- Messages -->
-                            <li class="nav-item noti-nav me-3 pe-0">
-                                <a href="chat.html" class="dropdown-toggle nav-link active-dot active-dot-success p-0">
-                                    <i class="isax isax-message-2"></i>
-                                </a>
-                            </li>
-                            <!-- /Messages -->
-                            <!-- Cart -->
-                            <li class="nav-item dropdown noti-nav view-cart-header me-3 pe-0">
-                                <a href="#"
-                                   class="dropdown-toggle nav-link active-dot active-dot-purple p-0 position-relative"
-                                   data-bs-toggle="dropdown">
-                                    <i class="isax isax-shopping-cart"></i>
-                                </a>
-                                <div class="dropdown-menu notifications dropdown-menu-end">
-                                    <div class="shopping-cart">
-                                        <ul class="shopping-cart-items list-unstyled">
-                                            <li class="clearfix">
-                                                <div class="close-icon"><i class="fa-solid fa-circle-xmark"></i></div>
-                                                <a href="product-description.html">
-                                                    <img class="avatar-img rounded"
-                                                         src="~/user-assets/assets/img/products/product.jpg" alt="User Image">
-                                                </a>
-                                                <a href="product-description.html" class="item-name">
-                                                    Benzaxapine
-                                                    Croplex
-                                                </a>
-                                                <span class="item-price">$849.99</span>
-                                                <span class="item-quantity">Quantity: 01</span>
-                                            </li>
-
-                                            <li class="clearfix">
-                                                <div class="close-icon"><i class="fa-solid fa-circle-xmark"></i></div>
-                                                <a href="product-description.html">
-                                                    <img class="avatar-img rounded"
-                                                         src="~/user-assets/assets/img/products/product1.jpg" alt="User Image">
-                                                </a>
-                                                <a href="product-description.html" class="item-name">
-                                                    Ombinazol
-                                                    Bonibamol
-                                                </a>
-                                                <span class="item-price">$1,249.99</span>
-                                                <span class="item-quantity">Quantity: 01</span>
-                                            </li>
-
-                                            <li class="clearfix">
-                                                <div class="close-icon"><i class="fa-solid fa-circle-xmark"></i></div>
-                                                <a href="product-description.html">
-                                                    <img class="avatar-img rounded"
-                                                         src="~/user-assets/assets/img/products/product2.jpg" alt="User Image">
-                                                </a>
-                                                <a href="product-description.html" class="item-name">
-                                                    Dantotate
-                                                    Dantodazole
-                                                </a>
-                                                <span class="item-price">$129.99</span>
-                                                <span class="item-quantity">Quantity: 01</span>
-                                            </li>
-                                        </ul>
-                                        <div class="booking-summary pt-3">
-                                            <div class="booking-item-wrap">
-                                                <ul class="booking-date">
-                                                    <li>Subtotal <span>$5,877.00</span></li>
-                                                    <li>Shipping <span>$25.00</span></li>
-                                                    <li>Tax <span>$0.00</span></li>
-                                                    <li>Total <span>$5.2555</span></li>
-                                                </ul>
-                                                <div class="booking-total">
-                                                    <ul class="booking-total-list text-align">
-                                                        <li>
-                                                            <div class="clinic-booking pt-3">
-                                                                <a class="apt-btn" href="cart.html">View Cart</a>
-                                                            </div>
-                                                        </li>
-                                                        <li>
-                                                            <div class="clinic-booking pt-3">
-                                                                <a class="apt-btn"
-                                                                   href="product-checkout.html">Checkout</a>
-                                                            </div>
-                                                        </li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <!-- /Cart -->
-                            <!-- User Menu -->
-                            <li class="nav-item dropdown has-arrow logged-item">
-                                <a href="#" class="nav-link ps-0" data-bs-toggle="dropdown">
-                                    <span class="user-img">
-                                        <img class="rounded-circle" src="~/user-assets/assets/img/doctors-dashboard/profile-06.jpg"
-                                             width="31" alt="Darren Elder">
-                                    </span>
-                                </a>
-                                <div class="dropdown-menu dropdown-menu-end">
-                                    <div class="user-header">
-                                        <div class="avatar avatar-sm">
-                                            <img src="~/user-assets/assets/img/doctors-dashboard/profile-06.jpg" alt="User Image"
-                                                 class="avatar-img rounded-circle">
-                                        </div>
-                                        <div class="user-text">
-                                            <h6>Hendrita Hayes</h6>
-                                            <p class="text-muted mb-0">Patient</p>
-                                        </div>
-                                    </div>
-                                    <a class="dropdown-item" href="patient-dashboard.html">Dashboard</a>
-                                    <a class="dropdown-item" href="profile-settings.html">Profile Settings</a>
-                                    <a class="dropdown-item" href="login.html">Logout</a>
-                                </div>
-                            </li>
-                            <!-- /User Menu -->
-                        </ul>
-                    </div>
-                </nav>
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <button class="nav-btn" onclick="previousMonth()">‹</button>
+                <div class="month-title">@ViewBag.CurrentMonth</div>
+                <button class="nav-btn" onclick="nextMonth()">›</button>
             </div>
-        </header>
-        <!-- /Header -->
 
-        <div class="page-wrapper chat-page-wrapper">
-            <div class="containercalendar">
-                <div class="header">
-                    Kết quả của bạn
-                </div>
+            <div class="calendar">
+                <div class="calendar-grid">
+                    <div class="day-header">CN</div>
+                    <div class="day-header">T2</div>
+                    <div class="day-header">T3</div>
+                    <div class="day-header">T4</div>
+                    <div class="day-header">T5</div>
+                    <div class="day-header">T6</div>
+                    <div class="day-header">T7</div>
 
-                <div class="calendar-container">
-                    <div class="calendar-header">
-                        <button class="nav-btn" onclick="previousMonth()">‹</button>
-                        <div class="month-title">@ViewBag.CurrentMonth</div>
-                        <button class="nav-btn" onclick="nextMonth()">›</button>
-                    </div>
+                    @{
+                        var currentDate = startGrid;
+                        while (currentDate <= endGrid)
+                        {
+                            var isOtherMonth = currentDate.Month != selectedMonth;
+                            var cellClass = isOtherMonth ? "day-cell other-month" : "day-cell";
+                            var dateOnly = DateOnly.FromDateTime(currentDate);
 
-                    <div class="calendar">
-                        <div class="calendar-grid">
-                            <div class="day-header">CN</div>
-                            <div class="day-header">T2</div>
-                            <div class="day-header">T3</div>
-                            <div class="day-header">T4</div>
-                            <div class="day-header">T5</div>
-                            <div class="day-header">T6</div>
-                            <div class="day-header">T7</div>
+                            CycleDayType? dayType = daysDictionary.ContainsKey(dateOnly) ? daysDictionary[dateOnly] : null;
 
-                            @{
-                                var currentDate = startGrid;
-                                while (currentDate <= endGrid)
+                            string bgClass = dayType switch
+                            {
+                                CycleDayType.Menstruation => "menstruation",
+                                CycleDayType.Fertile => "follicular",
+                                CycleDayType.HighFertility => "ovulation",
+                                CycleDayType.Ovulation => "luteal",
+                                CycleDayType.RelativeSafe => "follicular",
+                                CycleDayType.AbsoluteSafe => "follicular",
+                                _ => ""
+                            };
+
+                            string iconClass = dayType switch
+                            {
+                                CycleDayType.Menstruation => "icon-period",
+                                CycleDayType.Fertile => "icon-ovulation-start",
+                                CycleDayType.HighFertility => "icon-ovulation-peak",
+                                CycleDayType.Ovulation => "icon-ovulation-peak",
+                                CycleDayType.RelativeSafe => "icon-safe-relative",
+                                CycleDayType.AbsoluteSafe => "icon-safe-absolute",
+                                _ => ""
+                            };
+
+                            <div class="@cellClass @bgClass">
+                                <div class="day-number">
+                                    @if (isOtherMonth)
+                                    {
+                                        @($"{currentDate.Day}/{currentDate.Month}")
+                                    }
+                                    else
+                                    {
+                                        @currentDate.Day
+                                    }
+                                </div>
+                                @if (!string.IsNullOrEmpty(iconClass))
                                 {
-                                    var isOtherMonth = currentDate.Month != selectedMonth;
-                                    var cellClass = isOtherMonth ? "day-cell other-month" : "day-cell";
-                                    var dateOnly = DateOnly.FromDateTime(currentDate);
-
-                                    CycleDayType? dayType = daysDictionary.ContainsKey(dateOnly) ? daysDictionary[dateOnly] : null;
-
-                                    string bgClass = dayType switch
-                                    {
-                                        CycleDayType.Menstruation => "menstruation",
-                                        CycleDayType.Fertile => "follicular",
-                                        CycleDayType.HighFertility => "ovulation",
-                                        CycleDayType.Ovulation => "luteal",
-                                        CycleDayType.RelativeSafe => "follicular",
-                                        CycleDayType.AbsoluteSafe => "follicular",
-                                        _ => ""
-                                    };
-
-                                    string iconClass = dayType switch
-                                    {
-                                        CycleDayType.Menstruation => "icon-period",
-                                        CycleDayType.Fertile => "icon-ovulation-start",
-                                        CycleDayType.HighFertility => "icon-ovulation-peak",
-                                        CycleDayType.Ovulation => "icon-ovulation-peak",
-                                        CycleDayType.RelativeSafe => "icon-safe-relative",
-                                        CycleDayType.AbsoluteSafe => "icon-safe-absolute",
-                                        _ => ""
-                                    };
-
-                                    <div class="@cellClass @bgClass">
-                                        <div class="day-number">
-                                            @if (isOtherMonth)
-                                            {
-                                                @($"{currentDate.Day}/{currentDate.Month}")
-                                            }
-                                            else
-                                            {
-                                                @currentDate.Day
-                                            }
-                                        </div>
-                                        @if (!string.IsNullOrEmpty(iconClass))
-                                        {
-                                            <div class="day-icon @iconClass"></div>
-                                        }
-                                    </div>
-
-                                    currentDate = currentDate.AddDays(1);
+                                    <div class="day-icon @iconClass"></div>
                                 }
-                            }
-                        </div>
-                    </div>
-                </div>
-
-                </div>
-
-            <div class="legend">
-                <div class="legend-item">
-                    <div class="legend-icon icon-period"></div>
-                    <div class="legend-content">
-                        <div class="legend-title-text">Menstruation Day</div>
-                        <div class="legend-description">The first day of the period</div>
-                    </div>
-                </div>
-
-                <div class="legend-item">
-                    <div class="legend-icon icon-ovulation-start"></div>
-                    <div class="legend-content">
-                        <div class="legend-title-text">Start of Fertile Window</div>
-                        <div class="legend-description">
-                            This is the first day in your fertile window
-                        </div>
-                    </div>
-                </div>
-
-                <div class="legend-item">
-                    <div class="legend-icon icon-ovulation"></div>
-                    <div class="legend-content">
-                        <div class="legend-title-text">Fertile Day</div>
-                        <div class="legend-description">
-                            The second day in your fertile window
-                        </div>
-                    </div>
-                </div>
-
-                <div class="legend-item">
-                    <div class="legend-icon icon-ovulation-high"></div>
-                    <div class="legend-content">
-                        <div class="legend-title-text">Fertile Day</div>
-                        <div class="legend-description">
-                            Two days before ovulation, you are likely to be more fertile on this day
-                        </div>
-                    </div>
-                </div>
-
-                <div class="legend-item">
-                    <div class="legend-icon icon-ovulation-peak"></div>
-                    <div class="legend-content">
-                        <div class="legend-title-text">High Fertility Day</div>
-                        <div class="legend-description">
-                            One day before ovulation, you are likely to be highly fertile on this day
-                        </div>
-                    </div>
-                </div>
-
-                <div class="legend-item">
-                    <div class="legend-icon icon-ovulation-peak"></div>
-                    <div class="legend-content">
-                        <div class="legend-title-text">Ovulation Day – Peak Fertility</div>
-                        <div class="legend-description">
-                            Based on your cycle data, this is your ovulation day – the most fertile day of your cycle
-                        </div>
-                    </div>
-                </div>
-
-                <div class="legend-item">
-                    <div class="legend-icon icon-safe-relative"></div>
-                    <div class="legend-content">
-                        <div class="legend-title-text">Relatively Safe Day</div>
-                        <div class="legend-description">
-                            These are days in your cycle when the chance of getting pregnant is lower, but not completely ruled out
-                        </div>
-                    </div>
-                </div>
-
-                <div class="legend-item">
-                    <div class="legend-icon icon-safe-absolute"></div>
-                    <div class="legend-content">
-                        <div class="legend-title-text">Absolutely Safe Day</div>
-                        <div class="legend-description">
-                            These are the safest days in your cycle for having sex without contraception, as the chances of pregnancy are extremely low
-                        </div>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </div>
-
-    </div>
-    <!-- /Main Wrapper -->
-    <!-- Voice Call Modal -->
-    <div class="modal fade call-modal" id="voice_call">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <!-- Outgoing Call -->
-                    <div class="call-box incoming-box">
-                        <div class="call-wrapper">
-                            <div class="call-inner">
-                                <div class="call-user">
-                                    <img alt="User Image" src="~/user-assets/assets/img/doctors/doctor-thumb-02.jpg"
-                                         class="call-avatar">
-                                    <h4>Darren Elder</h4>
-                                    <span>Connecting...</span>
-                                </div>
-                                <div class="call-items">
-                                    <a href="javascript:void(0);" class="btn call-item call-end" data-bs-dismiss="modal"
-                                       aria-label="Close"><i class="material-icons">call_end</i></a>
-                                    <a href="voice-call.html" class="btn call-item call-start">
-                                        <i class="material-icons">call</i>
-                                    </a>
-                                </div>
                             </div>
-                        </div>
-                    </div>
-                    <!-- Outgoing Call -->
 
+                            currentDate = currentDate.AddDays(1);
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-icon icon-period"></div>
+                <div class="legend-content">
+                    <div class="legend-title-text">Menstruation Day</div>
+                    <div class="legend-description">The first day of the period</div>
+                </div>
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-icon icon-ovulation-start"></div>
+                <div class="legend-content">
+                    <div class="legend-title-text">Start of Fertile Window</div>
+                    <div class="legend-description">
+                        This is the first day in your fertile window
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-icon icon-ovulation"></div>
+                <div class="legend-content">
+                    <div class="legend-title-text">Fertile Day</div>
+                    <div class="legend-description">
+                        The second day in your fertile window
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-icon icon-ovulation-high"></div>
+                <div class="legend-content">
+                    <div class="legend-title-text">Fertile Day</div>
+                    <div class="legend-description">
+                        Two days before ovulation, you are likely to be more fertile on this day
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-icon icon-ovulation-peak"></div>
+                <div class="legend-content">
+                    <div class="legend-title-text">High Fertility Day</div>
+                    <div class="legend-description">
+                        One day before ovulation, you are likely to be highly fertile on this day
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-icon icon-ovulation-peak"></div>
+                <div class="legend-content">
+                    <div class="legend-title-text">Ovulation Day – Peak Fertility</div>
+                    <div class="legend-description">
+                        Based on your cycle data, this is your ovulation day – the most fertile day of your cycle
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-icon icon-safe-relative"></div>
+                <div class="legend-content">
+                    <div class="legend-title-text">Relatively Safe Day</div>
+                    <div class="legend-description">
+                        These are days in your cycle when the chance of getting pregnant is lower, but not completely ruled out
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-icon icon-safe-absolute"></div>
+                <div class="legend-content">
+                    <div class="legend-title-text">Absolutely Safe Day</div>
+                    <div class="legend-description">
+                        These are the safest days in your cycle for having sex without contraception, as the chances of pregnancy are extremely low
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-    <!-- /Voice Call Modal -->
-    <!-- Video Call Modal -->
-    <div class="modal fade call-modal" id="video_call">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-body">
+</div>
 
-                    <!-- Incoming Call -->
-                    <div class="call-box incoming-box">
-                        <div class="call-wrapper">
-                            <div class="call-inner">
-                                <div class="call-user">
-                                    <img class="call-avatar" src="~/user-assets/assets/img/doctors/doctor-thumb-02.jpg"
-                                         alt="User Image">
-                                    <h4>Darren Elder</h4>
-                                    <span>Calling ...</span>
-                                </div>
-                                <div class="call-items">
-                                    <a href="javascript:void(0);" class="btn call-item call-end" data-bs-dismiss="modal"
-                                       aria-label="Close"><i class="material-icons">call_end</i></a>
-                                    <a href="video-call.html" class="btn call-item call-start">
-                                        <i class="material-icons">videocam</i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- /Incoming Call -->
+<script>
+    function previousMonth() {
+        changeMonth(-1);
+    }
 
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Video Call Modal -->
-    <script>
-        function previousMonth() {
-            changeMonth(-1);
+    function nextMonth() {
+        changeMonth(1);
+    }
+
+    function changeMonth(delta) {
+        var currentYear = @selectedYear;
+        var currentMonth = @selectedMonth;
+
+        currentMonth += delta;
+
+        if (currentMonth > 12) {
+            currentMonth = 1;
+            currentYear++;
         }
 
-        function nextMonth() {
-            changeMonth(1);
+        if (currentMonth < 1) {
+            currentMonth = 12;
+            currentYear--;
         }
 
-        function changeMonth(delta) {
-            var currentYear = @selectedYear;
-            var currentMonth = @selectedMonth;
-
-            currentMonth += delta;
-
-            if (currentMonth > 12) {
-                currentMonth = 1;
-                currentYear++;
-            }
-
-            if (currentMonth < 1) {
-                currentMonth = 12;
-                currentYear--;
-            }
-
-            window.location.href = `/MenstrualCycles/CalendarView?year=${currentYear}&month=${currentMonth}`;
-        }
-    </script>
-    <!-- jQuery -->
-    <script src="~/user-assets/assets/js/jquery-3.7.1.min.js" type="de35520b886e111fafd06b19-text/javascript">
-        </>
-
-                <!-- Bootstrap Core JS -->
-                <script src="~/user-assets/assets/js/bootstrap.bundle.min.js" type="de35520b886e111fafd06b19-text/javascript"></script>
-
-    <!-- Swiper JS -->
-    <script src="~/user-assets/assets/plugins/swiper/swiper.min.js" type="de35520b886e111fafd06b19-text/javascript"></script>
-
-    <!-- Custom JS -->
-    <script src="~/user-assets/assets/js/script.js" type="de35520b886e111fafd06b19-text/javascript"></script>
-
-    <script src="../../cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js"
-            data-cf-settings="de35520b886e111fafd06b19-|49" defer></script>
-    <script defer
-            src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
-            integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
-            data-cf-beacon='{"rayId":"94fa98cbe877c7c6","version":"2025.6.2","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"3ca157e612a14eccbb30cf6db6691c29","b":1}'
-            crossorigin="anonymous"></script>
-</body>
-
-<!-- Mirrored from doccure.dreamstechnologies.com/html/template/chat.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:58:19 GMT -->
-
-</html>
+        window.location.href = `/MenstrualCycles/CalendarView?year=${currentYear}&month=${currentMonth}`;
+    }
+</script>

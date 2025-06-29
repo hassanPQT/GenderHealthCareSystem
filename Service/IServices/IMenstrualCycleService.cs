@@ -15,5 +15,7 @@ namespace Service.IServices
 		List<(DateOnly Date, CycleDayType DayType)> GetExtendedCycleDayTypes(MenstrualCycle latestCycle, DateTime startRange, DateTime endRange);
 		void CalculateCycleInfo(MenstrualCycle cycle);
 		Task<MenstrualCycle?> GetLatestCycleAsync(Guid userId);
+		List<(DateOnly Date, CycleDayType DayType, string Description)> GetIrregularCycleCalendar(MenstrualCycle latestCycle, DateTime startRange, DateTime endRange);
+		void CalculateIrregularCycleInfo(MenstrualCycle cycle, int shortestCycleLength, int longestCycleLength);
 	}
 }

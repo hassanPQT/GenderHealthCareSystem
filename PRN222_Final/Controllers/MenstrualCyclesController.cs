@@ -23,7 +23,7 @@ namespace PRN222_Final.Controllers
 		{
 			return View();
 		}
-		//[HttpGet]
+
 		[HttpGet]
 		public async Task<IActionResult> CalendarView(int? year, int? month)
 		{
@@ -44,29 +44,32 @@ namespace PRN222_Final.Controllers
 				return View();
 			}
 
+			// Tính toán lại chu kỳ nếu là regular
 			_menstrualCycleService.CalculateCycleInfo(latestCycle);
 
-			// Tính toán grid calendar cho tháng đang xem
+			// Xác định khoảng ngày hiển thị calendar
 			var firstOfMonth = new DateTime(selectedYear, selectedMonth, 1);
 			var lastOfMonth = new DateTime(selectedYear, selectedMonth, DateTime.DaysInMonth(selectedYear, selectedMonth));
-
-			// Tìm chủ nhật đầu tiên của grid (có thể là cuối tháng trước)
 			var startGrid = firstOfMonth.AddDays(-(int)firstOfMonth.DayOfWeek);
-			// Tìm thứ 7 cuối cùng của grid (có thể là đầu tháng sau)  
 			var endGrid = lastOfMonth.AddDays(6 - (int)lastOfMonth.DayOfWeek);
 
-			// Lấy dữ liệu mở rộng cho toàn bộ grid calendar
-			var allDays = _menstrualCycleService.GetExtendedCycleDayTypes(latestCycle, startGrid, endGrid);
-			var filteredDays = allDays;
-
-			// Tạo dictionary để View dễ tra cứu
-			var daysDictionary = new Dictionary<DateOnly, CycleDayType>();
-			foreach (var dayInfo in filteredDays)
+			// Phân loại regular vs irregular bằng note (VD: "irregular;25-34")
+			List<(DateOnly Date, CycleDayType DayType)> allDays;
+			if (!string.IsNullOrEmpty(latestCycle.Note) && latestCycle.Note.ToLower().Contains("irregular"))
 			{
-				daysDictionary[dayInfo.Date] = dayInfo.DayType;
+				// Gọi hàm chu kỳ không đều
+				var irregular = _menstrualCycleService.GetIrregularCycleCalendar(latestCycle, startGrid, endGrid);
+				allDays = irregular.Select(x => (x.Date, x.DayType)).ToList();
+			}
+			else
+			{
+				// Gọi hàm chu kỳ đều
+				allDays = _menstrualCycleService.GetExtendedCycleDayTypes(latestCycle, startGrid, endGrid);
 			}
 
-			// Truyền thông tin cần thiết cho View
+			// Map ra Dictionary cho View xử lý
+			var daysDictionary = allDays.ToDictionary(x => x.Date, x => x.DayType);
+
 			ViewBag.CurrentMonth = $"Tháng {selectedMonth} - {selectedYear}";
 			ViewBag.SelectedYear = selectedYear;
 			ViewBag.SelectedMonth = selectedMonth;
@@ -74,7 +77,7 @@ namespace PRN222_Final.Controllers
 			ViewBag.EndGrid = endGrid;
 			ViewBag.DaysDictionary = daysDictionary;
 
-			return View(filteredDays);
+			return View(allDays);
 		}
 
 		[HttpGet]
@@ -84,18 +87,27 @@ namespace PRN222_Final.Controllers
 		}
 
 		[HttpPost]
-		public async Task<IActionResult> Create(CreateMenstrualCyclesModel cycle)
+		public async Task<IActionResult> Create(CycleInputViewModel model)
 		{
-			if (ModelState.IsValid)
+			var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+			if (userIdClaim == null)
 			{
-				var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-				if (userIdClaim == null)
-				{
-					return Unauthorized(); 
-				}
-				var userId = Guid.Parse(userIdClaim);
+				return Unauthorized();
+			}
+			var userId = Guid.Parse(userIdClaim);
 
-				
+			if (model.CycleType == "regular")
+			{
+				// Kiểm tra model con valid
+				if (!(ModelState["RegularCycle.StartDate"]?.Errors.Count == 0 &&
+				 ModelState["RegularCycle.EndDate"]?.Errors.Count == 0 &&
+				 ModelState["RegularCycle.PeriodLength"]?.Errors.Count == 0))
+				{
+					return View(model);
+				}
+
+				var cycle = model.RegularCycle;
+
 				var menstrualCycle = new MenstrualCycle
 				{
 					UserId = userId,
@@ -103,11 +115,52 @@ namespace PRN222_Final.Controllers
 					EndDate = DateOnly.FromDateTime(cycle.EndDate),
 					PeriodLength = cycle.PeriodLength
 				};
+
 				_menstrualCycleService.CalculateCycleInfo(menstrualCycle);
 				await _menstrualCycleService.AddAsync(menstrualCycle);
-				return RedirectToAction("CalendarView");
 			}
-			return View(cycle);
+			else if (model.CycleType == "irregular")
+			{
+				if (!(ModelState["IrregularCycle.StartDate"]?.Errors.Count == 0 &&
+				ModelState["IrregularCycle.ShortestCycleLength"]?.Errors.Count == 0 &&
+				ModelState["IrregularCycle.LongestCycleLength"]?.Errors.Count == 0 &&
+				ModelState["IrregularCycle.PeriodLength"]?.Errors.Count == 0))
+				{
+					return View(model);
+				}
+
+				var cycle = model.IrregularCycle;
+
+				if (cycle.ShortestCycleLength > cycle.LongestCycleLength)
+				{
+					ModelState.AddModelError("IrregularCycle.ShortestCycleLength", "Shortest cycle cannot be longer than longest cycle.");
+					return View(model);
+				}
+
+				var menstrualCycle = new MenstrualCycle
+				{
+					UserId = userId,
+					StartDate = DateOnly.FromDateTime(cycle.StartDate),
+					PeriodLength = cycle.PeriodLength,
+					Note = "irregular"
+				};
+
+				_menstrualCycleService.CalculateIrregularCycleInfo(
+					menstrualCycle,
+					cycle.ShortestCycleLength,
+					cycle.LongestCycleLength
+				);
+				await _menstrualCycleService.AddAsync(menstrualCycle);
+			}
+			else
+			{
+				return BadRequest("Invalid cycle type.");
+			}
+
+			return RedirectToAction("CalendarView");
 		}
+
+
+
 	}
 }
