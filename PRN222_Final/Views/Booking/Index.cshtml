@@ -1,5 +1,7 @@
 ﻿@model PRN222_Final.Models.BookingViewModel
+
 @{
+	ViewData["Title"] = "Book Appointment";
 	Layout = null;
 }
 <!DOCTYPE html>
@@ -12,22 +14,22 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description"
-		content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+		  content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
 	<meta name="keywords"
-		content="practo clone, doccure, doctor appointment, Practo clone html template, doctor booking template">
+		  content="practo clone, doccure, doctor appointment, Practo clone html template, doctor booking template">
 	<meta name="author" content="Practo Clone HTML Template - Doctor Booking Template">
 	<meta property="og:url" content="https://doccure.dreamstechnologies.com/html/">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="Doctors Appointment HTML Website Templates | Doccure">
 	<meta property="og:description"
-		content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+		  content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
 	<meta property="og:image" content="~/user-assets/assets/img/preview-banner.jpg">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta property="twitter:domain" content="https://doccure.dreamstechnologies.com/html/">
 	<meta property="twitter:url" content="https://doccure.dreamstechnologies.com/html/">
 	<meta name="twitter:title" content="Doctors Appointment HTML Website Templates | Doccure">
 	<meta name="twitter:description"
-		content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+		  content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
 	<meta name="twitter:image" content="~/user-assets/assets/img/preview-banner.jpg">
 	<title>Doccure</title>
 
@@ -62,10 +64,8 @@
 </head>
 
 <body>
-
 	<!-- Main Wrapper -->
 	<div class="main-wrapper">
-
 		<!-- Header -->
 		<header class="header header-custom header-fixed inner-header relative">
 			<div class="container">
@@ -86,7 +86,7 @@
 			</div>
 		</header>
 		<!-- /Header -->
-		<!-- Terms -->
+
 		<div class="doctor-content">
 			<div class="container">
 				<div class="row">
@@ -98,13 +98,13 @@
 									<i class="fa fa-list"></i> My Test Bookings
 								</a>
 							</div>
-							<ul class="form-wizard-steps d-sm-flex align-items-center justify-content-center"
-								id="progressbar2">
+
+							<ul class="form-wizard-steps d-sm-flex align-items-center justify-content-center" id="progressbar2">
 								<li class="progress-active">
 									<div class="profile-step">
 										<span class="multi-steps">1</span>
 										<div class="step-section">
-											<h6>Specialty</h6>
+											<h6>Select Services</h6>
 										</div>
 									</div>
 								</li>
@@ -112,7 +112,7 @@
 									<div class="profile-step">
 										<span class="multi-steps">2</span>
 										<div class="step-section">
-											<h6>Appointment Type</h6>
+											<h6>Date & Time</h6>
 										</div>
 									</div>
 								</li>
@@ -120,7 +120,7 @@
 									<div class="profile-step">
 										<span class="multi-steps">3</span>
 										<div class="step-section">
-											<h6>Date & Time</h6>
+											<h6>Additional Info</h6>
 										</div>
 									</div>
 								</li>
@@ -128,49 +128,29 @@
 									<div class="profile-step">
 										<span class="multi-steps">4</span>
 										<div class="step-section">
-											<h6>Basic Information</h6>
-										</div>
-									</div>
-								</li>
-								<li>
-									<div class="profile-step">
-										<span class="multi-steps">5</span>
-										<div class="step-section">
-											<h6>Payment</h6>
-										</div>
-									</div>
-								</li>
-								<li>
-									<div class="profile-step">
-										<span class="multi-steps">6</span>
-										<div class="step-section">
 											<h6>Confirmation</h6>
 										</div>
 									</div>
 								</li>
 							</ul>
 						</div>
+
 						<form asp-action="Create" method="post" class="booking-widget multistep-form mb-5">
+							<!-- Step 1: Service Selection -->
 							<fieldset id="first">
 								<div class="card booking-card mb-0">
 									<div class="card-header">
 										<div class="booking-header pb-0">
 											<div class="card mb-0">
 												<div class="card-body">
-													<div
-														class="d-flex align-items-center flex-wrap rpw-gap-2 flex-wrap row-gap-2">
-														<span
-															class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0"><img
-																src="~/user-assets/assets/img/clients/client-15.jpg"
-																alt=""></span>
+													<div class="d-flex align-items-center flex-wrap rpw-gap-2 flex-wrap row-gap-2">
+														<span class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0">
+															<img src="~/user-assets/assets/img/clients/client-15.jpg" alt="">
+														</span>
 														<div>
-															<h4 class="mb-1">Dr. Michael Brown <span
-																	class="badge bg-orange fs-12"><i
-																		class="fa-solid fa-star me-1"></i>5.0</span>
-															</h4>
-															<p class="text-indigo mb-3 fw-medium">Psychologist</p>
-															<p class="mb-0"><i class="isax isax-location me-2"></i>5th
-																Street - 1011 W 5th St, Suite 120, Austin, TX 78703</p>
+															<h4 class="mb-1">Medical Test Services</h4>
+															<p class="text-indigo mb-3 fw-medium">Healthcare Laboratory</p>
+															<p class="mb-0"><i class="isax isax-location me-2"></i>Various Test Services Available</p>
 														</div>
 													</div>
 												</div>
@@ -178,21 +158,31 @@
 										</div>
 									</div>
 									<div class="card-body booking-body">
-											<div class="card mb-0">
+										<div class="card mb-0">
 											<div class="card-body pb-1">
-												<h6 class="mb-3">Services</h6>
+												<div class="d-flex justify-content-between align-items-center mb-3">
+													<h6 class="mb-0">Available Services</h6>
+													<div class="service-summary text-end">
+														<small class="text-muted d-block" id="selected-services-count">0 services selected</small>
+														<small class="fw-medium text-primary" id="selected-services-total">$0.00</small>
+													</div>
+												</div>
 												<div class="row">
 													@if (Model?.AvailableServices != null && Model.AvailableServices.Any())
 													{
 														@foreach (var service in Model.AvailableServices.Where(s => s.IsActive))
 														{
-															<div class="col-lg-4 col-md-6">
-																<div class="service-item">
+															<div class="col-lg-4 col-md-6 mb-3">
+																<div class="service-item border rounded p-3">
 																	<input class="form-check-input ms-0 mt-0" name="SelectedServiceIds" 
 																		   type="checkbox" id="service_@service.ServiceId" value="@service.ServiceId">
-																	<label class="form-check-label ms-2" for="service_@service.ServiceId">
-																		<span class="service-title d-block mb-1">@service.ServiceName</span>
-																		<span class="fs-14 d-block">$@service.Price.ToString("F2")</span>
+																	<label class="form-check-label ms-2 w-100" for="service_@service.ServiceId">
+																		<span class="service-title d-block mb-1 fw-medium">@service.ServiceName</span>
+																		<span class="fs-14 d-block text-primary">$@service.Price.ToString("F2")</span>
+																		@if (!string.IsNullOrEmpty(service.Description))
+																		{
+																			<small class="text-muted d-block mt-1">@service.Description</small>
+																		}
 																	</label>
 																</div>
 															</div>
@@ -209,187 +199,12 @@
 										</div>
 									</div>
 									<div class="card-footer">
-										<div
-											class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
-											<a href="javascript:void(0);"
-												class="btn btn-md btn-dark inline-flex align-items-center rounded-pill">
+										<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+											<a href="javascript:void(0);" class="btn btn-md btn-dark inline-flex align-items-center rounded-pill">
 												<i class="isax isax-arrow-left-2 me-1"></i>
 												Back
 											</a>
-											<a href="javascript:void(0);"
-												class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill">
-												Select Appointment Type
-												<i class="isax isax-arrow-right-3 ms-1"></i>
-											</a>
-										</div>
-									</div>
-								</div>
-							</fieldset>
-							<fieldset>
-								<div class="card booking-card mb-0">
-									<div class="card-header">
-										<div class="booking-header pb-0">
-											<div class="card mb-0">
-												<div class="card-body">
-													<div
-														class="d-flex align-items-center flex-wrap rpw-gap-2 flex-wrap row-gap-2">
-														<span
-															class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0"><img
-																src="~/user-assets/assets/img/clients/client-15.jpg"
-																alt=""></span>
-														<div>
-															<h4 class="mb-1">Dr. Michael Brown <span
-																	class="badge bg-orange fs-12"><i
-																		class="fa-solid fa-star me-1"></i>5.0</span>
-															</h4>
-															<p class="text-indigo mb-3 fw-medium">Psychologist</p>
-															<p class="mb-0"><i class="isax isax-location me-2"></i>5th
-																Street - 1011 W 5th St, Suite 120, Austin, TX 78703</p>
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="card-body booking-body">
-										<div class="card mb-0">
-											<div class="card-body pb-1">
-												<h6 class="mb-3">Select Appointment Type</h6>
-												<div class="row">
-													<div class="col-xl col-md-3 col-sm-4">
-														<div class="radio-select text-center">
-															<input class="form-check-input ms-0 mt-0" asp-for="AppointmentType"
-																type="radio" id="type_clinic" value="Clinic">
-															<label class="form-check-label" for="type_clinic">
-																<i class="isax isax-hospital5"></i>
-																<span class="service-title d-block">Clinic</span>
-															</label>
-														</div>
-													</div>
-													<div class="col-xl col-md-3 col-sm-4">
-														<div class="radio-select text-center">
-															<input class="form-check-input ms-0 mt-0" asp-for="AppointmentType"
-																type="radio" id="type_video" value="Video Call">
-															<label class="form-check-label" for="type_video">
-																<i class="isax isax-video5"></i>
-																<span class="service-title d-block">Video Call</span>
-															</label>
-														</div>
-													</div>
-													<div class="col-xl col-md-3 col-sm-4">
-														<div class="radio-select text-center">
-															<input class="form-check-input ms-0 mt-0" asp-for="AppointmentType"
-																type="radio" id="type_audio" value="Audio Call">
-															<label class="form-check-label" for="type_audio">
-																<i class="isax isax-call5"></i>
-																<span class="service-title d-block">Audio Call</span>
-															</label>
-														</div>
-													</div>
-													<div class="col-xl col-md-3 col-sm-4">
-														<div class="radio-select text-center">
-															<input class="form-check-input ms-0 mt-0" asp-for="AppointmentType"
-																type="radio" id="type_chat" value="Chat">
-															<label class="form-check-label" for="type_chat">
-																<i class="isax isax-messages-15"></i>
-																<span class="service-title d-block">Chat</span>
-															</label>
-														</div>
-													</div>
-													<div class="col-xl col-md-3 col-sm-4">
-														<div class="radio-select text-center">
-															<input class="form-check-input ms-0 mt-0" asp-for="AppointmentType"
-																type="radio" id="type_home" value="Home Visit">
-															<label class="form-check-label" for="type_home">
-																<i class="isax isax-messages-15"></i>
-																<span class="service-title d-block">Home Visit</span>
-															</label>
-														</div>
-													</div>
-												</div>
-												<div class="clinics-path">
-													<h6 class="mb-3">Select Clinics</h6>
-													<div>
-														<div class="service-item">
-															<input class="form-check-input ms-0 mt-0" name="service2"
-																type="checkbox" id="service12">
-															<label class="form-check-label ms-2" for="service12">
-																<span
-																	class="d-flex align-items-center flex-wrap rpw-gap-2">
-																	<span class="d-inline-block me-2"><img
-																			src="~/user-assets/assets/img/icons/clinic-icon-01.svg"
-																			class="rounded-circle" alt=""></span>
-																	<span>
-																		<span class="service-title d-block mb-1">AllCare
-																			Family Medicine</span>
-																		<span class="fs-14">3343 Private Lane,
-																			Valdosta</span>
-																		<i
-																			class="fa-solid fa-circle fs-5 text-primary mx-2 me-1"></i>
-																		<span class="fs-14">500 Meters</span>
-																	</span>
-																</span>
-															</label>
-														</div>
-														<div class="service-item">
-															<input class="form-check-input ms-0 mt-0" name="service2"
-																type="checkbox" id="service13">
-															<label class="form-check-label ms-2" for="service13">
-																<span
-																	class="d-flex align-items-center flex-wrap rpw-gap-2">
-																	<span class="d-inline-block me-2"><img
-																			src="~/user-assets/assets/img/icons/clinic-icon-02.svg"
-																			class="rounded-circle" alt=""></span>
-																	<span>
-																		<span
-																			class="service-title d-block mb-1">Vitalplus
-																			Clinic</span>
-																		<span class="fs-14">4223 Pleasant Hill Road,
-																			Miami, FL 33169</span>
-																		<i
-																			class="fa-solid fa-circle fs-5 text-primary mx-2 me-1"></i>
-																		<span class="fs-14">12 KM </span>
-																	</span>
-																</span>
-															</label>
-														</div>
-														<div class="service-item">
-															<input class="form-check-input ms-0 mt-0" name="service2"
-																type="checkbox" id="service13">
-															<label class="form-check-label ms-2" for="service13">
-																<span
-																	class="d-flex align-items-center flex-wrap rpw-gap-2">
-																	<span class="d-inline-block me-2"><img
-																			src="~/user-assets/assets/img/icons/clinic-icon-03.svg"
-																			class="rounded-circle" alt=""></span>
-																	<span>
-																		<span
-																			class="service-title d-block mb-1">Wellness
-																			Path Chiropractic</span>
-																		<span class="fs-14">418 Patton Lane, Garner, NC
-																			27529, FL 33169</span>
-																		<i
-																			class="fa-solid fa-circle fs-5 text-primary mx-2 me-1"></i>
-																		<span class="fs-14">16 KM </span>
-																	</span>
-																</span>
-															</label>
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="card-footer">
-										<div
-											class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
-											<a href="javascript:void(0);"
-												class="btn btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
-												<i class="isax isax-arrow-left-2 me-1"></i>
-												Back
-											</a>
-											<a href="javascript:void(0);"
-												class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill">
+											<a href="javascript:void(0);" class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill">
 												Select Date & Time
 												<i class="isax isax-arrow-right-3 ms-1"></i>
 											</a>
@@ -397,74 +212,36 @@
 									</div>
 								</div>
 							</fieldset>
+
+							<!-- Step 2: Date & Time Selection -->
 							<fieldset>
 								<div class="card booking-card mb-0">
 									<div class="card-header">
 										<div class="booking-header pb-0">
 											<div class="card mb-0">
 												<div class="card-body">
-													<div
-														class="d-flex align-items-center flex-wrap rpw-gap-2 mb-4 flex-wrap row-gap-2">
-														<span
-															class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0"><img
-																src="~/user-assets/assets/img/clients/client-15.jpg"
-																alt=""></span>
+													<div class="d-flex align-items-center flex-wrap rpw-gap-2 mb-4 flex-wrap row-gap-2">
+														<span class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0">
+															<img src="~/user-assets/assets/img/clients/client-15.jpg" alt="">
+														</span>
 														<div>
-															<h4 class="mb-1">Dr. Michael Brown <span
-																	class="badge bg-orange fs-12"><i
-																		class="fa-solid fa-star me-1"></i>5.0</span>
-															</h4>
-															<p class="text-indigo mb-3 fw-medium">Psychologist</p>
-															<p class="mb-0"><i class="isax isax-location me-2"></i>5th
-																Street - 1011 W 5th St, Suite 120, Austin, TX 78703</p>
+															<h4 class="mb-1">Medical Test Services</h4>
+															<p class="text-indigo mb-3 fw-medium">Healthcare Laboratory</p>
+															<p class="mb-0"><i class="isax isax-location me-2"></i>Various Test Services Available</p>
 														</div>
 													</div>
-													<h6 class="mb-2">Booking Info</h6>
+													<h6 class="mb-2">Selected Services</h6>
 													<div class="row gx-2 gy-3">
-														@if (Model?.SelectedServiceIds != null && Model.SelectedServiceIds.Any() && Model.AvailableServices != null)
-														{
-															@foreach (var serviceId in Model.SelectedServiceIds)
-															{
-																var service = Model.AvailableServices.FirstOrDefault(s => s.ServiceId == serviceId);
-																if (service != null)
-																{
-																	<div class="col-lg-3 col-sm-6">
-																		<div>
-																			<h6 class="fs-14 fw-medium mb-1">Service</h6>
-																			<p class="mb-0">@service.ServiceName</p>
-																		</div>
-																	</div>
-																}
-															}
-														}
-														else
-														{
-															<div class="col-lg-3 col-sm-6">
-																<div>
-																	<h6 class="fs-14 fw-medium mb-1">Services</h6>
-																	<p class="mb-0 text-muted">No services selected</p>
-																</div>
-															</div>
-														}
-														<div class="col-lg-3 col-sm-6">
+														<div class="col-lg-6">
 															<div>
-																<h6 class="fs-14 fw-medium mb-1">Date & Time</h6>
-																<p class="mb-0">
-																	@if (Model?.AppointmentDate != null && Model?.StartTime != null && Model?.EndTime != null)
-																	{
-																		@($"{Model.StartTime:HH:mm} - {Model.EndTime:HH:mm}, {Model.AppointmentDate:dd MMM yyyy}")
-																	}
-																	else
-																	{
-																		<span class="text-muted">Not selected</span>
-																	}
-																</p>
+																<h6 class="fs-14 fw-medium mb-1">Services</h6>
+																<p class="mb-0 booking-info-services text-muted">None selected</p>
 															</div>
 														</div>
-														<div class="col-lg-3 col-sm-6">
+														<div class="col-lg-6">
 															<div>
-																<h6 class="fs-14 fw-medium mb-1">Appointment type</h6>
-																<p class="mb-0">@(Model?.AppointmentType ?? "Not selected")</p>
+																<h6 class="fs-14 fw-medium mb-1">Total Cost</h6>
+																<p class="mb-0 service-cost">$0.00</p>
 															</div>
 														</div>
 													</div>
@@ -489,55 +266,45 @@
 													<div class="col-lg-7">
 														<div class="card booking-wizard-slots">
 															<div class="card-body">
+																<h6 class="mb-3">Preferred Time (Optional)</h6>
+																<p class="text-muted">Select your preferred time for the test. If not specified, we'll schedule it for the morning.</p>
 																<div class="book-title">
 																	<h6 class="fs-14 mb-2">Morning</h6>
 																</div>
 																<div class="token-slot mt-2 mb-2">
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="09:00" data-end="09:30">
+																			<input type="radio" name="selectedTimeSlot" value="09:00">
 																			<span class="visit-rsn">09:00</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="09:30" data-end="10:00">
+																			<input type="radio" name="selectedTimeSlot" value="09:30">
 																			<span class="visit-rsn">09:30</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="10:00" data-end="10:30">
+																			<input type="radio" name="selectedTimeSlot" value="10:00">
 																			<span class="visit-rsn">10:00</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="10:30" data-end="11:00">
+																			<input type="radio" name="selectedTimeSlot" value="10:30">
 																			<span class="visit-rsn">10:30</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="11:00" data-end="11:30">
+																			<input type="radio" name="selectedTimeSlot" value="11:00">
 																			<span class="visit-rsn">11:00</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="11:30" data-end="12:00">
+																			<input type="radio" name="selectedTimeSlot" value="11:30">
 																			<span class="visit-rsn">11:30</span>
 																		</label>
 																	</div>
@@ -548,183 +315,95 @@
 																<div class="token-slot mt-2 mb-2">
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="12:00" data-end="12:30">
-																			<span class="visit-rsn">12:00</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="12:30" data-end="13:00">
-																			<span class="visit-rsn">12:30</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="13:00" data-end="13:30">
-																			<span class="visit-rsn">13:00</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="13:30" data-end="14:00">
-																			<span class="visit-rsn">13:30</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="14:00" data-end="14:30">
+																			<input type="radio" name="selectedTimeSlot" value="14:00">
 																			<span class="visit-rsn">14:00</span>
 																		</label>
 																	</div>
-																</div>
-																<div class="book-title">
-																	<h6 class="fs-14 mb-2">Evening</h6>
-																</div>
-																<div class="token-slot mt-2 mb-2">
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="15:00" data-end="15:30">
+																			<input type="radio" name="selectedTimeSlot" value="14:30">
+																			<span class="visit-rsn">14:30</span>
+																		</label>
+																	</div>
+																	<div class="form-check-inline visits me-0">
+																		<label class="visit-btns">
+																			<input type="radio" name="selectedTimeSlot" value="15:00">
 																			<span class="visit-rsn">15:00</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="15:30" data-end="16:00">
+																			<input type="radio" name="selectedTimeSlot" value="15:30">
 																			<span class="visit-rsn">15:30</span>
 																		</label>
 																	</div>
 																	<div class="form-check-inline visits me-0">
 																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="16:00" data-end="16:30">
+																			<input type="radio" name="selectedTimeSlot" value="16:00">
 																			<span class="visit-rsn">16:00</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="16:30" data-end="17:00">
-																			<span class="visit-rsn">16:30</span>
-																		</label>
-																	</div>
-																	<div class="form-check-inline visits me-0">
-																		<label class="visit-btns">
-																			<input type="radio"
-																				class="form-check-input time-slot-radio"
-																				name="selectedTimeSlot" value="17:00" data-end="17:30">
-																			<span class="visit-rsn">17:00</span>
 																		</label>
 																	</div>
 																</div>
 															</div>
 														</div>
-
 													</div>
 												</div>
 											</div>
 										</div>
 									</div>
 									<div class="card-footer">
-										<div
-											class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
-											<a href="javascript:void(0);"
-												class="btn btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
+										<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+											<a href="javascript:void(0);" class="btn btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
 												<i class="isax isax-arrow-left-2 me-1"></i>
 												Back
 											</a>
-											<a href="javascript:void(0);"
-												class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill">
-												Add Basic Information
+											<a href="javascript:void(0);" class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill">
+												Add Additional Information
 												<i class="isax isax-arrow-right-3 ms-1"></i>
 											</a>
 										</div>
 									</div>
 								</div>
 							</fieldset>
+
+							<!-- Step 3: Additional Information -->
 							<fieldset>
 								<div class="card booking-card mb-0">
 									<div class="card-header">
 										<div class="booking-header pb-0">
 											<div class="card mb-0">
 												<div class="card-body">
-													<div
-														class="d-flex align-items-center flex-wrap rpw-gap-2 mb-4 flex-wrap row-gap-2">
-														<span
-															class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0"><img
-																src="~/user-assets/assets/img/clients/client-15.jpg"
-																alt=""></span>
+													<div class="d-flex align-items-center flex-wrap rpw-gap-2 mb-4 flex-wrap row-gap-2">
+														<span class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0">
+															<img src="~/user-assets/assets/img/clients/client-15.jpg" alt="">
+														</span>
 														<div>
-															<h4 class="mb-1">Dr. Michael Brown <span
-																	class="badge bg-orange fs-12"><i
-																		class="fa-solid fa-star me-1"></i>5.0</span>
-															</h4>
-															<p class="text-indigo mb-3 fw-medium">Psychologist</p>
-															<p class="mb-0"><i class="isax isax-location me-2"></i>5th
-																Street - 1011 W 5th St, Suite 120, Austin, TX 78703</p>
+															<h4 class="mb-1">Medical Test Services</h4>
+															<p class="text-indigo mb-3 fw-medium">Healthcare Laboratory</p>
+															<p class="mb-0"><i class="isax isax-location me-2"></i>Various Test Services Available</p>
 														</div>
 													</div>
-													<h6 class="mb-2">Booking Info</h6>
+													<h6 class="mb-2">Booking Summary</h6>
 													<div class="row gx-2 gy-3">
-														@if (Model?.SelectedServiceIds != null && Model.SelectedServiceIds.Any() && Model.AvailableServices != null)
-														{
-															@foreach (var serviceId in Model.SelectedServiceIds)
-															{
-																var service = Model.AvailableServices.FirstOrDefault(s => s.ServiceId == serviceId);
-																if (service != null)
-																{
-																	<div class="col-lg-3 col-sm-6">
-																		<div>
-																			<h6 class="fs-14 fw-medium mb-1">Service</h6>
-																			<p class="mb-0">@service.ServiceName</p>
-																		</div>
-																	</div>
-																}
-															}
-														}
-														else
-														{
-															<div class="col-lg-3 col-sm-6">
-																<div>
-																	<h6 class="fs-14 fw-medium mb-1">Services</h6>
-																	<p class="mb-0 text-muted">No services selected</p>
-																</div>
+														<div class="col-lg-6">
+															<div>
+																<h6 class="fs-14 fw-medium mb-1">Services</h6>
+																<p class="mb-0 booking-info-services text-muted">None selected</p>
 															</div>
-														}
-														<div class="col-lg-3 col-sm-6">
+														</div>
+														<div class="col-lg-6">
 															<div>
 																<h6 class="fs-14 fw-medium mb-1">Date & Time</h6>
-																<p class="mb-0">
-																	@if (Model?.AppointmentDate != null && Model?.StartTime != null && Model?.EndTime != null)
+																<p class="mb-0 booking-info-datetime">
+																	@if (Model?.AppointmentDate != null)
 																	{
-																		@($"{Model.StartTime:HH:mm} - {Model.EndTime:HH:mm}, {Model.AppointmentDate:dd MMM yyyy}")
+																		@Model.FormattedDateTime
 																	}
 																	else
 																	{
 																		<span class="text-muted">Not selected</span>
 																	}
 																</p>
-															</div>
-														</div>
-														<div class="col-lg-3 col-sm-6">
-															<div>
-																<h6 class="fs-14 fw-medium mb-1">Appointment type</h6>
-																<p class="mb-0">@(Model?.AppointmentType ?? "Not selected")</p>
 															</div>
 														</div>
 													</div>
@@ -736,391 +415,95 @@
 										<div class="card mb-0">
 											<div class="card-body pb-1">
 												<div class="row">
-													<div class="col-lg-4 col-md-6">
+													<div class="col-lg-12">
 														<div class="mb-3">
-															<label class="form-label">First Name</label>
-															<input asp-for="FirstName" type="text" class="form-control">
-														</div>
-													</div>
-													<div class="col-lg-4 col-md-6">
-														<div class="mb-3">
-															<label class="form-label">Last Name</label>
-															<input asp-for="LastName" type="text" class="form-control">
-														</div>
-													</div>
-													<div class="col-lg-4 col-md-6">
-														<div class="mb-3">
-															<label class="form-label">Phone Number</label>
-															<input asp-for="PhoneNumber" type="text" class="form-control">
-														</div>
-													</div>
-													<div class="col-lg-4 col-md-6">
-														<div class="mb-3">
-															<label class="form-label">Email Address</label>
-															<input asp-for="EmailAddress" type="email" class="form-control">
-														</div>
-													</div>
-													<div class="col-lg-4 col-md-6">
-														<div class="mb-3">
-															<label class="form-label">Appointment Type</label>
-															<select asp-for="AppointmentType" class="select">
-																<option value="Clinic">Clinic</option>
-																<option value="Video Call">Video Call</option>
-																<option value="Audio Call">Audio Call</option>
-																<option value="Chat">Chat</option>
-																<option value="Home Visit">Home Visit</option>
-															</select>
-														</div>
-													</div>
-													<div class="col-lg-4 col-md-6">
-														<div class="mb-3">
-															<label class="form-label">Symptoms</label>
-															<input asp-for="Symptoms" type="text" class="form-control">
+															<label class="form-label">Reason for Visit (Optional)</label>
+															<textarea asp-for="ReasonForVisit" class="form-control" rows="3" placeholder="Please describe the reason for your test booking..."></textarea>
 														</div>
 													</div>
 													<div class="col-lg-12">
 														<div class="mb-3">
-															<label class="form-label">Attachment</label>
-															<input type="file" class="form-control">
-														</div>
-													</div>
-													<div class="col-lg-12">
-														<div class="mb-3">
-															<label class="form-label">Reason for Visit</label>
-															<textarea asp-for="ReasonForVisit" class="form-control" rows="3"></textarea>
-														</div>
-													</div>
-													<div class="col-lg-12">
-														<div class="mb-3">
-															<label class="form-label">Additional Notes for Test Booking</label>
-															<textarea asp-for="Notes" class="form-control" rows="2" placeholder="Muốn xét nghiệm sớm trong buổi sáng"></textarea>
+															<label class="form-label">Additional Notes (Optional)</label>
+															<textarea asp-for="Notes" class="form-control" rows="2" placeholder="Any specific instructions or preferences (e.g., preferred time for sample collection)"></textarea>
 															<small class="form-text text-muted">Optional: Add specific notes for your test booking</small>
 														</div>
 													</div>
+
+													<!-- Hidden inputs -->
 													<input asp-for="CreateTestBooking" type="hidden" value="true" />
-													
-													<!-- Hidden inputs for date and time -->
 													<input asp-for="AppointmentDate" type="hidden" id="appointmentDateHidden" />
-													<input asp-for="StartTime" type="hidden" id="startTimeHidden" />
-													<input asp-for="EndTime" type="hidden" id="endTimeHidden" />
+													
+													<!-- Hidden fields to preserve service data -->
+													@if (Model?.AvailableServices != null)
+													{
+														@for (int i = 0; i < Model.AvailableServices.Count; i++)
+														{
+															<input asp-for="AvailableServices[i].ServiceId" type="hidden" />
+															<input asp-for="AvailableServices[i].ServiceName" type="hidden" />
+															<input asp-for="AvailableServices[i].Price" type="hidden" />
+															<input asp-for="AvailableServices[i].IsActive" type="hidden" />
+														}
+													}
 												</div>
 											</div>
 										</div>
 									</div>
 									<div class="card-footer">
-										<div
-											class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
-											<a href="javascript:void(0);"
-												class="btn btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
+										<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+											<a href="javascript:void(0);" class="btn btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
 												<i class="isax isax-arrow-left-2 me-1"></i>
 												Back
 											</a>
-											<a href="javascript:void(0);"
-												class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill">
-												Select Payment
-												<i class="isax isax-arrow-right-3 ms-1"></i>
-											</a>
-										</div>
-									</div>
-								</div>
-							</fieldset>
-							<fieldset>
-								<div class="card booking-card mb-0">
-									<div class="card-header">
-										<div class="booking-header pb-0">
-											<div class="card mb-0">
-												<div class="card-body">
-													<div
-														class="d-flex align-items-center flex-wrap rpw-gap-2 flex-wrap row-gap-2">
-														<span
-															class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0"><img
-																src="~/user-assets/assets/img/clients/client-15.jpg"
-																alt=""></span>
-														<div>
-															<h4 class="mb-1">Dr. Michael Brown <span
-																	class="badge bg-orange fs-12"><i
-																		class="fa-solid fa-star me-1"></i>5.0</span>
-															</h4>
-															<p class="text-indigo mb-3 fw-medium">Psychologist</p>
-															<p class="mb-0"><i class="isax isax-location me-2"></i>5th
-																Street - 1011 W 5th St, Suite 120, Austin, TX 78703</p>
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="card-body booking-body">
-										<div class="row">
-											<div class="col-lg-6 d-flex">
-												<div class="card flex-fill mb-3 mb-lg-0">
-													<div class="card-body">
-														<h6 class="mb-3">Payment Gateway</h6>
-														<div class="payment-tabs">
-															<ul class="nav nav-pills mb-3 row" id="pills-tab"
-																role="tablist">
-																<li class="nav-item col-sm-4" role="presentation">
-																	<button class="nav-link active" id="pills-home-tab"
-																		data-bs-toggle="pill"
-																		data-bs-target="#pills-home" type="button"
-																		role="tab">
-																		<img src="~/user-assets/assets/img/icons/payment-icon-05.svg"
-																			class="me-2" alt="">
-																		Credit Card
-																	</button>
-																</li>
-																<li class="nav-item col-sm-4" role="presentation">
-																	<button class="nav-link" id="pills-profile-tab"
-																		data-bs-toggle="pill"
-																		data-bs-target="#pills-profile" type="button"
-																		role="tab">
-																		<img src="~/user-assets/assets/img/icons/payment-icon-06.svg"
-																			class="me-2" alt="">
-																		Paypal
-																	</button>
-																</li>
-																<li class="nav-item col-sm-4" role="presentation">
-																	<button class="nav-link" id="pills-contact-tab"
-																		data-bs-toggle="pill"
-																		data-bs-target="#pills-contact" type="button"
-																		role="tab">
-																		<img src="~/user-assets/assets/img/icons/payment-icon-07.svg"
-																			class="me-2" alt="">
-																		Stripe
-																	</button>
-																</li>
-															</ul>
-															<div class="tab-content" id="pills-tabContent">
-																<div class="tab-pane fade show active" id="pills-home"
-																	role="tabpanel">
-																	<div class="mb-3">
-																		<label class="form-label">Card Holder
-																			Name</label>
-																		<div class="position-relative input-icon">
-																			<input type="text" class="form-control">
-																			<span><i class="isax isax-user"></i></span>
-																		</div>
-																	</div>
-																	<div class="mb-3">
-																		<label class="form-label">Card Number</label>
-																		<div class="position-relative input-icon">
-																			<input type="text" class="form-control">
-																			<span><i
-																					class="isax isax-card-tick"></i></span>
-																		</div>
-																	</div>
-																	<div class="mb-3">
-																		<label class="form-label">Expire Date</label>
-																		<div class="position-relative input-icon">
-																			<input type="text" class="form-control">
-																			<span><i
-																					class="isax isax-calendar-2"></i></span>
-																		</div>
-																	</div>
-																	<div class="mb-0">
-																		<label class="form-label">CVV</label>
-																		<div class="position-relative input-icon">
-																			<input type="text" class="form-control">
-																			<span><i class="isax isax-check"></i></span>
-																		</div>
-																	</div>
-																</div>
-																<div class="tab-pane fade" id="pills-profile"
-																	role="tabpanel">
-																	<div class="mb-3">
-																		<label class="form-label">Email Address</label>
-																		<div class="position-relative input-icon">
-																			<input type="text" class="form-control">
-																			<span><i class="isax isax-sms"></i></span>
-																		</div>
-																	</div>
-																	<div>
-																		<label class="form-label">Password</label>
-																		<div class="pass-group">
-																			<input type="password"
-																				class="form-control pass-input">
-																			<span
-																				class="feather-eye-off toggle-password"></span>
-																		</div>
-																	</div>
-																</div>
-																<div class="tab-pane fade" id="pills-contact"
-																	role="tabpanel">
-																	<div class="mb-3">
-																		<label class="form-label">Email Address</label>
-																		<div class="position-relative input-icon">
-																			<input type="text" class="form-control">
-																			<span><i class="isax isax-sms"></i></span>
-																		</div>
-																	</div>
-																	<div>
-																		<label class="form-label">Password</label>
-																		<div class="pass-group">
-																			<input type="password"
-																				class="form-control pass-input-sub">
-																			<span
-																				class="feather-eye-off toggle-password-sub"></span>
-																		</div>
-																	</div>
-																</div>
-															</div>
-														</div>
-													</div>
-												</div>
-											</div>
-											<div class="col-lg-6 d-flex">
-												<div class="card flex-fill mb-0">
-													<div class="card-body">
-														<h6 class="mb-3">Booking Info</h6>
-														<div class="mb-3">
-															<label class="form-label">Date & Time</label>
-															<div class="form-plain-text">
-																@if (Model?.AppointmentDate != null && Model?.StartTime != null && Model?.EndTime != null)
-																{
-																	@($"{Model.StartTime:HH:mm} - {Model.EndTime:HH:mm}, {Model.AppointmentDate:dd MMM yyyy}")
-																}
-																else
-																{
-																	<span class="text-muted">Not selected</span>
-																}
-															</div>
-														</div>
-														<div class="mb-3">
-															<label class="form-label">Appointment type</label>
-															<div class="form-plain-text">@(Model?.AppointmentType ?? "Not selected")</div>
-														</div>
-														<div class="pt-3 border-top booking-more-info">
-															<h6 class="mb-3">Payment Info</h6>
-															@if (Model?.AvailableServices != null && Model.SelectedServiceIds != null && Model.SelectedServiceIds.Any())
-															{
-																@foreach (var serviceId in Model.SelectedServiceIds)
-																{
-																	var service = Model.AvailableServices.FirstOrDefault(s => s.ServiceId == serviceId);
-																	if (service != null)
-																	{
-																		<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between mb-2">
-																			<p class="mb-0">@service.ServiceName</p>
-																			<span class="fw-medium d-block">$@service.Price.ToString("F2")</span>
-																		</div>
-																	}
-																}
-															}
-															else
-															{
-																<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between mb-2">
-																	<p class="mb-0">Service Cost</p>
-																	<span class="fw-medium d-block">$@((Model?.TotalServiceCost ?? 0).ToString("F2"))</span>
-																</div>
-															}
-															<div
-																class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between mb-2">
-																<p class="mb-0">Booking Fees</p>
-																<span class="fw-medium d-block">$@((Model?.BookingFees ?? 0).ToString("F2"))</span>
-															</div>
-															<div
-																class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between mb-2">
-																<p class="mb-0">Tax</p>
-																<span class="fw-medium d-block">$@((Model?.Tax ?? 0).ToString("F2"))</span>
-															</div>
-															<div
-																class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between mb-2">
-																<p class="mb-0">Discount</p>
-																<span class="fw-medium text-danger d-block">-$@((Model?.Discount ?? 0).ToString("F2"))</span>
-															</div>
-														</div>
-														<div
-															class="bg-primary d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between p-3 rounded">
-															<h6 class="text-white">Total</h6>
-															<h6 class="text-white">$@((Model?.TotalAmount ?? 0).ToString("F2"))</h6>
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="card-footer">
-										<div
-											class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
-											<a href="javascript:void(0);"
-												class="btn btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
-												<i class="isax isax-arrow-left-2 me-1"></i>
-												Back
-											</a>
-											<button type="submit" 
-												class="btn btn-md btn-primary-gradient inline-flex align-items-center rounded-pill"
-												id="confirmPayBtn">
-												Confirm & Pay
+											<button type="submit" class="btn btn-md btn-primary-gradient inline-flex align-items-center rounded-pill" id="confirmBookingBtn">
+												Confirm Booking
 												<i class="isax isax-arrow-right-3 ms-1"></i>
 											</button>
 										</div>
 									</div>
 								</div>
 							</fieldset>
+
+							<!-- Step 4: Confirmation -->
 							<fieldset>
 								<div class="card booking-card">
 									<div class="card-body booking-body pb-1">
 										<div class="row">
 											<div class="col-lg-8 d-flex">
 												<div class="flex-fill">
-													<div class="card ">
+													<div class="card">
 														<div class="card-header">
 															<h5 class="d-flex align-items-center flex-wrap rpw-gap-2">
 																<i class="isax isax-tick-circle5 text-success me-2"></i>
 																Booking Confirmed
 															</h5>
 														</div>
-														<div
-															class="card-header d-flex align-items-center flex-wrap rpw-gap-2">
-															<span
-																class="avatar avatar-lg avatar-rounded me-2 flex-shrink-0"><img
-																	src="~/user-assets/assets/img/clients/client-16.jpg"
-																	alt=""></span>
-															<p class="mb-0">Your Booking has been Confirmed with <span
-																	class="text-dark">Dr. Michael Brown </span> be on
-																time before <span class="text-dark">15 Mins </span> From
-																the appointment Time</p>
+														<div class="card-header d-flex align-items-center flex-wrap rpw-gap-2">
+															<span class="avatar avatar-lg avatar-rounded me-2 flex-shrink-0">
+																<img src="~/user-assets/assets/img/clients/client-16.jpg" alt="">
+															</span>
+															<p class="mb-0">Your Test Booking has been confirmed. Please be on time for your scheduled test.</p>
 														</div>
 														<div class="card-body pb-1">
-															<div
-																class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between mb-3">
-																<h6>Booking Info</h6>
-																<a href="javascript:void(0);"
-																	class="btn btn-light rounded-pill"><i
-																		class="isax isax-calendar me-1"></i>Reschedule</a>
+															<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between mb-3">
+																<h6>Booking Information</h6>
+																<a href="@Url.Action("MyTestBookings", "Booking")" class="btn btn-light rounded-pill">
+																	<i class="isax isax-calendar me-1"></i>View My Bookings
+																</a>
 															</div>
 															<div class="row">
-																@if (Model?.SelectedServiceIds != null && Model.SelectedServiceIds.Any() && Model.AvailableServices != null)
-																{
-																	@foreach (var serviceId in Model.SelectedServiceIds)
-																	{
-																		var service = Model.AvailableServices.FirstOrDefault(s => s.ServiceId == serviceId);
-																		if (service != null)
-																		{
-																			<div class="col-md-6">
-																				<div class="mb-3">
-																					<label class="form-label">Service</label>
-																					<div class="form-plain-text">@service.ServiceName</div>
-																				</div>
-																			</div>
-																		}
-																	}
-																}
-																else
-																{
-																	<div class="col-md-6">
-																		<div class="mb-3">
-																			<label class="form-label">Services</label>
-																			<div class="form-plain-text text-muted">No services selected</div>
-																		</div>
+																<div class="col-md-6">
+																	<div class="mb-3">
+																		<label class="form-label">Services</label>
+																		<div class="form-plain-text booking-info-services">No services selected</div>
 																	</div>
-																}
+																</div>
 																<div class="col-md-6">
 																	<div class="mb-3">
 																		<label class="form-label">Date & Time</label>
-																		<div class="form-plain-text">
-																			@if (Model?.AppointmentDate != null && Model?.StartTime != null && Model?.EndTime != null)
+																		<div class="form-plain-text booking-info-datetime">
+																			@if (Model?.AppointmentDate != null)
 																			{
-																				@($"{Model.StartTime:HH:mm} - {Model.EndTime:HH:mm}, {Model.AppointmentDate:dd MMM yyyy}")
+																				@Model.FormattedDateTime
 																			}
 																			else
 																			{
@@ -1131,33 +514,28 @@
 																</div>
 																<div class="col-md-6">
 																	<div class="mb-3">
-																		<label class="form-label">Appointment type</label>
-																		<div class="form-plain-text">@(Model?.AppointmentType ?? "Not selected")</div>
+																		<label class="form-label">Appointment Type</label>
+																		<div class="form-plain-text">Test Booking</div>
 																	</div>
 																</div>
 																<div class="col-md-6">
 																	<div class="mb-3">
-																		<label class="form-label">Clinic Name & Location</label>
-																		<div class="form-plain-text">Wellness Path <a
-																				href="javascript:void(0);"
-																				class="text-primary">View Location</a>
-																		</div>
+																		<label class="form-label">Total Cost</label>
+																		<div class="form-plain-text service-cost">$0.00</div>
 																	</div>
 																</div>
 															</div>
 														</div>
 													</div>
 													<div class="card">
-														<div
-															class="card-body d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+														<div class="card-body d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
 															<div>
-																<h6 class="mb-1">Need Our Assistance</h6>
-																<p class="mb-0">Call us in case you face any Issue on
-																	Booking / Cancellation</p>
+																<h6 class="mb-1">Need Our Assistance?</h6>
+																<p class="mb-0">Call us if you face any issues with your booking or need to make changes.</p>
 															</div>
-															<a href="javascript:void(0);"
-																class="btn btn-light rounded-pill"><i
-																	class="isax isax-call5 me-1"></i>Call Us</a>
+															<a href="javascript:void(0);" class="btn btn-light rounded-pill">
+																<i class="isax isax-call5 me-1"></i>Call Us
+															</a>
 														</div>
 													</div>
 												</div>
@@ -1167,12 +545,11 @@
 													<div class="card-body d-flex flex-column justify-content-between">
 														<div class="text-center">
 															<h6 class="fs-14 mb-2">Booking Number</h6>
-															<span class="booking-id-badge mb-3">@(TempData["BookingNumber"] ?? "DCRA12565")</span>
-															<span class="d-block mb-3"><img
-																	src="~/user-assets/assets/img/icons/payment-qr.svg"
-																	alt=""></span>
-															<p>Scan this QR Code to Download the details of Appointment
-															</p>
+															<span class="booking-id-badge mb-3">@(TempData["BookingNumber"] ?? "TB000000")</span>
+															<span class="d-block mb-3">
+																<img src="~/user-assets/assets/img/icons/payment-qr.svg" alt="">
+															</span>
+															<p>Scan this QR Code to download the details of your test booking</p>
 															@if (TempData["TestBookingId"] != null)
 															{
 																<div class="alert alert-success mt-3">
@@ -1183,12 +560,10 @@
 															}
 														</div>
 														<div>
-															<a href="javascript:void(0);"
-																class="btn w-100 mb-3 btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
+															<a href="javascript:void(0);" class="btn w-100 mb-3 btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
 																Add To Calendar
 															</a>
-															<a href="doctor-grid.html"
-																class="btn w-100 btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill">
+															<a href="@Url.Action("Index", "Booking")" class="btn w-100 btn-md btn-primary-gradient inline-flex align-items-center rounded-pill">
 																Start New Booking
 															</a>
 														</div>
@@ -1199,45 +574,38 @@
 									</div>
 								</div>
 								<div>
-									<a href="booking.html" class="">
+									<a href="@Url.Action("MyTestBookings", "Booking")" class="">
 										<i class="isax isax-arrow-left-2 me-1"></i>
-										Back to Bookings
+										Back to My Bookings
 									</a>
 								</div>
 							</fieldset>
 						</form>
 						<div class="text-center">
-							<p class="mb-0">Copyright © 2025. All Rights Reserved, Doccure</p>
+							<p class="mb-0">Copyright © 2025. All Rights Reserved, Healthcare Lab</p>
 						</div>
 					</div>
 				</div>
-
-
 			</div>
 		</div>
 		<!-- Cursor -->
 		<div class="mouse-cursor cursor-outer"></div>
 		<div class="mouse-cursor cursor-inner"></div>
 		<!-- /Cursor -->
-
 	</div>
 	<!-- /Main Wrapper -->
+
 	<!-- jQuery -->
 	<script src="~/user-assets/assets/js/jquery-3.7.1.min.js"></script>
-
 	<!-- Bootstrap Bundle JS -->
 	<script src="~/user-assets/assets/js/bootstrap.bundle.min.js"></script>
-
 	<!-- Feather Icon JS -->
 	<script src="~/user-assets/assets/js/feather.min.js"></script>
-
 	<!-- Datetimepicker JS -->
 	<script src="~/user-assets/assets/js/moment.min.js"></script>
 	<script src="~/user-assets/assets/js/bootstrap-datetimepicker.min.js"></script>
-
 	<!-- select JS -->
 	<script src="~/user-assets/assets/plugins/select2/js/select2.min.js"></script>
-
 	<!-- Custom JS -->
 	<script src="~/user-assets/assets/js/script.js"></script>
 	
@@ -1246,29 +614,20 @@
 		$(document).ready(function() {
 			console.log('Booking form initialized');
 			
+			// Initialize booking info on page load
+			updateBookingInfo();
+			
 			// Handle service selection and price calculation
 			$('input[name="SelectedServiceIds"]').change(function() {
 				console.log('Service selection changed');
 				updateBookingInfo();
 			});
 			
-			// Handle appointment type selection
-			$('input[name="AppointmentType"]').change(function() {
-				console.log('Appointment type changed:', $(this).val());
-				updateBookingInfo();
-			});
-			
-			// Handle time slot selection
+			// Handle time slot selection (optional)
 			$('input[name="selectedTimeSlot"]').change(function() {
 				const selectedTime = $(this).val();
-				const endTime = $(this).data('end');
-				console.log('Time slot selected:', selectedTime, 'to', endTime);
-				
-				if (selectedTime && endTime) {
-					$('#startTimeHidden').val(selectedTime);
-					$('#endTimeHidden').val(endTime);
-					updateBookingInfo();
-				}
+				console.log('Time slot selected:', selectedTime);
+				updateBookingInfo();
 			});
 			
 			// Handle date selection
@@ -1280,27 +639,17 @@
 			});
 			
 			// Handle form submission
-			$('#confirmPayBtn').click(function(e) {
+			$('#confirmBookingBtn').click(function(e) {
 				e.preventDefault();
-				console.log('Confirm & Pay button clicked');
+				console.log('Confirm Booking button clicked');
 				
 				// Validate form before submission
 				const selectedServices = $('input[name="SelectedServiceIds"]:checked').length;
-				const appointmentType = $('input[name="AppointmentType"]:checked').val();
 				const appointmentDate = $('#appointmentDate').val();
-				const selectedTimeSlot = $('input[name="selectedTimeSlot"]:checked').val();
-				const firstName = $('input[name="FirstName"]').val();
-				const lastName = $('input[name="LastName"]').val();
-				const email = $('input[name="EmailAddress"]').val();
 				
 				console.log('Form validation:', {
 					selectedServices,
-					appointmentType,
-					appointmentDate,
-					selectedTimeSlot,
-					firstName,
-					lastName,
-					email
+					appointmentDate
 				});
 				
 				if (selectedServices === 0) {
@@ -1308,23 +657,8 @@
 					return;
 				}
 				
-				if (!appointmentType) {
-					alert('Please select an appointment type.');
-					return;
-				}
-				
 				if (!appointmentDate) {
 					alert('Please select an appointment date.');
-					return;
-				}
-				
-				if (!selectedTimeSlot) {
-					alert('Please select a time slot.');
-					return;
-				}
-				
-				if (!firstName || !lastName || !email) {
-					alert('Please fill in all required personal information.');
 					return;
 				}
 				
@@ -1334,55 +668,57 @@
 				$('form').submit();
 			});
 			
-			function addMinutes(time, minutes) {
-				const [hours, mins] = time.split(':').map(Number);
-				const totalMinutes = hours * 60 + mins + minutes;
-				const newHours = Math.floor(totalMinutes / 60) % 24;
-				const newMins = totalMinutes % 60;
-				return `${newHours.toString().padStart(2, '0')}:${newMins.toString().padStart(2, '0')}`;
-			}
-			
 			function updateBookingInfo() {
 				console.log('Updating booking info...');
 				
 				// Get selected services
 				const selectedServices = [];
+				let totalServiceCost = 0;
 				$('input[name="SelectedServiceIds"]:checked').each(function() {
 					const serviceId = $(this).val();
 					const serviceName = $(this).closest('.service-item').find('.service-title').text();
+					const servicePriceText = $(this).closest('.service-item').find('.fs-14').text();
+					const servicePrice = parseFloat(servicePriceText.replace('$', '')) || 0;
+					
 					selectedServices.push(serviceName);
+					totalServiceCost += servicePrice;
 				});
 				
-				// Get selected appointment type
-				const appointmentType = $('input[name="AppointmentType"]:checked').val() || 'Not selected';
+				// Update service summary indicators
+				const serviceCount = selectedServices.length;
+				$('#selected-services-count').text(serviceCount + ' service' + (serviceCount !== 1 ? 's' : '') + ' selected');
+				$('#selected-services-total').text('$' + totalServiceCost.toFixed(2));
 				
-				// Get selected date and time
+				// Get selected date
 				const appointmentDate = $('#appointmentDate').val();
-				const startTime = $('#startTimeHidden').val() || $('input[name="selectedTimeSlot"]:checked').val();
-				const endTime = $('#endTimeHidden').val() || $('input[name="selectedTimeSlot"]:checked').data('end');
+				const selectedTimeSlot = $('input[name="selectedTimeSlot"]:checked').val();
 				
 				let dateTimeText = 'Not selected';
-				if (appointmentDate && startTime && endTime) {
+				if (appointmentDate) {
 					const date = new Date(appointmentDate);
 					const dateStr = date.toLocaleDateString('en-US', { 
 						day: '2-digit', 
 						month: 'short', 
 						year: 'numeric' 
 					});
-					dateTimeText = `${startTime} - ${endTime}, ${dateStr}`;
+					if (selectedTimeSlot) {
+						dateTimeText = `${selectedTimeSlot}, ${dateStr}`;
+					} else {
+						dateTimeText = `${dateStr} (Time will be arranged)`;
+					}
 				}
 				
 				console.log('Booking info:', {
 					services: selectedServices,
-					appointmentType,
-					dateTime: dateTimeText
+					dateTime: dateTimeText,
+					totalServiceCost: totalServiceCost
 				});
 				
 				// Update all booking info sections
-				updateAllBookingInfoSections(selectedServices, appointmentType, dateTimeText);
+				updateAllBookingInfoSections(selectedServices, dateTimeText, totalServiceCost);
 			}
 			
-			function updateAllBookingInfoSections(services, appointmentType, dateTime) {
+			function updateAllBookingInfoSections(services, dateTime, totalServiceCost) {
 				// Update service information in all booking info sections
 				$('.booking-info-services').each(function() {
 					if (services.length > 0) {
@@ -1392,77 +728,17 @@
 					}
 				});
 				
-				// Update appointment type in all booking info sections
-				$('.booking-info-appointment-type').text(appointmentType);
-				
 				// Update date/time in all booking info sections
 				$('.booking-info-datetime').html(dateTime);
-			}
-			
-			function loadServices() {
-				$.ajax({
-					url: '@Url.Action("GetAll", "Booking")',
-					type: 'GET',
-					success: function(response) {
-						if (response.success) {
-							updateServicesDisplay(response.data);
-						} else {
-							console.error('Failed to load services:', response.message);
-						}
-					},
-					error: function(xhr, status, error) {
-						console.error('Error loading services:', error);
-					}
+				
+				// Update pricing information
+				$('.service-cost').text('$' + totalServiceCost.toFixed(2));
+				
+				console.log('Updated booking info:', {
+					serviceCost: totalServiceCost,
+					dateTime: dateTime,
+					services: services
 				});
-			}
-			
-			function updateServicesDisplay(services) {
-				const servicesContainer = $('.card-body .row').first();
-				servicesContainer.empty();
-				
-				if (services && services.length > 0) {
-					services.forEach(function(service) {
-						if (service.isActive) {
-							const serviceHtml = `
-								<div class="col-lg-4 col-md-6">
-									<div class="service-item">
-										<input class="form-check-input ms-0 mt-0" name="SelectedServiceIds" 
-											   type="checkbox" id="service_${service.serviceId}" value="${service.serviceId}">
-										<label class="form-check-label ms-2" for="service_${service.serviceId}">
-											<span class="service-title d-block mb-1">${service.serviceName}</span>
-											<span class="fs-14 d-block">$${service.price.toFixed(2)}</span>
-										</label>
-									</div>
-								</div>`;
-							servicesContainer.append(serviceHtml);
-						}
-					});
-					
-					// Re-bind change event for new service checkboxes
-					$('input[name="SelectedServiceIds"]').off('change').on('change', function() {
-						updateBookingInfo();
-					});
-				} else {
-					servicesContainer.append('<div class="col-12"><p class="text-muted">No services available at the moment.</p></div>');
-				}
-			}
-			
-			function updateTotalPrice() {
-				let totalServiceCost = 0;
-				$('input[name="SelectedServiceIds"]:checked').each(function() {
-					const serviceId = $(this).val();
-					const priceText = $(this).closest('.service-item').find('.fs-14').text();
-					const price = parseFloat(priceText.replace('$', ''));
-					totalServiceCost += price;
-				});
-				
-				const bookingFees = @((Model?.BookingFees ?? 0));
-				const tax = @((Model?.Tax ?? 0));
-				const discount = @((Model?.Discount ?? 0));
-				const totalAmount = totalServiceCost + bookingFees + tax - discount;
-				
-				// Update payment info section (this would be updated dynamically via AJAX in a real app)
-				// For now, the calculation happens on the server side
 			}
 			
 			// Handle multi-step form navigation
@@ -1513,7 +789,3 @@
 		});
 	</script>
 </body>
-
-<!-- Mirrored from doccure.dreamstechnologies.com/html/template/booking.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:58:09 GMT -->
-
-</html>

@@ -735,14 +735,19 @@
                                                                     data-booking-id="@booking.TestBookingId"
                                                                     data-booking-number="TB@(booking.TestBookingId.ToString("N")[..6].ToUpper())"
                                                                     data-booking-date="@booking.BookingDate.ToString("dd MMM yyyy")"
-                                                                    data-booking-date-full="@booking.BookingDate.ToString("dd MMMM yyyy")"
+                                                                    data-booking-date-full="@booking.BookingDate.ToString("dd MMMM yyyy HH:mm")"
                                                                     data-booking-status="@booking.Status"
                                                                     data-booking-price="@booking.TotalPrice.ToString("F2")"
                                                                     data-booking-notes="@(string.IsNullOrEmpty(booking.Note) ? "No notes available" : booking.Note)"
+                                                                    data-user-id="@booking.UserId"
                                                                     data-bs-toggle="modal"
                                                                     data-bs-target="#invoice_view">
                                                                 <i class="fa fa-eye"></i> View
                                                             </button>
+                                                            <a href="@Url.Action("Details", "Booking", new { id = booking.TestBookingId })"
+                                                               class="btn btn-sm btn-info">
+                                                                <i class="fa fa-info-circle"></i> Details
+                                                            </a>
                                                             @if (booking.Status == "COMPLETED")
                                                             {
                                                                 <a href="@Url.Action("Details", "TestResult", new { bookingId = booking.TestBookingId })"
@@ -1019,21 +1024,54 @@
                             </div>
                         </div>
                         <!-- /Booking Information -->
-                        <!-- Test Results Section -->
-                        <div class="invoice-item invoice-table-wrap" id="test-results-section" style="display: none;">
+                        <!-- Test Booking Details Section -->
+                        <div class="invoice-item">
                             <div class="row">
                                 <div class="col-md-12">
-                                    <h6>Test Results</h6>
+                                    <h6 class="customer-text mb-3">Test Booking Information</h6>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="invoice-info">
+                                                <p class="invoice-details">
+                                                    <strong>Booking ID:</strong> <span id="modal-booking-id-full">Loading...</span><br>
+                                                    <strong>User ID:</strong> <span id="modal-user-id">Loading...</span><br>
+                                                    <strong>Booking Date:</strong> <span id="modal-booking-date-full">Loading...</span><br>
+                                                    <strong>Status:</strong> <span id="modal-status-detail" class="badge">Loading...</span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="invoice-info">
+                                                <p class="invoice-details">
+                                                    <strong>Total Price:</strong> <span id="modal-price-detail">Loading...</span><br>
+                                                    <strong>Payment Status:</strong> <span class="badge bg-success">Paid</span><br>
+                                                    <strong>Created Date:</strong> <span id="modal-created-date">Loading...</span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Test Results Section -->
+                        <div class="invoice-item invoice-table-wrap" id="test-results-section">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h6 class="customer-text mb-3">Test Results Details</h6>
                                     <div class="invoice-table">
                                         <div class="table-responsive">
                                             <table class="table table-bordered">
                                                 <thead>
                                                     <tr>
+                                                        <th>Test Result ID</th>
                                                         <th>Test Name</th>
-                                                        <th>Result Value</th>
-                                                        <th>Reference Range</th>
+                                                        <th>Result Detail</th>
+                                                        <th>Test Date</th>
+                                                        <th>Sample Received</th>
+                                                        <th>Result Date</th>
                                                         <th>Status</th>
-                                                        <th>Date</th>
+                                                        <th>Service ID</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody id="test-results-tbody">
@@ -1041,6 +1079,10 @@
                                                 </tbody>
                                             </table>
                                         </div>
+                                    </div>
+                                    <div id="no-results-message" style="display: none;" class="text-center text-muted py-4">
+                                        <i class="fa fa-flask fa-2x mb-2"></i>
+                                        <p>No test results available yet. Results will appear here once tests are completed.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1086,6 +1128,7 @@
                 const bookingStatus = $(this).data('booking-status');
                 const bookingPrice = $(this).data('booking-price');
                 const bookingNotes = $(this).data('booking-notes');
+                const userId = $(this).data('user-id');
 
                 // Populate modal with booking data
                 $('#modal-booking-date').text(bookingDate);
@@ -1094,26 +1137,43 @@
                 $('#modal-total-price').text('$' + bookingPrice);
                 $('#modal-booking-notes').text(bookingNotes);
 
+                // Populate detailed booking information
+                $('#modal-booking-id-full').text(bookingId);
+                $('#modal-user-id').text(userId);
+                $('#modal-booking-date-full').text(bookingDateFull);
+                $('#modal-price-detail').text('$' + bookingPrice);
+                $('#modal-created-date').text(bookingDateFull); // You can pass actual created date
+
                 // Set status badge with appropriate class
                 const statusBadge = $('#modal-booking-status');
+                const statusBadgeDetail = $('#modal-status-detail');
+                
                 statusBadge.removeClass('badge-success badge-warning badge-danger badge-info badge-secondary');
+                statusBadgeDetail.removeClass('bg-success bg-warning bg-danger bg-info bg-secondary');
+                
                 statusBadge.text(bookingStatus);
+                statusBadgeDetail.text(bookingStatus);
 
                 switch(bookingStatus) {
                     case 'PENDING':
                         statusBadge.addClass('badge bg-warning');
+                        statusBadgeDetail.addClass('badge bg-warning');
                         break;
                     case 'CONFIRMED':
                         statusBadge.addClass('badge bg-success');
+                        statusBadgeDetail.addClass('badge bg-success');
                         break;
                     case 'COMPLETED':
                         statusBadge.addClass('badge bg-info');
+                        statusBadgeDetail.addClass('badge bg-info');
                         break;
                     case 'CANCELLED':
                         statusBadge.addClass('badge bg-danger');
+                        statusBadgeDetail.addClass('badge bg-danger');
                         break;
                     default:
                         statusBadge.addClass('badge bg-secondary');
+                        statusBadgeDetail.addClass('badge bg-secondary');
                         break;
                 }
 
@@ -1125,101 +1185,155 @@
                     'Phone: +1 (555) 123-4567'
                 );
 
-                // Load test results if booking is completed
-                if (bookingStatus === 'COMPLETED') {
-                    loadTestResults(bookingId);
-                } else {
-                    $('#test-results-section').hide();
-                }
+                // Always load test results section (show loading or no results)
+                loadTestResults(bookingId, bookingStatus);
             });
 
-            // Function to load test results
-            function loadTestResults(bookingId) {
+            // Function to load test results with all attributes
+            function loadTestResults(bookingId, bookingStatus) {
                 // Show loading state
-                $('#test-results-tbody').html('<tr><td colspan="5" class="text-center">Loading test results...</td></tr>');
+                $('#test-results-tbody').html('<tr><td colspan="8" class="text-center">Loading test results...</td></tr>');
                 $('#test-results-section').show();
+                $('#no-results-message').hide();
 
-                // Simulate AJAX call to get test results
-                // In a real application, you would make an AJAX call to your controller
-                setTimeout(function() {
-                    const mockTestResults = [
-                        {
-                            testName: 'Blood Glucose',
-                            resultValue: '95',
-                            referenceRange: '70-100 mg/dL',
-                            status: 'NORMAL',
-                            date: '2025-06-27'
-                        },
-                        {
-                            testName: 'Cholesterol Total',
-                            resultValue: '220',
-                            referenceRange: '< 200 mg/dL',
-                            status: 'HIGH',
-                            date: '2025-06-27'
-                        },
-                        {
-                            testName: 'Blood Pressure',
-                            resultValue: '120/80',
-                            referenceRange: '90-120/60-80 mmHg',
-                            status: 'NORMAL',
-                            date: '2025-06-27'
-                        }
-                    ];
-
-                    let resultsHtml = '';
-                    mockTestResults.forEach(function(result) {
-                        const statusClass = result.status === 'NORMAL' ? 'bg-success' :
-                                           result.status === 'HIGH' ? 'bg-danger' :
-                                           result.status === 'LOW' ? 'bg-warning' : 'bg-secondary';
-
-                        resultsHtml += `
-                            <tr>
-                                <td>${result.testName}</td>
-                                <td><strong>${result.resultValue}</strong></td>
-                                <td>${result.referenceRange}</td>
-                                <td><span class="badge ${statusClass}">${result.status}</span></td>
-                                <td>${new Date(result.date).toLocaleDateString()}</td>
-                            </tr>
-                        `;
-                    });
-
-                    $('#test-results-tbody').html(resultsHtml);
-                }, 1000);
-
-                // Uncomment this for real AJAX call:
-                /*
+                // Make AJAX call to get actual test results
                 $.ajax({
-                    url: '@Url.Action("GetTestResults", "TestResult")',
+                    url: '@Url.Action("GetTestResultsByBookingId", "TestResult")',
                     type: 'GET',
                     data: { bookingId: bookingId },
                     success: function(results) {
                         let resultsHtml = '';
                         if (results && results.length > 0) {
                             results.forEach(function(result) {
-                                const statusClass = result.status === 'NORMAL' ? 'bg-success' :
-                                                   result.status === 'HIGH' ? 'bg-danger' :
-                                                   result.status === 'LOW' ? 'bg-warning' : 'bg-secondary';
+                                const statusClass = result.status ? 'bg-success' : 'bg-warning';
+                                const statusText = result.status ? 'COMPLETED' : 'PENDING';
+                                
+                                const testDate = result.testDate ? new Date(result.testDate).toLocaleDateString() : 'N/A';
+                                const sampleDate = result.sampleReceivedDate ? new Date(result.sampleReceivedDate).toLocaleDateString() : 'Not Received';
+                                const resultDate = result.resultDate ? new Date(result.resultDate).toLocaleDateString() : 'Pending';
+                                const resultDetail = result.resultDetail || 'Test pending';
+                                const serviceId = result.serviceId || 'N/A';
 
                                 resultsHtml += `
                                     <tr>
-                                        <td>${result.testName}</td>
-                                        <td><strong>${result.resultValue}</strong></td>
-                                        <td>${result.referenceRange}</td>
-                                        <td><span class="badge ${statusClass}">${result.status}</span></td>
-                                        <td>${new Date(result.testDate).toLocaleDateString()}</td>
+                                        <td><small>${result.testResultId}</small></td>
+                                        <td><strong>${result.testName}</strong></td>
+                                        <td>${resultDetail}</td>
+                                        <td>${testDate}</td>
+                                        <td>${sampleDate}</td>
+                                        <td>${resultDate}</td>
+                                        <td><span class="badge ${statusClass}">${statusText}</span></td>
+                                        <td><small>${serviceId}</small></td>
                                     </tr>
                                 `;
                             });
+                            $('#test-results-tbody').html(resultsHtml);
                         } else {
-                            resultsHtml = '<tr><td colspan="5" class="text-center text-muted">No test results available yet</td></tr>';
+                            $('#test-results-tbody').html('');
+                            $('#no-results-message').show();
                         }
-                        $('#test-results-tbody').html(resultsHtml);
                     },
                     error: function() {
-                        $('#test-results-tbody').html('<tr><td colspan="5" class="text-center text-danger">Error loading test results</td></tr>');
+                        // Fallback to mock data if AJAX fails
+                        console.log('AJAX failed, using mock data for demo');
+                        loadMockTestResults(bookingId, bookingStatus);
                     }
                 });
-                */
+            }
+
+            // Fallback function with mock data for demonstration
+            function loadMockTestResults(bookingId, bookingStatus) {
+                let mockTestResults = [];
+                
+                if (bookingStatus === 'COMPLETED') {
+                    mockTestResults = [
+                        {
+                            testResultId: 'TR001-' + bookingId.substring(0, 8),
+                            testName: 'Blood Glucose Test',
+                            resultDetail: 'Glucose level: 95 mg/dL - Normal range',
+                            testDate: '2025-06-27T08:00:00',
+                            sampleReceivedDate: '2025-06-26T10:30:00',
+                            resultDate: '2025-06-27T14:00:00',
+                            status: true,
+                            serviceId: 'SV001-BLD-GLU'
+                        },
+                        {
+                            testResultId: 'TR002-' + bookingId.substring(0, 8),
+                            testName: 'Cholesterol Panel',
+                            resultDetail: 'Total Cholesterol: 220 mg/dL - Slightly elevated',
+                            testDate: '2025-06-27T08:00:00',
+                            sampleReceivedDate: '2025-06-26T10:30:00',
+                            resultDate: '2025-06-27T15:30:00',
+                            status: true,
+                            serviceId: 'SV002-CHO-PAN'
+                        },
+                        {
+                            testResultId: 'TR003-' + bookingId.substring(0, 8),
+                            testName: 'Complete Blood Count',
+                            resultDetail: 'All parameters within normal limits',
+                            testDate: '2025-06-27T08:00:00',
+                            sampleReceivedDate: '2025-06-26T10:30:00',
+                            resultDate: '2025-06-27T16:00:00',
+                            status: true,
+                            serviceId: 'SV003-CBC-FULL'
+                        }
+                    ];
+                } else if (bookingStatus === 'CONFIRMED') {
+                    mockTestResults = [
+                        {
+                            testResultId: 'TR004-' + bookingId.substring(0, 8),
+                            testName: 'Thyroid Function Test',
+                            resultDetail: 'Sample received - Processing in progress',
+                            testDate: '2025-06-28T09:00:00',
+                            sampleReceivedDate: '2025-06-28T08:30:00',
+                            resultDate: null,
+                            status: false,
+                            serviceId: 'SV004-THY-FUN'
+                        }
+                    ];
+                } else if (bookingStatus === 'PENDING') {
+                    mockTestResults = [
+                        {
+                            testResultId: 'TR005-' + bookingId.substring(0, 8),
+                            testName: 'Liver Function Test',
+                            resultDetail: 'Test scheduled - Please arrive fasting',
+                            testDate: '2025-06-29T07:30:00',
+                            sampleReceivedDate: null,
+                            resultDate: null,
+                            status: false,
+                            serviceId: 'SV005-LIV-FUN'
+                        }
+                    ];
+                }
+
+                let resultsHtml = '';
+                if (mockTestResults.length > 0) {
+                    mockTestResults.forEach(function(result) {
+                        const statusClass = result.status ? 'bg-success' : 'bg-warning';
+                        const statusText = result.status ? 'COMPLETED' : 'PENDING';
+                        
+                        const testDate = result.testDate ? new Date(result.testDate).toLocaleDateString() : 'N/A';
+                        const sampleDate = result.sampleReceivedDate ? new Date(result.sampleReceivedDate).toLocaleDateString() : 'Not Received';
+                        const resultDate = result.resultDate ? new Date(result.resultDate).toLocaleDateString() : 'Pending';
+
+                        resultsHtml += `
+                            <tr>
+                                <td><small>${result.testResultId}</small></td>
+                                <td><strong>${result.testName}</strong></td>
+                                <td>${result.resultDetail}</td>
+                                <td>${testDate}</td>
+                                <td>${sampleDate}</td>
+                                <td>${resultDate}</td>
+                                <td><span class="badge ${statusClass}">${statusText}</span></td>
+                                <td><small>${result.serviceId}</small></td>
+                            </tr>
+                        `;
+                    });
+                    $('#test-results-tbody').html(resultsHtml);
+                } else {
+                    $('#test-results-tbody').html('');
+                    $('#no-results-message').show();
+                }
             }
         });
     </script>

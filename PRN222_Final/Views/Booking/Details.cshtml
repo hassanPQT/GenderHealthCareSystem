@@ -1,0 +1,314 @@
+@model PRN222_Final.Models.BookingDetailViewModel
+@{
+    ViewData["Title"] = "Booking Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h3 class="page-title">Booking Details</h3>
+                        <ul class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Dashboard</a></li>
+                            <li class="breadcrumb-item"><a href="@Url.Action("MyTestBookings", "Booking")">My Bookings</a></li>
+                            <li class="breadcrumb-item active">Booking Details</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <!-- Booking Information -->
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title d-flex justify-content-between align-items-center">
+                        <span>Booking Information</span>
+                        <span class="badge @Model.StatusBadgeClass">@Model.TestBooking.Status</span>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="booking-info-item mb-3">
+                                <label class="booking-label">Booking ID:</label>
+                                <span class="booking-value">@Model.TestBooking.TestBookingId.ToString("N")[..8].ToUpper()</span>
+                            </div>
+                            <div class="booking-info-item mb-3">
+                                <label class="booking-label">Booking Date:</label>
+                                <span class="booking-value">@Model.FormattedBookingDate</span>
+                            </div>
+                            <div class="booking-info-item mb-3">
+                                <label class="booking-label">Status:</label>
+                                <span class="booking-value">@Model.TestBooking.Status</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="booking-info-item mb-3">
+                                <label class="booking-label">Patient Name:</label>
+                                <span class="booking-value">@(Model.TestBooking.User?.FullName ?? "N/A")</span>
+                            </div>
+                            <div class="booking-info-item mb-3">
+                                <label class="booking-label">Total Price:</label>
+                                <span class="booking-value text-primary fw-bold">$@Model.TestBooking.TotalPrice.ToString("F2")</span>
+                            </div>
+                            <div class="booking-info-item mb-3">
+                                <label class="booking-label">Staff Assigned:</label>
+                                <span class="booking-value">@(Model.TestBooking.Staff?.FullName ?? "Not assigned")</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(Model.TestBooking.Note))
+                    {
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="booking-info-item">
+                                    <label class="booking-label">Notes:</label>
+                                    <p class="booking-value">@Model.TestBooking.Note</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            
+            <!-- Test Results and Services -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h4 class="card-title">Test Results & Services</h4>
+                </div>
+                <div class="card-body">
+                    @if (Model.TestResults != null && Model.TestResults.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Service Name</th>
+                                        <th>Test Name</th>
+                                        <th>Price</th>
+                                        <th>Test Date</th>
+                                        <th>Status</th>
+                                        <th>Result Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var testResult in Model.TestResults)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="service-info">
+                                                    <strong>@testResult.ServiceName</strong>
+                                                </div>
+                                            </td>
+                                            <td>@testResult.TestName</td>
+                                            <td class="text-primary fw-bold">$@testResult.ServicePrice.ToString("F2")</td>
+                                            <td>@testResult.FormattedTestDate</td>
+                                            <td>
+                                                <span class="badge @testResult.StatusBadgeClass">@testResult.StatusText</span>
+                                            </td>
+                                            <td>@testResult.FormattedResultDate</td>
+                                            <td>
+                                                @if (testResult.Status)
+                                                {
+                                                    <a href="@Url.Action("Details", "TestResult", new { id = testResult.TestResultId })" 
+                                                       class="btn btn-sm btn-primary">
+                                                        <i class="fa fa-eye"></i> View Result
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Pending</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                        @if (!string.IsNullOrEmpty(testResult.ResultDetail))
+                                        {
+                                            <tr>
+                                                <td colspan="7" class="result-detail-row">
+                                                    <div class="alert alert-info mb-0">
+                                                        <strong>Result Details:</strong> @testResult.ResultDetail
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="fa fa-flask text-muted" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-2">No test results available for this booking.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Summary -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">Payment Summary</h4>
+                </div>
+                <div class="card-body">
+                    <div class="payment-summary">
+                        @if (Model.TestResults != null && Model.TestResults.Any())
+                        {
+                            <h6 class="mb-3">Services:</h6>
+                            @foreach (var testResult in Model.TestResults)
+                            {
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>@testResult.ServiceName</span>
+                                    <span>$@testResult.ServicePrice.ToString("F2")</span>
+                                </div>
+                            }
+                            <hr>
+                        }
+                        
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal:</span>
+                            <span>$@Model.TotalServiceCost.ToString("F2")</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Booking Fees:</span>
+                            <span>$@Model.BookingFees.ToString("F2")</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tax:</span>
+                            <span>$@Model.Tax.ToString("F2")</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 text-success">
+                            <span>Discount:</span>
+                            <span>-$@Model.Discount.ToString("F2")</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between fw-bold text-primary">
+                            <span>Total Amount:</span>
+                            <span>$@Model.TotalAmount.ToString("F2")</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        @if (Model.TestBooking.Payment != null)
+                        {
+                            <div class="alert alert-success">
+                                <i class="fa fa-check-circle"></i> Payment Completed
+                                <br><small>Method: @Model.TestBooking.Payment.PaymentMethod</small>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">
+                                <i class="fa fa-clock"></i> Payment Pending
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Actions -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h4 class="card-title">Actions</h4>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("MyTestBookings", "Booking")" class="btn btn-secondary">
+                            <i class="fa fa-arrow-left"></i> Back to Bookings
+                        </a>
+                        
+                        @if (Model.TestBooking.Status == "PENDING")
+                        {
+                            <button class="btn btn-danger" onclick="confirmCancellation()">
+                                <i class="fa fa-times"></i> Cancel Booking
+                            </button>
+                        }
+                        
+                        <button class="btn btn-primary" onclick="downloadInvoice()">
+                            <i class="fa fa-download"></i> Download Invoice
+                        </button>
+                        
+                        <button class="btn btn-info" onclick="printBooking()">
+                            <i class="fa fa-print"></i> Print Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.booking-label {
+    font-weight: 600;
+    color: #495057;
+    display: inline-block;
+    min-width: 120px;
+}
+
+.booking-value {
+    color: #212529;
+}
+
+.service-info {
+    line-height: 1.4;
+}
+
+.result-detail-row {
+    background-color: #f8f9fa;
+}
+
+.payment-summary {
+    font-size: 0.95rem;
+}
+
+.badge-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.badge-success {
+    background-color: #28a745;
+}
+
+.badge-info {
+    background-color: #17a2b8;
+}
+
+.badge-danger {
+    background-color: #dc3545;
+}
+
+.badge-secondary {
+    background-color: #6c757d;
+}
+</style>
+
+<script>
+function confirmCancellation() {
+    if (confirm('Are you sure you want to cancel this booking? This action cannot be undone.')) {
+        // Implement cancellation logic
+        window.location.href = '@Url.Action("Cancel", "Booking", new { id = Model.TestBooking.TestBookingId })';
+    }
+}
+
+function downloadInvoice() {
+    // Implement invoice download
+    window.location.href = '@Url.Action("DownloadInvoice", "Booking", new { id = Model.TestBooking.TestBookingId })';
+}
+
+function printBooking() {
+    window.print();
+}
+</script>
