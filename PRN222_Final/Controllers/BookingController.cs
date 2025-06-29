@@ -142,7 +142,8 @@ namespace PRN222_Final.Controllers
                 
                 Console.WriteLine($"DEBUG: Using authenticated user ID: {currentUserId}");
                 Console.WriteLine($"DEBUG: Selected Service IDs: {string.Join(", ", model.SelectedServiceIds ?? new List<Guid>())}");
-                
+                Console.WriteLine($"DEBUG: AppointmentDate received: {model.AppointmentDate}");
+                Console.WriteLine($"DEBUG: SelectedTimeSlot received: {model.SelectedTimeSlot}");
                 if (model.CreateTestBooking && model.AppointmentDate.HasValue)
                 {
                     // Get all services and calculate total price
@@ -177,7 +178,7 @@ namespace PRN222_Final.Controllers
                         TotalPrice = totalPrice
                     };
 
-                    Console.WriteLine($"DEBUG: Creating TestBooking - ID: {testBooking.TestBookingId}, UserId: {testBooking.UserId}, Date: {testBooking.BookingDate}, Status: {testBooking.Status}, Price: {testBooking.TotalPrice}");
+                    Console.WriteLine($"DEBUG: Creating TestBooking - ID: {testBooking.TestBookingId}, UserId: {testBooking.UserId}, Date: {testBooking.BookingDate:yyyy-MM-dd HH:mm:ss}, Status: {testBooking.Status}, Price: {testBooking.TotalPrice}");
 
                     var createdTestBooking = await _testBookingService.CreateTestBookingAsync(testBooking);
                     

@@ -7,31 +7,29 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<!-- Mirrored from doccure.dreamstechnologies.com/html/template/booking.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:58:07 GMT -->
-
 <head>
 
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description"
-		  content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+		  content="Book medical test appointments online. Schedule laboratory tests and health screenings with ease.">
 	<meta name="keywords"
-		  content="practo clone, doccure, doctor appointment, Practo clone html template, doctor booking template">
-	<meta name="author" content="Practo Clone HTML Template - Doctor Booking Template">
-	<meta property="og:url" content="https://doccure.dreamstechnologies.com/html/">
+		  content="medical tests, laboratory, health screening, appointment booking, medical services">
+	<meta name="author" content="Medical Test Booking System">
+	<meta property="og:url" content="">
 	<meta property="og:type" content="website">
-	<meta property="og:title" content="Doctors Appointment HTML Website Templates | Doccure">
+	<meta property="og:title" content="Medical Test Booking System">
 	<meta property="og:description"
-		  content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
-	<meta property="og:image" content="~/user-assets/assets/img/preview-banner.jpg">
+		  content="Book medical test appointments online. Schedule laboratory tests and health screenings with ease.">
+	<meta property="og:image" content="">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta property="twitter:domain" content="https://doccure.dreamstechnologies.com/html/">
-	<meta property="twitter:url" content="https://doccure.dreamstechnologies.com/html/">
-	<meta name="twitter:title" content="Doctors Appointment HTML Website Templates | Doccure">
+	<meta property="twitter:domain" content="">
+	<meta property="twitter:url" content="">
+	<meta name="twitter:title" content="Medical Test Booking System">
 	<meta name="twitter:description"
-		  content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
-	<meta name="twitter:image" content="~/user-assets/assets/img/preview-banner.jpg">
-	<title>Doccure</title>
+		  content="Book medical test appointments online. Schedule laboratory tests and health screenings with ease.">
+	<meta name="twitter:image" content="">
+	<title>Book Test Appointment</title>
 
 	<!-- Favicon -->
 	<link rel="shortcut icon" href="~/user-assets/assets/img/favicon.png" type="image/x-icon">
@@ -145,12 +143,12 @@
 												<div class="card-body">
 													<div class="d-flex align-items-center flex-wrap rpw-gap-2 flex-wrap row-gap-2">
 														<span class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0">
-															<img src="~/user-assets/assets/img/clients/client-15.jpg" alt="">
+															<i class="fa fa-flask fa-3x text-primary"></i>
 														</span>
 														<div>
-															<h4 class="mb-1">Medical Test Services</h4>
-															<p class="text-indigo mb-3 fw-medium">Healthcare Laboratory</p>
-															<p class="mb-0"><i class="isax isax-location me-2"></i>Various Test Services Available</p>
+															<h4 class="mb-1">Laboratory Services</h4>
+															<p class="text-indigo mb-3 fw-medium">Healthcare Testing Center</p>
+															<p class="mb-0"><i class="isax isax-location me-2"></i>Professional Medical Testing Services</p>
 														</div>
 													</div>
 												</div>
@@ -222,12 +220,12 @@
 												<div class="card-body">
 													<div class="d-flex align-items-center flex-wrap rpw-gap-2 mb-4 flex-wrap row-gap-2">
 														<span class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0">
-															<img src="~/user-assets/assets/img/clients/client-15.jpg" alt="">
+															<i class="fa fa-flask fa-3x text-primary"></i>
 														</span>
 														<div>
-															<h4 class="mb-1">Medical Test Services</h4>
-															<p class="text-indigo mb-3 fw-medium">Healthcare Laboratory</p>
-															<p class="mb-0"><i class="isax isax-location me-2"></i>Various Test Services Available</p>
+															<h4 class="mb-1">Laboratory Services</h4>
+															<p class="text-indigo mb-3 fw-medium">Healthcare Testing Center</p>
+															<p class="mb-0"><i class="isax isax-location me-2"></i>Professional Medical Testing Services</p>
 														</div>
 													</div>
 													<h6 class="mb-2">Selected Services</h6>
@@ -375,12 +373,12 @@
 												<div class="card-body">
 													<div class="d-flex align-items-center flex-wrap rpw-gap-2 mb-4 flex-wrap row-gap-2">
 														<span class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0">
-															<img src="~/user-assets/assets/img/clients/client-15.jpg" alt="">
+															<i class="fa fa-flask fa-3x text-primary"></i>
 														</span>
 														<div>
-															<h4 class="mb-1">Medical Test Services</h4>
-															<p class="text-indigo mb-3 fw-medium">Healthcare Laboratory</p>
-															<p class="mb-0"><i class="isax isax-location me-2"></i>Various Test Services Available</p>
+															<h4 class="mb-1">Laboratory Services</h4>
+															<p class="text-indigo mb-3 fw-medium">Healthcare Testing Center</p>
+															<p class="mb-0"><i class="isax isax-location me-2"></i>Professional Medical Testing Services</p>
 														</div>
 													</div>
 													<h6 class="mb-2">Booking Summary</h6>
@@ -432,6 +430,7 @@
 													<!-- Hidden inputs -->
 													<input asp-for="CreateTestBooking" type="hidden" value="true" />
 													<input asp-for="AppointmentDate" type="hidden" id="appointmentDateHidden" />
+													<input type="hidden" id="selectedTimeSlotHidden" name="SelectedTimeSlot" value="" />
 													
 													<!-- Hidden fields to preserve service data -->
 													@if (Model?.AvailableServices != null)
@@ -479,7 +478,7 @@
 														</div>
 														<div class="card-header d-flex align-items-center flex-wrap rpw-gap-2">
 															<span class="avatar avatar-lg avatar-rounded me-2 flex-shrink-0">
-																<img src="~/user-assets/assets/img/clients/client-16.jpg" alt="">
+																<i class="fa fa-check-circle fa-2x text-success"></i>
 															</span>
 															<p class="mb-0">Your Test Booking has been confirmed. Please be on time for your scheduled test.</p>
 														</div>
@@ -544,12 +543,15 @@
 												<div class="card flex-fill">
 													<div class="card-body d-flex flex-column justify-content-between">
 														<div class="text-center">
-															<h6 class="fs-14 mb-2">Booking Number</h6>
-															<span class="booking-id-badge mb-3">@(TempData["BookingNumber"] ?? "TB000000")</span>
-															<span class="d-block mb-3">
-																<img src="~/user-assets/assets/img/icons/payment-qr.svg" alt="">
-															</span>
-															<p>Scan this QR Code to download the details of your test booking</p>
+															@if (TempData["BookingNumber"] != null)
+															{
+																<h6 class="fs-14 mb-2">Booking Number</h6>
+																<span class="booking-id-badge mb-3">@TempData["BookingNumber"]</span>
+															}
+															<div class="text-center my-3">
+																<i class="fa fa-qrcode fa-4x text-muted"></i>
+															</div>
+															<p>QR Code for booking details will be generated</p>
 															@if (TempData["TestBookingId"] != null)
 															{
 																<div class="alert alert-success mt-3">
@@ -582,7 +584,7 @@
 							</fieldset>
 						</form>
 						<div class="text-center">
-							<p class="mb-0">Copyright © 2025. All Rights Reserved, Healthcare Lab</p>
+							<p class="mb-0">Copyright © 2025. All Rights Reserved</p>
 						</div>
 					</div>
 				</div>
@@ -612,45 +614,39 @@
 	<!-- Booking Form JS -->
 	<script>
 		$(document).ready(function() {
-			console.log('Booking form initialized');
-			
 			// Initialize booking info on page load
 			updateBookingInfo();
 			
 			// Handle service selection and price calculation
 			$('input[name="SelectedServiceIds"]').change(function() {
-				console.log('Service selection changed');
 				updateBookingInfo();
 			});
 			
 			// Handle time slot selection (optional)
 			$('input[name="selectedTimeSlot"]').change(function() {
 				const selectedTime = $(this).val();
-				console.log('Time slot selected:', selectedTime);
+				updateHiddenDateTime();
 				updateBookingInfo();
 			});
 			
 			// Handle date selection
 			$('#appointmentDate').change(function() {
 				const selectedDate = $(this).val();
-				console.log('Date selected:', selectedDate);
-				$('#appointmentDateHidden').val(selectedDate);
+				updateHiddenDateTime();
 				updateBookingInfo();
 			});
 			
 			// Handle form submission
 			$('#confirmBookingBtn').click(function(e) {
 				e.preventDefault();
-				console.log('Confirm Booking button clicked');
+				
+				// Update hidden datetime before validation
+				updateHiddenDateTime();
 				
 				// Validate form before submission
 				const selectedServices = $('input[name="SelectedServiceIds"]:checked').length;
 				const appointmentDate = $('#appointmentDate').val();
-				
-				console.log('Form validation:', {
-					selectedServices,
-					appointmentDate
-				});
+				const appointmentDateTime = $('#appointmentDateHidden').val();
 				
 				if (selectedServices === 0) {
 					alert('Please select at least one service.');
@@ -662,15 +658,36 @@
 					return;
 				}
 				
-				console.log('All validations passed, submitting form...');
-				
 				// Submit the form
 				$('form').submit();
 			});
 			
-			function updateBookingInfo() {
-				console.log('Updating booking info...');
+			function updateHiddenDateTime() {
+				const appointmentDate = $('#appointmentDate').val();
+				const selectedTimeSlot = $('input[name="selectedTimeSlot"]:checked').val();
 				
+				if (appointmentDate) {
+					let dateTimeValue = appointmentDate;
+					
+					// If a time slot is selected, combine date and time
+					if (selectedTimeSlot) {
+						// Combine date and time in ISO format (YYYY-MM-DDTHH:mm)
+						dateTimeValue = `${appointmentDate}T${selectedTimeSlot}:00`;
+						$('#selectedTimeSlotHidden').val(selectedTimeSlot);
+					} else {
+						// If no time selected, default to 09:00 AM
+						dateTimeValue = `${appointmentDate}T09:00:00`;
+						$('#selectedTimeSlotHidden').val('09:00');
+					}
+					
+					$('#appointmentDateHidden').val(dateTimeValue);
+				} else {
+					$('#appointmentDateHidden').val('');
+					$('#selectedTimeSlotHidden').val('');
+				}
+			}
+			
+			function updateBookingInfo() {
 				// Get selected services
 				const selectedServices = [];
 				let totalServiceCost = 0;
@@ -708,12 +725,6 @@
 					}
 				}
 				
-				console.log('Booking info:', {
-					services: selectedServices,
-					dateTime: dateTimeText,
-					totalServiceCost: totalServiceCost
-				});
-				
 				// Update all booking info sections
 				updateAllBookingInfoSections(selectedServices, dateTimeText, totalServiceCost);
 			}
@@ -733,12 +744,6 @@
 				
 				// Update pricing information
 				$('.service-cost').text('$' + totalServiceCost.toFixed(2));
-				
-				console.log('Updated booking info:', {
-					serviceCost: totalServiceCost,
-					dateTime: dateTime,
-					services: services
-				});
 			}
 			
 			// Handle multi-step form navigation
@@ -784,7 +789,8 @@
 			$('fieldset').hide();
 			$('fieldset:first').show();
 			
-			// Initialize booking info
+			// Initialize booking info and hidden datetime
+			updateHiddenDateTime();
 			updateBookingInfo();
 		});
 	</script>

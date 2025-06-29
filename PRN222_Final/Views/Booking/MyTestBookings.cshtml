@@ -8,26 +8,26 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Doccure - Test Bookings</title>
+    <title>My Test Bookings</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-          content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+          content="View and manage your medical test bookings and results.">
     <meta name="keywords"
-          content="practo clone, doccure, doctor appointment, Practo clone html template, doctor booking template">
-    <meta name="author" content="Practo Clone HTML Template - Doctor Booking Template">
-    <meta property="og:url" content="https://doccure.dreamstechnologies.com/html/">
+          content="test bookings, medical tests, laboratory results, appointments">
+    <meta name="author" content="Medical Test Booking System">
+    <meta property="og:url" content="">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Doctors Appointment HTML Website Templates | Doccure">
+    <meta property="og:title" content="My Test Bookings">
     <meta property="og:description"
-          content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
-    <meta property="og:image" content="~/user-assets/assets/img/preview-banner.jpg">
+          content="View and manage your medical test bookings and results.">
+    <meta property="og:image" content="">
     <meta name="twitter:card" content="summary_large_image">
-    <meta property="twitter:domain" content="https://doccure.dreamstechnologies.com/html/">
-    <meta property="twitter:url" content="https://doccure.dreamstechnologies.com/html/">
-    <meta name="twitter:title" content="Doctors Appointment HTML Website Templates | Doccure">
+    <meta property="twitter:domain" content="">
+    <meta property="twitter:url" content="">
+    <meta name="twitter:title" content="My Test Bookings">
     <meta name="twitter:description"
-          content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
-    <meta name="twitter:image" content="~/user-assets/assets/img/preview-banner.jpg">
+          content="View and manage your medical test bookings and results.">
+    <meta name="twitter:image" content="">
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="~/user-assets/assets/img/favicon.png" type="image/x-icon">
@@ -527,7 +527,7 @@
                         <nav aria-label="breadcrumb" class="page-breadcrumb">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item">
-                                    <a href="index.html"><i class="isax isax-home-15"></i></a>
+                                    <a href="@Url.Action("Index", "Home")"><i class="isax isax-home-15"></i></a>
                                 </li>
                                 <li class="breadcrumb-item" aria-current="page">Patient</li>
                                 <li class="breadcrumb-item active">Test Bookings</li>
@@ -557,15 +557,15 @@
                         <div class="profile-sidebar patient-sidebar profile-sidebar-new">
                             <div class="widget-profile pro-widget-content">
                                 <div class="profile-info-widget">
-                                    <a href="profile-settings.html" class="booking-doc-img">
-                                        <img src="~/user-assets/assets/img/doctors-dashboard/profile-06.jpg" alt="User Image">
+                                    <a href="@Url.Action("Profile", "Account")" class="booking-doc-img">
+                                        <i class="fa fa-user-circle fa-4x text-primary"></i>
                                     </a>
                                     <div class="profile-det-info">
-                                        <h3><a href="profile-settings.html">Hendrita Hayes</a></h3>
+                                        <h3><a href="@Url.Action("Profile", "Account")">My Profile</a></h3>
                                         <div class="patient-details">
-                                            <h5 class="mb-0">Patient ID : PT254654</h5>
+                                            <h5 class="mb-0">Patient Dashboard</h5>
                                         </div>
-                                        <span>Female <i class="fa-solid fa-circle"></i> 32 years 03 Months</span>
+                                        <span>Manage your test bookings</span>
                                     </div>
                                 </div>
                             </div>
@@ -573,68 +573,25 @@
                                 <nav class="dashboard-menu">
                                     <ul>
                                         <li>
-                                            <a href="patient-dashboard.html">
+                                            <a href="@Url.Action("Index", "Home")">
                                                 <i class="isax isax-category-2"></i>
                                                 <span>Dashboard</span>
                                             </a>
                                         </li>
-                                        <li>
-                                            <a href="patient-appointments.html">
-                                                <i class="isax isax-calendar-1"></i>
-                                                <span>My Appointments</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="favourites.html">
-                                                <i class="isax isax-star-1"></i>
-                                                <span>Favourites</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="dependent.html">
-                                                <i class="isax isax-user-octagon"></i>
-                                                <span>Dependants</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="medical-records.html">
-                                                <i class="isax isax-note-21"></i>
-                                                <span>Medical Records</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="patient-accounts.html">
-                                                <i class="isax isax-wallet-2"></i>
-                                                <span>Wallet</span>
-                                            </a>
-                                        </li>
                                         <li class="active">
-                                            <a href="patient-invoices.html">
+                                            <a href="@Url.Action("MyTestBookings", "Booking")">
                                                 <i class="isax isax-document-text"></i>
                                                 <span>Test Bookings</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="chat.html">
-                                                <i class="isax isax-messages-1"></i>
-                                                <span>Message</span>
-                                                <small class="unread-msg">7</small>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="medical-details.html">
-                                                <i class="isax isax-note-1"></i>
-                                                <span>Vitals</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="profile-settings.html">
+                                            <a href="@Url.Action("Profile", "Account")">
                                                 <i class="isax isax-setting-2"></i>
                                                 <span>Settings</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="login.html">
+                                            <a href="@Url.Action("Logout", "Account")">
                                                 <i class="isax isax-logout"></i>
                                                 <span>Logout</span>
                                             </a>
@@ -694,7 +651,7 @@
                                                     <td>
                                                         <span class="badge bg-primary">TB@(booking.TestBookingId.ToString("N")[..6].ToUpper())</span>
                                                     </td>
-                                                    <td>@booking.BookingDate.ToString("dd MMM yyyy")</td>
+                                                    <td>@booking.BookingDate.ToString("dd MMM yyyy HH:mm")</td>
                                                     <td>
                                                         @switch (booking.Status)
                                                         {
@@ -757,7 +714,7 @@
                                                             }
                                                             @if (booking.Status == "PENDING")
                                                             {
-                                                                <a href="@Url.Action("CancelBooking", "Booking", new { id = booking.TestBookingId })"
+                                                                <a href="@Url.Action("Index", "Booking", new { id = booking.TestBookingId })"
                                                                    class="btn btn-sm btn-outline-danger"
                                                                    onclick="return confirm('Are you sure you want to cancel this booking?')">
                                                                     <i class="fa fa-times"></i> Cancel
@@ -774,28 +731,22 @@
                         }
 
                         <!-- Pagination -->
-                        <div class="pagination dashboard-pagination">
-                            <ul>
-                                <li>
-                                    <a href="#" class="page-link prev">Prev</a>
-                                </li>
-                                <li>
-                                    <a href="#" class="page-link">1</a>
-                                </li>
-                                <li>
-                                    <a href="#" class="page-link active">2</a>
-                                </li>
-                                <li>
-                                    <a href="#" class="page-link">3</a>
-                                </li>
-                                <li>
-                                    <a href="#" class="page-link">4</a>
-                                </li>
-                                <li>
-                                    <a href="#" class="page-link next">Next</a>
-                                </li>
-                            </ul>
-                        </div>
+                        @if (Model != null && Model.Any() && Model.Count > 10)
+                        {
+                            <div class="pagination dashboard-pagination">
+                                <ul>
+                                    <li>
+                                        <a href="#" class="page-link prev">Prev</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="page-link active">1</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="page-link next">Next</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
                         <!-- /Pagination -->
                     </div>
                     <!-- /Invoices -->
@@ -807,142 +758,13 @@
         <!-- /Page Content -->
         <!-- Footer Section -->
         <footer class="footer inner-footer">
-            <div class="footer-top">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-8">
-                            <div class="row">
-                                <div class="col-lg-3 col-md-3">
-                                    <div class="footer-widget footer-menu">
-                                        <h6 class="footer-title">Company</h6>
-                                        <ul>
-                                            <li><a href="about-us.html">About</a></li>
-                                            <li><a href="search.html">Features</a></li>
-                                            <li><a href="javascript:void(0);">Works</a></li>
-                                            <li><a href="javascript:void(0);">Careers</a></li>
-                                            <li><a href="javascript:void(0);">Locations</a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3 col-md-3">
-                                    <div class="footer-widget footer-menu">
-                                        <h6 class="footer-title">Treatments</h6>
-                                        <ul>
-                                            <li><a href="search.html">Dental</a></li>
-                                            <li><a href="search.html">Cardiac</a></li>
-                                            <li><a href="search.html">Spinal Cord</a></li>
-                                            <li><a href="search.html">Hair Growth</a></li>
-                                            <li><a href="search.html">Anemia & Disorder</a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3 col-md-3">
-                                    <div class="footer-widget footer-menu">
-                                        <h6 class="footer-title">Specialities</h6>
-                                        <ul>
-                                            <li><a href="search.html">Transplant</a></li>
-                                            <li><a href="search.html">Cardiologist</a></li>
-                                            <li><a href="search.html">Oncology</a></li>
-                                            <li><a href="search.html">Pediatrics</a></li>
-                                            <li><a href="search.html">Gynacology</a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3 col-md-3">
-                                    <div class="footer-widget footer-menu">
-                                        <h6 class="footer-title">Utilites</h6>
-                                        <ul>
-                                            <li><a href="pricing.html">Pricing</a></li>
-                                            <li><a href="contact-us.html">Contact</a></li>
-                                            <li><a href="contact-us.html">Request A Quote</a></li>
-                                            <li><a href="javascript:void(0);">Premium Membership</a></li>
-                                            <li><a href="javascript:void(0);">Integrations</a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-7">
-                            <div class="footer-widget">
-                                <h6 class="footer-title">Newsletter</h6>
-                                <p class="mb-2">Subscribe & Stay Updated from the Doccure</p>
-                                <div class="subscribe-input">
-                                    <form action="#">
-                                        <input type="email" class="form-control" placeholder="Enter Email Address">
-                                        <button type="submit"
-                                                class="btn btn-md btn-primary-gradient d-inline-flex align-items-center">
-                                            <i class="isax isax-send-25 me-1"></i>Send
-                                        </button>
-                                    </form>
-                                </div>
-                                <div class="social-icon">
-                                    <h6 class="mb-3">Connect With Us</h6>
-                                    <ul>
-                                        <li>
-                                            <a href="javascript:void(0);"><i class="fa-brands fa-facebook"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="javascript:void(0);"><i class="fa-brands fa-x-twitter"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="javascript:void(0);"><i class="fa-brands fa-instagram"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="javascript:void(0);"><i class="fa-brands fa-linkedin"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="javascript:void(0);"><i class="fa-brands fa-pinterest"></i></a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="footer-bg">
-                    <img src="~/user-assets/assets/img/bg/footer-bg-01.png" alt="img" class="footer-bg-01">
-                    <img src="~/user-assets/assets/img/bg/footer-bg-02.png" alt="img" class="footer-bg-02">
-                    <img src="~/user-assets/assets/img/bg/footer-bg-03.png" alt="img" class="footer-bg-03">
-                    <img src="~/user-assets/assets/img/bg/footer-bg-04.png" alt="img" class="footer-bg-04">
-                    <img src="~/user-assets/assets/img/bg/footer-bg-05.png" alt="img" class="footer-bg-05">
-                </div>
-            </div>
             <div class="footer-bottom">
                 <div class="container">
                     <!-- Copyright -->
                     <div class="copyright">
                         <div class="copyright-text">
-                            <p class="mb-0">Copyright © 2025 Doccure. All Rights Reserved</p>
+                            <p class="mb-0">Copyright © 2025. All Rights Reserved</p>
                         </div>
-                        <!-- Copyright Menu -->
-                        <div class="copyright-menu">
-                            <ul class="policy-menu">
-                                <li><a href="javascript:void(0);">Legal Notice</a></li>
-                                <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                                <li><a href="javascript:void(0);">Refund Policy</a></li>
-                            </ul>
-                        </div>
-                        <!-- /Copyright Menu -->
-                        <ul class="payment-method">
-                            <li>
-                                <a href="javascript:void(0);"><img src="~/user-assets/assets/img/icons/card-01.svg" alt="Img"></a>
-                            </li>
-                            <li>
-                                <a href="javascript:void(0);"><img src="~/user-assets/assets/img/icons/card-02.svg" alt="Img"></a>
-                            </li>
-                            <li>
-                                <a href="javascript:void(0);"><img src="~/user-assets/assets/img/icons/card-03.svg" alt="Img"></a>
-                            </li>
-                            <li>
-                                <a href="javascript:void(0);"><img src="~/user-assets/assets/img/icons/card-04.svg" alt="Img"></a>
-                            </li>
-                            <li>
-                                <a href="javascript:void(0);"><img src="~/user-assets/assets/img/icons/card-05.svg" alt="Img"></a>
-                            </li>
-                            <li>
-                                <a href="javascript:void(0);"><img src="~/user-assets/assets/img/icons/card-06.svg" alt="Img"></a>
-                            </li>
-                        </ul>
                     </div>
                     <!-- /Copyright -->
                 </div>
@@ -1017,38 +839,7 @@
                                         <p class="invoice-details">
                                             Total Price: <span id="modal-total-price">Loading...</span><br>
                                             Payment Status: <span class="badge bg-success">Paid</span><br>
-                                            Booking Method: Online
                                         </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- /Booking Information -->
-                        <!-- Test Booking Details Section -->
-                        <div class="invoice-item">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <h6 class="customer-text mb-3">Test Booking Information</h6>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="invoice-info">
-                                                <p class="invoice-details">
-                                                    <strong>Booking ID:</strong> <span id="modal-booking-id-full">Loading...</span><br>
-                                                    <strong>User ID:</strong> <span id="modal-user-id">Loading...</span><br>
-                                                    <strong>Booking Date:</strong> <span id="modal-booking-date-full">Loading...</span><br>
-                                                    <strong>Status:</strong> <span id="modal-status-detail" class="badge">Loading...</span>
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="invoice-info">
-                                                <p class="invoice-details">
-                                                    <strong>Total Price:</strong> <span id="modal-price-detail">Loading...</span><br>
-                                                    <strong>Payment Status:</strong> <span class="badge bg-success">Paid</span><br>
-                                                    <strong>Created Date:</strong> <span id="modal-created-date">Loading...</span>
-                                                </p>
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1064,14 +855,12 @@
                                             <table class="table table-bordered">
                                                 <thead>
                                                     <tr>
-                                                        <th>Test Result ID</th>
                                                         <th>Test Name</th>
                                                         <th>Result Detail</th>
                                                         <th>Test Date</th>
-                                                        <th>Sample Received</th>
+                                                        <th>Date Received</th>
                                                         <th>Result Date</th>
                                                         <th>Status</th>
-                                                        <th>Service ID</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody id="test-results-tbody">
@@ -1108,10 +897,8 @@
     <script src="~/user-assets/assets/js/bootstrap.bundle.min.js"></script>
 
     <!-- Sticky Sidebar JS -->
-    <script src="~/user-assets/assets/plugins/theia-sticky-sidebar/ResizeSensor.js"
-            type="bdb227243216e40bb5794bca-text/javascript"></script>
-    <script src="~/user-assets/assets/plugins/theia-sticky-sidebar/theia-sticky-sidebar.js"
-            type="bdb227243216e40bb5794bca-text/javascript"></script>
+    <script src="~/user-assets/assets/plugins/theia-sticky-sidebar/ResizeSensor.js"></script>
+    <script src="~/user-assets/assets/plugins/theia-sticky-sidebar/theia-sticky-sidebar.js"></script>
 
     <!-- Custom JS -->
     <script src="~/user-assets/assets/js/script.js"></script>
@@ -1177,12 +964,10 @@
                         break;
                 }
 
-                // Load patient information (you can customize this)
+                // Load patient information dynamically
                 $('#modal-patient-info').html(
-                    'Hendrita Hayes <br>' +
-                    'Patient ID: PT254654<br>' +
-                    'Email: hendrita.hayes@email.com<br>' +
-                    'Phone: +1 (555) 123-4567'
+                    'Patient Information<br>' +
+                    'Loading patient details...'
                 );
 
                 // Always load test results section (show loading or no results)
@@ -1209,21 +994,19 @@
                                 const statusText = result.status ? 'COMPLETED' : 'PENDING';
                                 
                                 const testDate = result.testDate ? new Date(result.testDate).toLocaleDateString() : 'N/A';
-                                const sampleDate = result.sampleReceivedDate ? new Date(result.sampleReceivedDate).toLocaleDateString() : 'Not Received';
+                                const receivedDate = result.sampleReceivedDate ? new Date(result.sampleReceivedDate).toLocaleDateString() : 'Not Received';
                                 const resultDate = result.resultDate ? new Date(result.resultDate).toLocaleDateString() : 'Pending';
                                 const resultDetail = result.resultDetail || 'Test pending';
                                 const serviceId = result.serviceId || 'N/A';
 
                                 resultsHtml += `
                                     <tr>
-                                        <td><small>${result.testResultId}</small></td>
                                         <td><strong>${result.testName}</strong></td>
                                         <td>${resultDetail}</td>
                                         <td>${testDate}</td>
-                                        <td>${sampleDate}</td>
+                                        <td>${receivedDate}</td>
                                         <td>${resultDate}</td>
                                         <td><span class="badge ${statusClass}">${statusText}</span></td>
-                                        <td><small>${serviceId}</small></td>
                                     </tr>
                                 `;
                             });
@@ -1234,119 +1017,15 @@
                         }
                     },
                     error: function() {
-                        // Fallback to mock data if AJAX fails
-                        console.log('AJAX failed, using mock data for demo');
-                        loadMockTestResults(bookingId, bookingStatus);
+                        // Show error message if AJAX fails
+                        // Failed to load test results - handle error gracefully
+                        $('#test-results-tbody').html('<tr><td colspan="6" class="text-center text-muted">Unable to load test results. Please try again later.</td></tr>');
                     }
                 });
-            }
-
-            // Fallback function with mock data for demonstration
-            function loadMockTestResults(bookingId, bookingStatus) {
-                let mockTestResults = [];
-                
-                if (bookingStatus === 'COMPLETED') {
-                    mockTestResults = [
-                        {
-                            testResultId: 'TR001-' + bookingId.substring(0, 8),
-                            testName: 'Blood Glucose Test',
-                            resultDetail: 'Glucose level: 95 mg/dL - Normal range',
-                            testDate: '2025-06-27T08:00:00',
-                            sampleReceivedDate: '2025-06-26T10:30:00',
-                            resultDate: '2025-06-27T14:00:00',
-                            status: true,
-                            serviceId: 'SV001-BLD-GLU'
-                        },
-                        {
-                            testResultId: 'TR002-' + bookingId.substring(0, 8),
-                            testName: 'Cholesterol Panel',
-                            resultDetail: 'Total Cholesterol: 220 mg/dL - Slightly elevated',
-                            testDate: '2025-06-27T08:00:00',
-                            sampleReceivedDate: '2025-06-26T10:30:00',
-                            resultDate: '2025-06-27T15:30:00',
-                            status: true,
-                            serviceId: 'SV002-CHO-PAN'
-                        },
-                        {
-                            testResultId: 'TR003-' + bookingId.substring(0, 8),
-                            testName: 'Complete Blood Count',
-                            resultDetail: 'All parameters within normal limits',
-                            testDate: '2025-06-27T08:00:00',
-                            sampleReceivedDate: '2025-06-26T10:30:00',
-                            resultDate: '2025-06-27T16:00:00',
-                            status: true,
-                            serviceId: 'SV003-CBC-FULL'
-                        }
-                    ];
-                } else if (bookingStatus === 'CONFIRMED') {
-                    mockTestResults = [
-                        {
-                            testResultId: 'TR004-' + bookingId.substring(0, 8),
-                            testName: 'Thyroid Function Test',
-                            resultDetail: 'Sample received - Processing in progress',
-                            testDate: '2025-06-28T09:00:00',
-                            sampleReceivedDate: '2025-06-28T08:30:00',
-                            resultDate: null,
-                            status: false,
-                            serviceId: 'SV004-THY-FUN'
-                        }
-                    ];
-                } else if (bookingStatus === 'PENDING') {
-                    mockTestResults = [
-                        {
-                            testResultId: 'TR005-' + bookingId.substring(0, 8),
-                            testName: 'Liver Function Test',
-                            resultDetail: 'Test scheduled - Please arrive fasting',
-                            testDate: '2025-06-29T07:30:00',
-                            sampleReceivedDate: null,
-                            resultDate: null,
-                            status: false,
-                            serviceId: 'SV005-LIV-FUN'
-                        }
-                    ];
-                }
-
-                let resultsHtml = '';
-                if (mockTestResults.length > 0) {
-                    mockTestResults.forEach(function(result) {
-                        const statusClass = result.status ? 'bg-success' : 'bg-warning';
-                        const statusText = result.status ? 'COMPLETED' : 'PENDING';
-                        
-                        const testDate = result.testDate ? new Date(result.testDate).toLocaleDateString() : 'N/A';
-                        const sampleDate = result.sampleReceivedDate ? new Date(result.sampleReceivedDate).toLocaleDateString() : 'Not Received';
-                        const resultDate = result.resultDate ? new Date(result.resultDate).toLocaleDateString() : 'Pending';
-
-                        resultsHtml += `
-                            <tr>
-                                <td><small>${result.testResultId}</small></td>
-                                <td><strong>${result.testName}</strong></td>
-                                <td>${result.resultDetail}</td>
-                                <td>${testDate}</td>
-                                <td>${sampleDate}</td>
-                                <td>${resultDate}</td>
-                                <td><span class="badge ${statusClass}">${statusText}</span></td>
-                                <td><small>${result.serviceId}</small></td>
-                            </tr>
-                        `;
-                    });
-                    $('#test-results-tbody').html(resultsHtml);
-                } else {
-                    $('#test-results-tbody').html('');
-                    $('#no-results-message').show();
-                }
             }
         });
     </script>
 
-    <script src="../../cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js"
-            data-cf-settings="bdb227243216e40bb5794bca-|49" defer></script>
-    <script defer
-            src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
-            integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
-            data-cf-beacon='{"rayId":"94faad917ac29624","version":"2025.6.2","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"3ca157e612a14eccbb30cf6db6691c29","b":1}'
-            crossorigin="anonymous"></script>
 </body>
-
-<!-- Mirrored from doccure.dreamstechnologies.com/html/template/patient-invoices.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 15:00:38 GMT -->
 
 </html>

@@ -16,6 +16,9 @@ namespace PRN222_Final.Models
         [Required(ErrorMessage = "Please select an appointment date")]
         public DateTime? AppointmentDate { get; set; }
         
+        // Selected time slot for the appointment
+        public string SelectedTimeSlot { get; set; } = string.Empty;
+        
         // Optional notes/comments
         public string Notes { get; set; } = string.Empty;
         public string ReasonForVisit { get; set; } = string.Empty;
@@ -49,7 +52,20 @@ namespace PRN222_Final.Models
             {
                 if (AppointmentDate != null)
                 {
-                    return $"{AppointmentDate:dd MMM yyyy}";
+                    var dateStr = $"{AppointmentDate:dd MMM yyyy}";
+                    var timeStr = AppointmentDate.Value.ToString("HH:mm");
+                    
+                    // If time is 00:00, show a default message
+                    if (timeStr == "00:00")
+                    {
+                        if (!string.IsNullOrEmpty(SelectedTimeSlot))
+                        {
+                            return $"{SelectedTimeSlot}, {dateStr}";
+                        }
+                        return $"{dateStr} (Time will be arranged)";
+                    }
+                    
+                    return $"{timeStr}, {dateStr}";
                 }
                 return "Not selected";
             }
