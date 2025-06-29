@@ -11,6 +11,7 @@ namespace Service.IServices
     {
         Task<TestBooking> CreateTestBookingAsync(TestBooking testBooking);
         Task<TestBooking> GetTestBookingByIdAsync(Guid testBookingId);
+        Task<TestBooking> GetTestBookingWithDetailsAsync(Guid testBookingId);
         Task<List<TestBooking>> GetTestBookingsByUserIdAsync(Guid userId);
         Task<List<TestBooking>> GetAllTestBookingsAsync();
         Task<TestBooking> UpdateTestBookingAsync(TestBooking testBooking);

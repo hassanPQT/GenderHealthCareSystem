@@ -50,6 +50,25 @@ namespace Repository.Repositories
             }
         }
 
+        public async Task<TestBooking> GetTestBookingWithDetailsAsync(Guid testBookingId)
+        {
+            try
+            {
+                return await _context.TestBookings
+                    .Include(tb => tb.User)
+                    .Include(tb => tb.Staff)
+                    .Include(tb => tb.TestResults)
+                        .ThenInclude(tr => tr.Service)
+                    .Include(tb => tb.Payment)
+                    .Include(tb => tb.Feedback)
+                    .FirstOrDefaultAsync(tb => tb.TestBookingId == testBookingId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error retrieving test booking with details: {ex.Message}");
+            }
+        }
+
         public async Task<List<TestBooking>> GetTestBookingsByUserIdAsync(Guid userId)
         {
             try

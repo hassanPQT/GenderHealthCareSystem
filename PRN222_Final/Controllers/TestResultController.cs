@@ -403,5 +403,54 @@ namespace PRN222_Final.Controllers
             }
         }
 
+        // GET: TestResult/GetTestResultsByBookingId (AJAX endpoint)
+        [HttpGet]
+        public async Task<IActionResult> GetTestResultsByBookingId(Guid bookingId)
+        {
+            try
+            {
+                var userIdString = Request.Cookies["UserId"];
+                if (string.IsNullOrEmpty(userIdString))
+                {
+                    return Json(new { error = "Please login to view test results." });
+                }
+
+                if (!Guid.TryParse(userIdString, out Guid currentUserId))
+                {
+                    return Json(new { error = "Invalid user session." });
+                }
+
+                // Verify the booking belongs to the current user
+                var testBooking = await _testBookingService.GetTestBookingByIdAsync(bookingId);
+                if (testBooking == null || testBooking.UserId != currentUserId)
+                {
+                    return Json(new { error = "You are not authorized to view these test results." });
+                }
+
+                // Get test results for this booking
+                var testResults = await _testResultService.GetTestResultsByBookingIdAsync(bookingId);
+                
+                // Map to a simplified object for JSON response
+                var results = testResults.Select(r => new
+                {
+                    testResultId = r.TestResultId,
+                    testName = r.TestName,
+                    resultDetail = r.ResultDetail,
+                    testDate = r.TestDate,
+                    sampleReceivedDate = r.SampleReceivedDate,
+                    resultDate = r.ResultDate,
+                    status = r.Status,
+                    serviceId = r.ServiceId,
+                    testBookingId = r.TestBookingId
+                }).ToList();
+
+                return Json(results);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { error = $"Error retrieving test results: {ex.Message}" });
+            }
+        }
+
     }
 }

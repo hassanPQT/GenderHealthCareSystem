@@ -98,5 +98,13 @@ namespace Service.Services
 
             return await CreateTestBookingAsync(testBooking);
         }
+
+        public async Task<TestBooking> GetTestBookingWithDetailsAsync(Guid testBookingId)
+        {
+            if (testBookingId == Guid.Empty)
+                throw new ArgumentException("Test booking ID is required");
+
+            return await _testBookingRepository.GetTestBookingWithDetailsAsync(testBookingId);
+        }
     }
 }

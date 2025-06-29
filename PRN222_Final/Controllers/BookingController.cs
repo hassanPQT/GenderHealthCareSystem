@@ -36,10 +36,68 @@ namespace PRN222_Final.Controllers
         }
 
         // GET: BookingController/Details/5
-        public ActionResult Details(int id)
+        public async Task<ActionResult> Details(Guid id)
         {
-            // TODO: Show booking details
-            return View();
+            try
+            {
+                // Get the test booking with all related data including services
+                var testBooking = await _testBookingService.GetTestBookingWithDetailsAsync(id);
+                
+                if (testBooking == null)
+                {
+                    TempData["ErrorMessage"] = "Booking not found.";
+                    return RedirectToAction(nameof(MyTestBookings));
+                }
+                
+                // Check if the current user owns this booking (for security)
+                var userIdString = Request.Cookies["UserId"];
+                if (!string.IsNullOrEmpty(userIdString) && Guid.TryParse(userIdString, out Guid currentUserId))
+                {
+                    if (testBooking.UserId != currentUserId)
+                    {
+                        TempData["ErrorMessage"] = "You don't have permission to view this booking.";
+                        return RedirectToAction(nameof(MyTestBookings));
+                    }
+                }
+                
+                // Create the view model
+                var viewModel = new BookingDetailViewModel
+                {
+                    TestBooking = testBooking
+                };
+                
+                // Map test results with service details
+                if (testBooking.TestResults != null && testBooking.TestResults.Any())
+                {
+                    viewModel.TestResults = testBooking.TestResults.Select(tr => new TestResultDetailModel
+                    {
+                        TestResultId = tr.TestResultId,
+                        TestName = tr.TestName,
+                        ServiceName = tr.Service?.ServiceName ?? "Unknown Service",
+                        ServicePrice = tr.Service?.Price ?? 0,
+                        Status = tr.Status,
+                        TestDate = tr.TestDate,
+                        SampleReceivedDate = tr.SampleReceivedDate,
+                        ResultDate = tr.ResultDate,
+                        ResultDetail = tr.ResultDetail
+                    }).ToList();
+                    
+                    // Calculate costs
+                    viewModel.TotalServiceCost = (decimal)viewModel.TestResults.Sum(tr => tr.ServicePrice);
+                }
+                
+                viewModel.TotalAmount = viewModel.TotalServiceCost + viewModel.BookingFees + viewModel.Tax - viewModel.Discount;
+                
+                Console.WriteLine($"DEBUG: Loaded booking details - ID: {testBooking.TestBookingId}, TestResults: {testBooking.TestResults?.Count ?? 0}");
+                
+                return View(viewModel);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"ERROR: Failed to load booking details - {ex.Message}");
+                TempData["ErrorMessage"] = $"Error loading booking details: {ex.Message}";
+                return RedirectToAction(nameof(MyTestBookings));
+            }
         }
 
         public ActionResult Create()
@@ -55,21 +113,20 @@ namespace PRN222_Final.Controllers
         [HttpPost]
         public async Task<ActionResult> Create(BookingViewModel model)
         {
-            ModelState.Remove(nameof(BookingViewModel.Symptoms));
             ModelState.Remove(nameof(BookingViewModel.Notes));
             ModelState.Remove(nameof(BookingViewModel.ReasonForVisit));
 
             try
             {
-                
                 if (!ModelState.IsValid)
                 {
+                    // Reload services for display
                     model.AvailableServices = _serviceServices.GetServices();
                     TempData["ErrorMessage"] = "Please fill in all required fields correctly.";
                     return View("Index", model);
                 }
 
-                // Get current user ID from session/cookies or claims
+                // Get current user ID from session/cookies
                 var userIdString = Request.Cookies["UserId"];
                 if (string.IsNullOrEmpty(userIdString))
                 {
@@ -84,9 +141,30 @@ namespace PRN222_Final.Controllers
                 }
                 
                 Console.WriteLine($"DEBUG: Using authenticated user ID: {currentUserId}");
+                Console.WriteLine($"DEBUG: Selected Service IDs: {string.Join(", ", model.SelectedServiceIds ?? new List<Guid>())}");
                 
                 if (model.CreateTestBooking && model.AppointmentDate.HasValue)
                 {
+                    // Get all services and calculate total price
+                    var allServices = _serviceServices.GetServices();
+                    double totalPrice = 0;
+                    
+                    List<BussinessObject.Service> selectedServices = new List<BussinessObject.Service>();
+                    if (model.SelectedServiceIds != null && model.SelectedServiceIds.Any())
+                    {
+                        selectedServices = allServices.Where(s => model.SelectedServiceIds.Contains(s.ServiceId)).ToList();
+                        totalPrice = selectedServices.Sum(s => s.Price);
+                        
+                        Console.WriteLine($"DEBUG: Selected {selectedServices.Count} services, Total Price: {totalPrice}");
+                    }
+                    else
+                    {
+                        Console.WriteLine("DEBUG: No services selected");
+                        TempData["ErrorMessage"] = "Please select at least one service.";
+                        model.AvailableServices = allServices;
+                        return View("Index", model);
+                    }
+
                     var testBooking = new TestBooking
                     {
                         TestBookingId = Guid.NewGuid(),
@@ -95,8 +173,8 @@ namespace PRN222_Final.Controllers
                         Status = "PENDING",
                         Note = !string.IsNullOrEmpty(model.Notes) ? model.Notes : 
                                !string.IsNullOrEmpty(model.ReasonForVisit) ? model.ReasonForVisit : 
-                               "Muốn xét nghiệm sớm trong buổi sáng",
-                        TotalPrice = (double)model.TotalAmount
+                               "Test booking scheduled",
+                        TotalPrice = totalPrice
                     };
 
                     Console.WriteLine($"DEBUG: Creating TestBooking - ID: {testBooking.TestBookingId}, UserId: {testBooking.UserId}, Date: {testBooking.BookingDate}, Status: {testBooking.Status}, Price: {testBooking.TotalPrice}");
@@ -104,41 +182,32 @@ namespace PRN222_Final.Controllers
                     var createdTestBooking = await _testBookingService.CreateTestBookingAsync(testBooking);
                     
                     // Create initial TestResults for each selected service
-                    if (model.SelectedServiceIds != null && model.SelectedServiceIds.Any())
+                    foreach (var service in selectedServices)
                     {
-                        var selectedServices = model.AvailableServices.Where(s => model.SelectedServiceIds.Contains(s.ServiceId)).ToList();
-                        
-                        foreach (var service in selectedServices)
+                        var testResult = new TestResultEntity()
                         {
-                            // Create a placeholder TestResult for each service
-                            var testResult = new TestResultEntity()
-                            {
-                                TestResultId = Guid.NewGuid(),
-                                TestBookingId = createdTestBooking.TestBookingId,
-                                TestName = service.ServiceName,
-                                Status = false, // Pending result
-                                TestDate = createdTestBooking.BookingDate,
-                                SampleReceivedDate = null, // Will be set when sample is received
-                                ResultDate = null, // Will be set when result is available
-                                ResultDetail = "Test pending - results will be available soon",
-                                ServiceId = service.ServiceId,
-                            };
-                            
-                            await _testResultService.CreateTestResultAsync(testResult);
-                            Console.WriteLine($"DEBUG: Created TestResult for Service: {service.ServiceName}, ServiceId: {service.ServiceId}");
-                        }
+                            TestResultId = Guid.NewGuid(),
+                            TestBookingId = createdTestBooking.TestBookingId,
+                            TestName = service.ServiceName,
+                            Status = false, // Pending result
+                            TestDate = createdTestBooking.BookingDate,
+                            SampleReceivedDate = null,
+                            ResultDate = null,
+                            ResultDetail = "Test pending - results will be available soon",
+                            ServiceId = service.ServiceId,
+                        };
+                        
+                        await _testResultService.CreateTestResultAsync(testResult);
+                        Console.WriteLine($"DEBUG: Created TestResult for Service: {service.ServiceName}, ServiceId: {service.ServiceId}");
                     }
                     
-                    // Store the booking ID in TempData for confirmation page
+                    // Store success information in TempData
                     TempData["TestBookingId"] = createdTestBooking.TestBookingId.ToString();
                     TempData["BookingNumber"] = $"TB{createdTestBooking.TestBookingId.ToString("N")[..6].ToUpper()}";
                     TempData["SuccessMessage"] = "Booking created successfully!";
-                    
-                    return RedirectToAction("TestBookingDetails", new { id = createdTestBooking.TestBookingId });
-                }
 
-                // TODO: Process payment
-                // TODO: Send confirmation email
+                    return RedirectToAction(nameof(MyTestBookings));
+                }
                 
                 TempData["SuccessMessage"] = "Booking created successfully!";
                 return View("Index", model);
