@@ -89,9 +89,56 @@ namespace Repository
                         Description = "Blood test to detect Syphilis infection.",
                         Price = 45.00,
                         IsActive = true
+                    },
+                    new Service
+                    {
+                        ServiceId = Guid.Parse("e4e2e3e2-9c9c-4a8a-9c9e-1a9e8b7c6d5f"),
+                        ServiceName = "HPV Test",
+                        Description = "Test to detect high-risk types of Human Papillomavirus (HPV).",
+                        Price = 60.00,
+                        IsActive = true
+                    },
+                    new Service
+                    {
+                        ServiceId = Guid.Parse("f6b7d1a3-1234-4f8b-a2cd-3b7d11a8f0b1"),
+                        ServiceName = "Hepatitis B Test",
+                        Description = "Blood test to check for Hepatitis B infection.",
+                        Price = 55.00,
+                        IsActive = true
+                    },
+                    new Service
+                    {
+                        ServiceId = Guid.Parse("a3b8e2f9-41c6-4fae-87e4-81c2b3d9bfb2"),
+                        ServiceName = "Hepatitis C Test",
+                        Description = "Blood test to detect Hepatitis C virus antibodies.",
+                        Price = 60.00,
+                        IsActive = true
+                    },
+                    new Service
+                    {
+                        ServiceId = Guid.Parse("db99b2e7-49ad-4b3a-8f23-b4562d1fe913"),
+                        ServiceName = "Trichomoniasis Test",
+                        Description = "Urine or swab test to diagnose Trichomoniasis infection.",
+                        Price = 35.00,
+                        IsActive = true
+                    },
+                    new Service
+                    {
+                        ServiceId = Guid.Parse("d17aa716-1f30-4d7b-9b70-cb33a109c45d"),
+                        ServiceName = "Herpes Test",
+                        Description = "Blood or lesion test to detect HSV-1 and HSV-2 infections.",
+                        Price = 50.00,
+                        IsActive = true
+                    },
+                    new Service
+                    {
+                        ServiceId = Guid.Parse("cc667c94-e94f-4fc3-b34e-d66b4f8205c9"),
+                        ServiceName = "Comprehensive STI Panel",
+                        Description = "Full panel testing for common STIs including HIV, Chlamydia, Gonorrhea, and Syphilis.",
+                        Price = 150.00,
+                        IsActive = true
                     }
                 );
-
             });
 
             modelBuilder.Entity<MedicalHistory>(entity =>
@@ -104,7 +151,7 @@ namespace Repository
                         .WithMany(e => e.MedicalHistories)
                         .HasForeignKey(e => e.TestResultId)
                         .HasConstraintName("FK_Medical_TestResult");
-               
+
 
             });
 
@@ -133,7 +180,7 @@ namespace Repository
                         .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("FK_TestResult_TestBooking");
 
-              
+
 
             });
 
@@ -155,7 +202,7 @@ namespace Repository
                     .OnDelete(DeleteBehavior.NoAction)
                     .HasConstraintName("FK_TestBooking_Staff");
 
-                
+
             });
 
             modelBuilder.Entity<Appointment>(entity =>
@@ -176,10 +223,10 @@ namespace Repository
                        .OnDelete(DeleteBehavior.NoAction)
                        .HasConstraintName("FK_Appointment_Consultant");
 
-                
+
             });
 
-          
+
 
             modelBuilder.Entity<Blog>(entity =>
             {
@@ -193,7 +240,7 @@ namespace Repository
                       .HasForeignKey(e => e.UserId)
                       .HasConstraintName("FK_Blog_User");
 
-                
+
             });
 
             modelBuilder.Entity<Feedback>(entity =>
@@ -239,7 +286,7 @@ namespace Repository
                       .HasForeignKey(e => e.UserId)
                       .HasConstraintName("FK_MenstrualCycle_User");
 
-                
+
             });
 
             modelBuilder.Entity<Question>(entity =>
@@ -250,7 +297,7 @@ namespace Repository
                 entity.Property(e => e.Answer).IsRequired(false);
                 entity.Property(e => e.AnswerDate).IsRequired(false);
 
-				entity.HasOne(e => e.User)
+                entity.HasOne(e => e.User)
                       .WithMany(u => u.QuestionsAsked)
                       .HasForeignKey(e => e.UserId)
                       .OnDelete(DeleteBehavior.NoAction)
@@ -261,7 +308,7 @@ namespace Repository
                       .HasForeignKey(e => e.ConsultantId)
                       .OnDelete(DeleteBehavior.NoAction)
                       .HasConstraintName("FK_Question_Consultant");
-                
+
             });
 
             modelBuilder.Entity<Payment>(entity =>
