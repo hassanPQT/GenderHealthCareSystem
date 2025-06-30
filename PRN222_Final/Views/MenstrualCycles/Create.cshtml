@@ -192,6 +192,13 @@
         .form-section.active {
             display: block;
         }
+
+    .custom-error {
+        color: #ef4444;
+        font-size: 14px;
+        margin-top: 8px;
+        display: none;
+    }
 </style>
 
 <div class="col-lg-8 col-xl-9">
@@ -235,14 +242,17 @@
                 <div id="regularForm" class="form-section active">
                     <div class="setting-card">
                         <label class="form-label">First day of your most recent menstrual period <span class="text-danger">*</span></label>
-                        <input type="date" class="form-control" asp-for="RegularCycle.StartDate" />
+                        <input type="date" class="form-control" asp-for="RegularCycle.StartDate" id="regularStartDate" />
                         <span asp-validation-for="RegularCycle.StartDate" class="text-danger"></span>
                     </div>
 
                     <div class="setting-card">
                         <label class="form-label">Last day of your most recent menstrual period <span class="text-danger">*</span></label>
-                        <input type="date" class="form-control" asp-for="RegularCycle.EndDate" />
+                        <input type="date" class="form-control" asp-for="RegularCycle.EndDate" id="regularEndDate" />
                         <span asp-validation-for="RegularCycle.EndDate" class="text-danger"></span>
+                        <div class="custom-error" id="regularDateError">
+                            The period between first day and last day must be at least 20 days.
+                        </div>
                     </div>
 
                     <div class="setting-card">
@@ -264,131 +274,7 @@
                 <div id="irregularForm" class="form-section">
                     <div class="setting-card">
                         <label class="form-label">First day of your most recent menstrual period <span class="text-danger">*</span></label>
-                        <input type="date" class="form-control" asp-for="IrregularCycle.StartDate" />
-                        <span asp-validation-for="IrregularCycle.StartDate" class="text-danger"></span>
-                    </div>
-
-                    <div class="setting-card">
-                        <label class="form-label">Shortest menstrual cycle length <span class="text-danger">*</span></label>
-                        <div class="select-wrapper">
-                            <select class="form-select" asp-for="IrregularCycle.ShortestCycleLength">
-                                <option value="">-- Select --</option>
-                                @for (int i = 21; i <= 35; i++)
-                                {
-                                    <option value="@i">@i days</option>
-                                }
-                            </select>
-                        </div>
-                        <span asp-validation-for="IrregularCycle.ShortestCycleLength" class="text-danger"></span>
-                    </div>
-
-                    <div class="setting-card">
-                        <label class="form-label">Longest menstrual cycle length <span class="text-danger">*</span></label>
-                        <div class="select-wrapper">
-                            <select class="form-select" asp-for="IrregularCycle.LongestCycleLength">
-                                <option value="">-- Select --</option>
-                                @for (int i = 21; i <= 45; i++)
-                                {
-                                    <option value="@i">@i days</option>
-                                }
-                            </select>
-                        </div>
-                        <span asp-validation-for="IrregularCycle.LongestCycleLength" class="text-danger"></span>
-                    </div>
-
-                    <div class="setting-card">
-                        <label class="form-label">Number of menstruation days <span class="text-danger">*</span></label>
-                        <div class="select-wrapper">
-                            <select class="form-select" asp-for="IrregularCycle.PeriodLength">
-                                <option value="">-- Select --</option>
-                                @for (int i = 3; i <= 10; i++)
-                                {
-                                    <option value="@i">@i days</option>
-                                }
-                            </select>
-                        </div>
-                        <span asp-validation-for="IrregularCycle.PeriodLength" class="text-danger"></span>
-                    </div>
-                </div>
-
-                <!-- Submit -->
-                <div class="modal-btn text-end mt-3">
-                    <button type="submit" class="btn btn-md btn-primary-gradient rounded-pill">Calculate</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-    <div class="card">
-        <div class="card-body">
-            <div class="border-bottom pb-3 mb-3">
-                <h5>Track Menstrual Cycle</h5>
-            </div>
-
-            <!-- Phương pháp tính -->
-            <div class="setting-card">
-                <label class="form-label mb-2">
-                    Choose Calculation Method <span class="text-danger">*</span>
-                </label>
-                <p class="text-muted mb-2">
-                    Choose the calculation method that suits you best.
-                </p>
-                <div class="row g-2">
-                    <div class="col-md-6">
-                        <div class="option-card selected text-center py-3 border rounded"
-                             data-value="regular" id="regularOption">
-                            <div class="option-icon calendar-icon mb-2"></div>
-                            <div class="option-text fw-bold">Regular menstrual cycle</div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="option-card text-center py-3 border rounded"
-                             data-value="irregular" id="irregularOption">
-                            <div class="option-icon period-icon mb-2"></div>
-                            <div class="option-text fw-bold">Irregular menstrual cycle</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FORM dùng chung -->
-            <form asp-action="Create" asp-controller="MenstrualCycles" method="post">
-                <input type="hidden" asp-for="CycleType" id="cycleTypeInput" />
-
-                <!-- REGULAR FORM -->
-                <div id="regularForm" class="form-section active">
-                    <div class="setting-card">
-                        <label class="form-label">First day of your most recent menstrual period <span class="text-danger">*</span></label>
-                        <input type="date" class="form-control" asp-for="RegularCycle.StartDate" />
-                        <span asp-validation-for="RegularCycle.StartDate" class="text-danger"></span>
-                    </div>
-
-                    <div class="setting-card">
-                        <label class="form-label">Last day of your most recent menstrual period <span class="text-danger">*</span></label>
-                        <input type="date" class="form-control" asp-for="RegularCycle.EndDate" />
-                        <span asp-validation-for="RegularCycle.EndDate" class="text-danger"></span>
-                    </div>
-
-                    <div class="setting-card">
-                        <label class="form-label">Number of menstruation days <span class="text-danger">*</span></label>
-                        <div class="select-wrapper">
-                            <select class="form-select" asp-for="RegularCycle.PeriodLength">
-                                <option value="">-- Select --</option>
-                                @for (int i = 3; i <= 10; i++)
-                                {
-                                    <option value="@i">@i days</option>
-                                }
-                            </select>
-                        </div>
-                        <span asp-validation-for="RegularCycle.PeriodLength" class="text-danger"></span>
-                    </div>
-                </div>
-
-                <!-- IRREGULAR FORM -->
-                <div id="irregularForm" class="form-section">
-                    <div class="setting-card">
-                        <label class="form-label">First day of your most recent menstrual period <span class="text-danger">*</span></label>
-                        <input type="date" class="form-control" asp-for="IrregularCycle.StartDate" />
+                        <input type="date" class="form-control" asp-for="IrregularCycle.StartDate" id="irregularStartDate" />
                         <span asp-validation-for="IrregularCycle.StartDate" class="text-danger"></span>
                     </div>
 
@@ -452,6 +338,11 @@
         const irregularForm = document.getElementById('irregularForm');
         const cycleTypeInput = document.getElementById('cycleTypeInput');
 
+        // Date validation elements
+        const regularStartDate = document.getElementById('regularStartDate');
+        const regularEndDate = document.getElementById('regularEndDate');
+        const regularDateError = document.getElementById('regularDateError');
+
         regularOption.addEventListener('click', function () {
             regularOption.classList.add('selected');
             irregularOption.classList.remove('selected');
@@ -468,8 +359,42 @@
             cycleTypeInput.value = 'irregular';
         });
 
+        // Function to validate date difference
+        function validateDateDifference(startDate, endDate, errorElement) {
+            if (startDate && endDate) {
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                const diffTime = Math.abs(end - start);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                if (diffDays < 20) {
+                    errorElement.style.display = 'block';
+                    return false;
+                } else {
+                    errorElement.style.display = 'none';
+                    return true;
+                }
+            }
+            errorElement.style.display = 'none';
+            return true;
+        }
+
+        // Add event listeners for real-time validation
+        if (regularStartDate && regularEndDate) {
+            regularStartDate.addEventListener('change', function() {
+                validateDateDifference(this.value, regularEndDate.value, regularDateError);
+            });
+
+            regularEndDate.addEventListener('change', function() {
+                validateDateDifference(regularStartDate.value, this.value, regularDateError);
+            });
+        }
+
+        // Form submission validation
         document.querySelector('form').addEventListener('submit', function (e) {
             const cycleType = document.getElementById('cycleTypeInput').value;
+
+            // Existing validation for irregular cycle
             if (cycleType === 'irregular') {
                 const shortest = document.querySelector('[name="IrregularCycle.ShortestCycleLength"]').value;
                 const longest = document.querySelector('[name="IrregularCycle.LongestCycleLength"]').value;
@@ -477,6 +402,27 @@
                 if (shortest && longest && parseInt(shortest) > parseInt(longest)) {
                     e.preventDefault();
                     alert('Shortest cycle length cannot be longer than longest cycle length.');
+                    return;
+                }
+            }
+
+            // New validation for regular cycle date difference
+            if (cycleType === 'regular') {
+                const startDate = regularStartDate.value;
+                const endDate = regularEndDate.value;
+
+                if (startDate && endDate) {
+                    const start = new Date(startDate);
+                    const end = new Date(endDate);
+                    const diffTime = Math.abs(end - start);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                    if (diffDays < 20) {
+                        e.preventDefault();
+                        regularDateError.style.display = 'block';
+                        alert('The period between first day and last day must be at least 20 days.');
+                        return;
+                    }
                 }
             }
         });

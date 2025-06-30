@@ -157,16 +157,28 @@
             background: #e0e7ff;
         }
 
-    /* Icons */
+        /* Pill reminder background - light purple */
+        .day-cell.pill-reminder {
+            background: #f3e8ff;
+        }
+
+    /* Icons container */
+    .day-icons {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        align-items: center;
+        margin-top: 4px;
+    }
+
     .day-icon {
-        width: 32px;
-        height: 32px;
+        width: 28px;
+        height: 28px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 18px;
-        margin-top: 4px;
+        font-size: 16px;
     }
 
     .icon-period {
@@ -176,31 +188,47 @@
 
         .icon-period::before {
             content: '🍓';
-            font-size: 18px;
+            font-size: 16px;
         }
 
-    .icon-ovulation-start,
+    .icon-ovulation-start {
+        background: #f59e0b;
+        color: white;
+    }
+
+        .icon-ovulation-start::before {
+            content: '♥';
+            font-size: 15px;
+        }
+
     .icon-ovulation {
         background: #f59e0b;
         color: white;
     }
 
-        .icon-ovulation-start::before,
         .icon-ovulation::before {
             content: '♥';
-            font-size: 17px;
+            font-size: 15px;
         }
 
-    .icon-ovulation-high,
+    .icon-ovulation-high {
+        background: #dc2626;
+        color: white;
+    }
+
+        .icon-ovulation-high::before {
+            content: '♥';
+            font-size: 15px;
+        }
+
     .icon-ovulation-peak {
         background: #dc2626;
         color: white;
     }
 
-        .icon-ovulation-high::before,
         .icon-ovulation-peak::before {
             content: '♥';
-            font-size: 17px;
+            font-size: 15px;
         }
 
     .icon-fertility-decline {
@@ -210,7 +238,7 @@
 
         .icon-fertility-decline::before {
             content: '↘';
-            font-size: 17px;
+            font-size: 15px;
         }
 
     .icon-safe-relative {
@@ -220,7 +248,7 @@
 
         .icon-safe-relative::before {
             content: '◐';
-            font-size: 17px;
+            font-size: 15px;
         }
 
     .icon-safe-absolute {
@@ -230,7 +258,19 @@
 
         .icon-safe-absolute::before {
             content: '✓';
-            font-size: 17px;
+            font-size: 15px;
+        }
+
+    /* Pill reminder icon */
+    .icon-pill-reminder {
+        background: #8b5cf6;
+        color: white;
+        border: 2px solid #7c3aed;
+    }
+
+        .icon-pill-reminder::before {
+            content: '💊';
+            font-size: 14px;
         }
 
     /* Legend */
@@ -328,6 +368,7 @@
                                 CycleDayType.Ovulation => "luteal",
                                 CycleDayType.RelativeSafe => "follicular",
                                 CycleDayType.AbsoluteSafe => "follicular",
+                                CycleDayType.TakePill => "pill-reminder",
                                 _ => ""
                             };
 
@@ -335,10 +376,11 @@
                             {
                                 CycleDayType.Menstruation => "icon-period",
                                 CycleDayType.Fertile => "icon-ovulation-start",
-                                CycleDayType.HighFertility => "icon-ovulation-peak",
+                                CycleDayType.HighFertility => "icon-ovulation-high",
                                 CycleDayType.Ovulation => "icon-ovulation-peak",
                                 CycleDayType.RelativeSafe => "icon-safe-relative",
                                 CycleDayType.AbsoluteSafe => "icon-safe-absolute",
+                                CycleDayType.TakePill => "icon-pill-reminder",
                                 _ => ""
                             };
 
@@ -353,10 +395,12 @@
                                         @currentDate.Day
                                     }
                                 </div>
-                                @if (!string.IsNullOrEmpty(iconClass))
-                                {
-                                    <div class="day-icon @iconClass"></div>
-                                }
+                                <div class="day-icons">
+                                    @if (!string.IsNullOrEmpty(iconClass))
+                                    {
+                                        <div class="day-icon @iconClass"></div>
+                                    }
+                                </div>
                             </div>
 
                             currentDate = currentDate.AddDays(1);
@@ -398,7 +442,7 @@
             <div class="legend-item">
                 <div class="legend-icon icon-ovulation-high"></div>
                 <div class="legend-content">
-                    <div class="legend-title-text">Fertile Day</div>
+                    <div class="legend-title-text">High Fertile Day</div>
                     <div class="legend-description">
                         Two days before ovulation, you are likely to be more fertile on this day
                     </div>
@@ -441,6 +485,16 @@
                     <div class="legend-title-text">Absolutely Safe Day</div>
                     <div class="legend-description">
                         These are the safest days in your cycle for having sex without contraception, as the chances of pregnancy are extremely low
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-icon icon-pill-reminder"></div>
+                <div class="legend-content">
+                    <div class="legend-title-text">Pill Reminder</div>
+                    <div class="legend-description">
+                        Don't forget to take your daily pill on this day
                     </div>
                 </div>
             </div>

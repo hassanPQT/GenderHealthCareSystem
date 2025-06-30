@@ -1,6 +1,7 @@
 ﻿using BussinessObject;
 using BussinessObject.Enums;
 using Microsoft.AspNetCore.Mvc;
+using PRN222_Final.Helpers;
 using PRN222_Final.Models;
 using Service.IServices;
 using System.Globalization;
@@ -12,11 +13,12 @@ namespace PRN222_Final.Controllers
 	{
 		private readonly IMenstrualCycleService _menstrualCycleService;
 		private readonly IConfiguration _configuration;
-
-		public MenstrualCyclesController(IMenstrualCycleService menstrualCycleService, IConfiguration configuration)
+		private readonly IEmailHelper _emailHelper;
+		public MenstrualCyclesController(IMenstrualCycleService menstrualCycleService, IConfiguration configuration, IEmailHelper emailHelper)
 		{
 			_menstrualCycleService = menstrualCycleService;
 			_configuration = configuration;
+			_emailHelper = emailHelper;
 		}
 
 		public IActionResult Index()
@@ -46,6 +48,20 @@ namespace PRN222_Final.Controllers
 
 			// Tính toán lại chu kỳ nếu là regular
 			_menstrualCycleService.CalculateCycleInfo(latestCycle);
+
+			// Gửi email nếu hôm nay là ngày PillReminder
+			if (latestCycle.PillReminder == DateOnly.FromDateTime(now))
+			{
+				var email = User.FindFirst(ClaimTypes.Email)?.Value;
+				if (!string.IsNullOrEmpty(email))
+				{
+					await _emailHelper.SendEmailAsync(
+						email,
+						"💊 Nhắc nhở uống thuốc",
+						$"<p>Hôm nay ({now:dd/MM/yyyy}) là ngày bạn cần uống thuốc theo chu kỳ. Nhớ đừng quên nhé!</p>"
+					);
+				}
+			}
 
 			// Xác định khoảng ngày hiển thị calendar
 			var firstOfMonth = new DateTime(selectedYear, selectedMonth, 1);

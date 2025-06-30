@@ -22,6 +22,9 @@ namespace Service.Extensions
 			DateOnly highFertilityStart = ovulation.AddDays(-2);
 			DateOnly fertileEnd = ovulation.AddDays(5);
 
+			//take pill reminder check
+			if (cycle.PillReminder != null && date == cycle.PillReminder)
+				return CycleDayType.TakePill;
 			// 1. Ngoài khoảng chu kỳ => Unknown
 			if (date < cycle.StartDate || date > cycle.EndDate)
 				return CycleDayType.Unknown;

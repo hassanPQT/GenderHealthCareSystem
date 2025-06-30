@@ -1,5 +1,6 @@
 ﻿using BussinessObject;
 using BussinessObject.Enums;
+using PRN222_Final.Helpers;
 using Repository.IRepositories;
 using Service.Extensions;
 using Service.IServices;
@@ -14,10 +15,11 @@ namespace Service.Services
 	public class MenstrualCycleService : IMenstrualCycleService
 	{
 		private readonly IMenstrualCycleRespository _menstrualCycleRepository;
-
-		public MenstrualCycleService(IMenstrualCycleRespository menstrualCycleRepository)
+		private readonly IEmailHelper _emailHelper;
+		public MenstrualCycleService(IMenstrualCycleRespository menstrualCycleRepository, IEmailHelper emailHelper)
 		{
 			_menstrualCycleRepository = menstrualCycleRepository;
+			_emailHelper = emailHelper;
 		}
 
 		public async Task AddAsync(MenstrualCycle menstrualCycle)
@@ -27,6 +29,13 @@ namespace Service.Services
 
 		public void CalculateCycleInfo(MenstrualCycle cycle)
 		{
+			if (cycle.EndDate == null || cycle.EndDate == default)
+			{
+				cycle.EndDate = cycle.StartDate.AddDays(27); // mặc định 28 ngày
+			}
+
+			cycle.CycleLength = (cycle.EndDate.Value.DayNumber - cycle.StartDate.DayNumber) + 1;
+
 			var cycleLength = cycle.CycleLength ?? 28;
 
 			//  EndDate nếu chưa có
@@ -52,6 +61,8 @@ namespace Service.Services
 			if (cycle.PillReminder == null)
 			{
 				cycle.PillReminder = cycle.StartDate.AddDays(-1);
+				// test mail
+				//cycle.PillReminder =  DateOnly.FromDateTime(DateTime.Today);
 			}
 		}
 		public List<(DateOnly Date, CycleDayType DayType)> GetExtendedCycleDayTypes(MenstrualCycle latestCycle, DateTime startRange, DateTime endRange)
@@ -73,6 +84,10 @@ namespace Service.Services
 		}
 		private CycleDayType GetDayTypeForDate(DateOnly date, MenstrualCycle cycle)
 		{
+			 if (cycle.PillReminder.HasValue && date == cycle.PillReminder.Value)
+    {
+        return CycleDayType.TakePill;
+    }
 			// Sử dụng dữ liệu thực từ database
 			var periodLength = cycle.PeriodLength ?? 5;
 			var ovulationDate = cycle.OvulationDate ?? cycle.StartDate.AddDays((cycle.CycleLength ?? 28) - 14);
@@ -114,6 +129,19 @@ namespace Service.Services
 		{
 			var cycleLength = referenceCycle.CycleLength ?? 28;
 			var periodLength = referenceCycle.PeriodLength ?? 5;
+
+			// Tính toán pill reminder cho các chu kỳ tiếp theo
+			if (referenceCycle.PillReminder.HasValue)
+			{
+				var originalPillDay = referenceCycle.PillReminder.Value;
+				var daysDiffPill = (date.ToDateTime(TimeOnly.MinValue) - originalPillDay.ToDateTime(TimeOnly.MinValue)).Days;
+
+				// Kiểm tra xem ngày này có phải là pill reminder trong chu kỳ nào đó không
+				if (daysDiffPill % cycleLength == 0 && daysDiffPill >= 0)
+				{
+					return CycleDayType.TakePill;
+				}
+			}
 
 			// Tính chu kì nào chứa ngày này
 			var daysDiff = (date.ToDateTime(TimeOnly.MinValue) - referenceCycle.StartDate.ToDateTime(TimeOnly.MinValue)).Days;
@@ -397,6 +425,20 @@ namespace Service.Services
 				_ => "Unknown"
 			};
 		}
+		public async Task SendPillReminderAsync(MenstrualCycle cycle, string userEmail)
+		{
+			if (cycle.PillReminder.HasValue && cycle.PillReminder.Value == DateOnly.FromDateTime(DateTime.Today))
+			{
+				var emailHelper = new EmailHelper();
+				string subject = "Nhắc nhở uống thuốc";
+				string body = $@"
+            <p>Xin chào,</p>
+            <p>Hôm nay ({cycle.PillReminder.Value.ToString("dd/MM/yyyy")}) là ngày bạn cần uống thuốc theo chu kỳ.</p>
+            <p>Vui lòng không quên nhé! 💊</p>
+        ";
 
+				await emailHelper.SendEmailAsync(userEmail, subject, body);
+			}
+		}
 	}
 }
