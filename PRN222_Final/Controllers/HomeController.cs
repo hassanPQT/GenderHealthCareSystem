@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using PRN222_Final.Model;
 using PRN222_Final.Models;
 using System.Diagnostics;
 

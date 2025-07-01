@@ -103,7 +103,7 @@
 												<div class="col-lg-2">
 													<div class="single-demo">
 														<div class="demo-img">
-															<a href="index.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home.jpg" class="img-fluid " alt="img"></a>
+															<a href="/Home/Index" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home.jpg" class="img-fluid " alt="img"></a>
 														</div>
 														<div class="demo-info">
 															<a href="index.html" class="inner-demo-img">General Home 1</a>
@@ -223,7 +223,7 @@
 												<div class="col-lg-2">
 													<div class="single-demo">
 														<div class="demo-img">
-															<a href="pharmacy-index.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-12.jpg" class="img-fluid" alt="img"></a>
+															<a href="Services/ViewList" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-12.jpg" class="img-fluid" alt="img"></a>
 														</div>
 														<div class="demo-info">
 															<a href="index-12.html" class="inner-demo-img">Pharmacy</a>
@@ -261,21 +261,18 @@
 									<li><a href="doctor-dashboard.html">Doctor Dashboard</a></li>
 									<li><a href="appointments.html">Appointments</a></li>
 									<li><a href="available-timings.html">Available Timing</a></li>
-									<li><a href="my-patients.html">Patients List</a></li>
+									<li>
+										<a asp-controller="Users" asp-action="Index"> <span>Patients</span></a>
+									</li>
+									<li>
+										<a asp-controller="Services" asp-action="Index"> <span>Services</span></a>
+									</li>
 									<li><a href="patient-profile.html">Patients Profile</a></li>
 									<li><a href="chat-doctor.html">Chat</a></li>
 									<li><a href="invoices.html">Invoices</a></li>
 									<li><a href="doctor-profile-settings.html">Profile Settings</a></li>
 									<li><a href="reviews.html">Reviews</a></li>
 									<li><a href="doctor-register.html">Doctor Register</a></li>
-									<li class="has-submenu">
-										<a href="doctor-blog.html">Blog</a>
-										<ul class="submenu">
-											<li><a href="doctor-blog.html">Blog</a></li>
-											<li><a href="blog-details.html">Blog view</a></li>
-											<li><a href="doctor-add-blog.html">Add Blog</a></li>
-										</ul>
-									</li>
 								</ul>
 							</li>
 							<li class="has-submenu">
@@ -307,10 +304,8 @@
 									<li class="has-submenu">
 										<a href="javascript:void(0);">Booking</a>
 										<ul class="submenu inner-submenu">
-											<li><a href="booking.html">Booking</a></li>
-											<li><a href="booking-1.html">Booking 1</a></li>
-											<li><a href="booking-2.html">Booking 2</a></li>
-											<li><a href="booking-popup.html">Booking Popup</a></li>
+											<li><a href="@Url.Action("Index", "Booking")">Booking</a></li>
+											<li><a href="@Url.Action("Create", "Booking")">New Booking</a></li>
 										</ul>
 									</li>
 									<li><a href="checkout.html">Checkout</a></li>
@@ -324,7 +319,7 @@
 							<li class="has-submenu">
 								<a href="javascript:void(0);">Pharmacy <i class="fas fa-chevron-down"></i></a>
 								<ul class="submenu">
-									<li><a href="pharmacy-index.html">Pharmacy</a></li>
+									<li><a href="Services/ViewList">Pharmacy</a></li>
 									<li><a href="pharmacy-details.html">Pharmacy Details</a></li>
 									<li><a href="pharmacy-search.html">Pharmacy Search</a></li>
 									<li><a href="product-all.html">Product</a></li>
@@ -392,23 +387,18 @@
 									</li>
 								</ul>
 							</li>
-							<li class="has-submenu">
-								<a href="#">Blog <i class="fas fa-chevron-down"></i></a>
-								<ul class="submenu">
-									<li><a href="blog-list.html">Blog List</a></li>
-									<li><a href="blog-grid.html">Blog Grid</a></li>
-									<li><a href="blog-details.html">Blog Details</a></li>
-								</ul>
+							<li>
+								<a asp-controller="Blog" asp-action="GetBlog">Blog</a>
 							</li>
 							<li class="has-submenu">
 								<a href="#">Admin <i class="fas fa-chevron-down"></i></a>
 								<ul class="submenu">
-									<li><a href="admin/index.html" target="_blank">Admin</a></li>
+									<li><a href="@Url.Action("Index", "Admin")" target="_blank">Admin</a></li>
 									<li><a href="pharmacy/index.html" target="_blank">Pharmacy Admin</a></li>
 								</ul>
 							</li>
 							<li class="login-link">
-								<a href="login.html">Login / Signup</a>
+								<a href="/Account/Login">Login / Signup</a>
 							</li>
 						</ul>
 					</div>
@@ -422,9 +412,39 @@
 							</a>
 						</li>
 						<li class="contact-item"><i class="isax isax-call"></i><span>Contact :</span>+1 315 369 5943</li>
-						<li class="nav-item">
-							<a class="nav-link btn btn-primary header-login d-inline-flex align-items-center" href="login.html"><i class="isax isax-user-octagon"></i>Login / Sign up </a>
-						</li>
+						@{
+							var userEmail = Context.Request.Cookies["UserEmail"];
+							var userName = Context.Request.Cookies["UserName"];
+                            var userId = Context.Request.Cookies["UserId"];
+						}
+						@if (!string.IsNullOrEmpty(userEmail))
+						{
+							<li class="nav-item dropdown has-arrow">
+								<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
+									<span class="user-img"><img class="rounded-circle" src="~/user-assets/assets/img/doctor-profiles/doc-profile-01.jpg" width="31" alt="User"></span>
+								</a>
+								<div class="dropdown-menu">
+									<div class="user-header">
+										<div class="avatar avatar-sm">
+											<img src="~/user-assets/assets/img/doctor-profiles/doc-profile-01.jpg" alt="User Image" class="avatar-img rounded-circle">
+										</div>
+										<div class="user-text">
+											<h6>@userName</h6>
+											<p class="text-muted mb-0">User</p>
+										</div>
+									</div>
+									<a class="dropdown-item" href="/Account/Profile">My Profile</a>
+									<a class="dropdown-item" href="/Account/Settings">Settings</a>
+									<a class="dropdown-item" href="/Account/Logout">Logout</a>
+								</div>
+							</li>
+						}
+						else
+						{
+							<li class="nav-item">
+								<a class="nav-link btn btn-primary header-login d-inline-flex align-items-center" href="/Account/Login"><i class="isax isax-user-octagon"></i>Login / Sign up </a>
+							</li>
+						}
 					</ul>
 				</nav>
 			</div>
@@ -803,7 +823,7 @@
 										<a href="doctor-profile.html" class="btn btn-dark w-100" tabindex="0">View Profile</a>
 									</div>
 									<div class="col-6">
-										<a href="booking.html" class="btn btn-primary w-100" tabindex="0">Book Now</a>
+										<a href="@Url.Action("Index", "Booking")" class="btn btn-primary w-100" tabindex="0">Book Now</a>
 									</div>
 								</div>
 							</div>
@@ -839,7 +859,7 @@
 										<a href="doctor-profile.html" class="btn btn-dark w-100" tabindex="0">View Profile</a>
 									</div>
 									<div class="col-6">
-										<a href="booking.html" class="btn btn-primary w-100" tabindex="0">Book Now</a>
+										<a href="@Url.Action("Index", "Booking")" class="btn btn-primary w-100" tabindex="0">Book Now</a>
 									</div>
 								</div>
 							</div>
@@ -875,7 +895,7 @@
 										<a href="doctor-profile.html" class="btn btn-dark w-100" tabindex="0">View Profile</a>
 									</div>
 									<div class="col-6">
-										<a href="booking.html" class="btn btn-primary w-100" tabindex="0">Book Now</a>
+										<a href="@Url.Action("Index", "Booking")" class="btn btn-primary w-100" tabindex="0">Book Now</a>
 									</div>
 								</div>
 							</div>
@@ -911,7 +931,7 @@
 										<a href="doctor-profile.html" class="btn btn-dark w-100" tabindex="0">View Profile</a>
 									</div>
 									<div class="col-6">
-										<a href="booking.html" class="btn btn-primary w-100" tabindex="0">Book Now</a>
+										<a href="@Url.Action("Index", "Booking")" class="btn btn-primary w-100" tabindex="0">Book Now</a>
 									</div>
 								</div>
 							</div>
@@ -1187,13 +1207,13 @@
 										<a href="search.html">Search for Doctors</a>
 									</li>
 									<li>
-										<a href="login.html">Login</a>
+										<a href="/Account/Login">Login</a>
 									</li>
 									<li>
-										<a href="register.html">Register</a>
+										<a href="/Account/Register">Register</a>
 									</li>
 									<li>
-										<a href="booking.html">Booking</a>
+										<a href="@Url.Action("Index", "Booking")">Booking</a>
 									</li>
 									<li>
 										<a href="patient-dashboard.html">Patient Dashboard</a>
@@ -1214,7 +1234,7 @@
 										<a href="chat.html">Chat</a>
 									</li>
 									<li>
-										<a href="login.html">Login</a>
+										<a href="/Account/Login">Login</a>
 									</li>
 									<li>
 										<a href="doctor-register.html">Register</a>
