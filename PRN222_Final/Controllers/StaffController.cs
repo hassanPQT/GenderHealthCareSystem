@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using BussinessObject;
 using Repository;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace PRN222_Final.Controllers
 {
@@ -191,6 +192,62 @@ namespace PRN222_Final.Controllers
             }
             return RedirectToAction(nameof(Index));
         }
+
+        // === Xem lịch sử đặt xét nghiệm ===
+        public async Task<IActionResult> BookingHistory()
+        {
+            var bookings = await _context.TestBookings
+                .Include(tb => tb.User)
+                .Include(tb => tb.Staff)
+                .OrderByDescending(tb => tb.BookingDate)
+                .ToListAsync();
+
+            return View("BookingHistory", bookings);
+        }
+
+        // === Gửi kết quả xét nghiệm ===
+        [HttpGet]
+        public IActionResult SendTestResult(Guid id)
+        {
+            // Tìm TestResult nếu đã tồn tại với TestBookingId
+            var result = _context.TestResults
+                .FirstOrDefault(r => r.TestBookingId == id);
+
+            if (result == null)
+            {
+                result = new TestResult
+                {
+                    TestBookingId = id,
+                    TestDate = DateTime.Now
+                };
+            }
+
+            ViewBag.TestBookingId = id;
+            ViewBag.ServiceId = new SelectList(_context.Services.Where(s => s.IsActive), "ServiceId", "ServiceName", result?.ServiceId);
+
+            return View(result);
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SendTestResult(TestResult result)
+        {
+            if (ModelState.IsValid)
+            {
+                result.TestResultId = Guid.NewGuid();
+                _context.TestResults.Add(result);
+                await _context.SaveChangesAsync();
+
+                return RedirectToAction(nameof(BookingHistory));
+            }
+
+            ViewBag.TestBookingId = result.TestBookingId;
+            ViewBag.ServiceId = new SelectList(_context.Services.Where(s => s.IsActive), "ServiceId", "ServiceName", result.ServiceId);
+            return View(result);
+        }
+
+
 
         private bool UserExists(Guid id)
         {
