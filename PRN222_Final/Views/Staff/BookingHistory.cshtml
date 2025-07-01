@@ -1,0 +1,51 @@
+﻿@model IEnumerable<BussinessObject.TestBooking>
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-bottom">
+            <h4 class="mb-0 fw-bold">Lịch sử đặt xét nghiệm</h4>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped mb-0">
+                    <thead class="table-light text-center">
+                        <tr>
+                            <th>Ngày đặt</th>
+                            <th>Khách hàng</th>
+                            <th>Nhân viên phụ trách</th>
+                            <th>Trạng thái</th>
+                            <th>Ghi chú</th>
+                            <th>Tổng tiền</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-center align-middle">
+                        @foreach (var booking in Model)
+                        {
+                            <tr>
+                                <td>@booking.BookingDate.ToString("dd/MM/yyyy")</td>
+                                <td>@booking.User?.FullName</td>
+                                <td>@booking.Staff?.FullName</td>
+                                <td>
+                                    <span class="badge bg-@(booking.Status == "COMPLETED" ? "success" : "secondary")">
+                                        @booking.Status
+                                    </span>
+                                </td>
+                                <td>@booking.Note</td>
+                                <td>@booking.TotalPrice.ToString("N0") VND</td>
+                                <td>
+                                    <a asp-controller="Staff"
+                                       asp-action="SendTestResult"
+                                       asp-route-id="@booking.TestBookingId"
+                                       class="btn btn-outline-primary btn-sm">
+                                        Gửi kết quả
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
