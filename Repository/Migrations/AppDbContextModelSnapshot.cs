@@ -177,28 +177,33 @@ namespace Repository.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasDefaultValueSql("NEWID()");
 
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
+                    b.Property<int?>("CycleLength")
+                        .HasColumnType("int");
 
-                    b.Property<DateTime>("FertilityWindowEnd")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly?>("EndDate")
+                        .HasColumnType("date");
 
-                    b.Property<DateTime>("FertilityWindowStart")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly?>("FertilityWindowEnd")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("FertilityWindowStart")
+                        .HasColumnType("date");
 
                     b.Property<string>("Note")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<DateTime>("OvulationDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly?>("OvulationDate")
+                        .HasColumnType("date");
 
-                    b.Property<DateTime>("PillReminder")
-                        .HasColumnType("datetime2");
+                    b.Property<int?>("PeriodLength")
+                        .HasColumnType("int");
 
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly?>("PillReminder")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
 
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
@@ -472,7 +477,8 @@ namespace Repository.Migrations
 
                     b.Property<string>("Password")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("PhoneNumber")
                         .HasMaxLength(10)

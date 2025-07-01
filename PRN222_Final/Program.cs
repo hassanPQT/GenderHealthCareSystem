@@ -1,12 +1,13 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.EntityFrameworkCore;
+using PRN222_Final.Helpers;
 using Repository;
 using Repository.IRepositories;
 using Repository.Repositories;
 using Service.IServices;
 using Service.Services;
 using System;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.Google;
 
 namespace PRN222_Final
 {
@@ -24,12 +25,13 @@ namespace PRN222_Final
             builder.Services.AddScoped<IServiceServices, ServiceServices>();
             builder.Services.AddScoped<IUserRepositories, UserRepositories>();
             builder.Services.AddScoped<IUserServices, UserServices>();
-
-
+            builder.Services.AddScoped<IMenstrualCycleService, MenstrualCycleService>();
+			builder.Services.AddScoped<IEmailHelper, EmailHelper>();
 			builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IBlogService, BlogService>();
 			builder.Services.AddScoped<IUserRepositories, UserRepositories>();
             builder.Services.AddScoped<IBlogRespository, BlogRespository>();
+			builder.Services.AddScoped<IMenstrualCycleRespository, MenstrualCycleRespository>();
 			builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
