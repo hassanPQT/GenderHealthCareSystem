@@ -32,6 +32,12 @@ namespace PRN222_Final
             builder.Services.AddScoped<IMenstrualCycleService, MenstrualCycleService>();
 			builder.Services.AddScoped<IEmailHelper, EmailHelper>();
 			builder.Services.AddScoped<IUserService, UserService>();
+
+            builder.Services.AddScoped<IEmailService, EmailService>();
+
+
+
+            builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IBlogService, BlogService>();
 			builder.Services.AddScoped<IUserRepositories, UserRepositories>();
             builder.Services.AddScoped<IBlogRespository, BlogRespository>();
