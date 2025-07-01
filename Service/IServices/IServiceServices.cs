@@ -9,10 +9,11 @@ namespace Service.IServices
 {
     public interface IServiceServices
     {
-        List<BussinessObject.Service> GetServices();
-        BussinessObject.Service GetServiceById(Guid serviceId);
-        void AddService(BussinessObject.Service service);
-        void UpdateService(BussinessObject.Service service);
-        void DeleteService(Guid serviceId);
+        Task<List<BussinessObject.Service>> GetServicesAsync();
+        Task<BussinessObject.Service?> GetServiceByIdAsync(Guid serviceId);
+        Task AddServiceAsync(BussinessObject.Service service);
+        Task UpdateServiceAsync(BussinessObject.Service service);
+        Task DeleteServiceAsync(Guid serviceId);
+        Task<List<BussinessObject.Service>> GetServicesByIdsAsync(List<Guid> serviceIds);
     }
 }

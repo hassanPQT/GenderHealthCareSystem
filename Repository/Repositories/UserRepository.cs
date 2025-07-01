@@ -27,11 +27,12 @@ namespace Repository.Repositories
 
         public async Task<User?> GetUserByIdAsync(Guid id)
         {
+
             return await _context.Users.FindAsync(id);
         }
 
         public async Task AddUserAsync(User user)
-        {
+        { 
             await _context.Users.AddAsync(user);
             await _context.SaveChangesAsync();
         }
@@ -50,6 +51,16 @@ namespace Repository.Repositories
                 user.IsDeleted = true;
                 await _context.SaveChangesAsync();
             }
+        }
+        public async Task<User?> GetUserByEmailAsync(string email)
+        {
+            return await _context.Users
+                .FirstOrDefaultAsync(u => u.Email == email && !u.IsDeleted);
+        }
+        public async Task<User?> GetUserByPhoneAsync(string phoneNumber)
+        {
+            return await _context.Users
+                .FirstOrDefaultAsync(u => u.PhoneNumber == phoneNumber && !u.IsDeleted);
         }
     }
 }

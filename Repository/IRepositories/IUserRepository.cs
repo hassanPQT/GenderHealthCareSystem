@@ -12,5 +12,7 @@ namespace Repository.IRepositories
         Task AddUserAsync(User user);
         Task UpdateUserAsync(User user);
         Task DeleteUserAsync(Guid id);
+        Task<User?> GetUserByEmailAsync(string email);
+        Task<User?> GetUserByPhoneAsync(string phoneNumber);
     }
 }

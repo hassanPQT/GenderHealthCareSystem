@@ -22,16 +22,17 @@ namespace PRN222_Final
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IServiceRepositories, ServiceRepositories>();
             builder.Services.AddScoped<IServiceServices, ServiceServices>();
-            builder.Services.AddScoped<IUserRepositories, UserRepositories>();
-            builder.Services.AddScoped<IUserServices, UserServices>();
+            builder.Services.AddScoped<IFeedbackRepository, FeedbackRepository>();
+            builder.Services.AddScoped<IFeedbackService, FeedbackService>();
+            builder.Services.AddScoped<IBookingRepository, BookingRepository>();
+            builder.Services.AddScoped<IBookingService, BookingService>();
+            builder.Services.AddScoped<IResultRepository, ResultRepository>();
+            builder.Services.AddScoped<IResultService, ResultService>();
 
 
             builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-            
-
-            
             // Add Authentication
             builder.Services.AddAuthentication(options =>
             {
@@ -83,7 +84,7 @@ namespace PRN222_Final
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}");
+                pattern: "{controller=StaffBooking}/{action=Index}/{id?}");
 
             app.Run();
         }

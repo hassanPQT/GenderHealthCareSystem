@@ -25,10 +25,10 @@ namespace BussinessObject
         public Guid TestBookingId { get; set; }
 
         [ForeignKey("TestBookingId")]
-        public TestBooking TestBooking { get; set; }
+        public TestBooking? TestBooking { get; set; }
 
         [ForeignKey("UserId")]
-        public User User { get; set; }
+        public User? User { get; set; }
 
         public bool IsActive { get; set; }
     }

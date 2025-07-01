@@ -17,8 +17,8 @@ namespace BussinessObject
         [Required]
         public DateTime BookingDate { get; set; }
 
-        [Required, MaxLength(10)]
-        public string Status { get; set; }
+        //[Required, MaxLength(10)]
+        public string? Status { get; set; }
         [MaxLength(100)]
         public string Note { get; set; }
 
@@ -26,15 +26,15 @@ namespace BussinessObject
 
         [ForeignKey("UserId")]
         [InverseProperty("TestBookings")]
-        public User User { get; set; }
+        public User? User { get; set; }
 
         [ForeignKey("StaffId")]
         [InverseProperty("HandledTestBookings")]
-        public User Staff { get; set; }
+        public User? Staff { get; set; }
         public ICollection<TestResult> TestResults { get; set; } = new List<TestResult>();
 
-        public virtual Payment Payment { get; set; } 
+        public virtual Payment? Payment { get; set; } 
 
-        public virtual Feedback Feedback { get; set; }
+        public virtual Feedback? Feedback { get; set; }
     }
 }

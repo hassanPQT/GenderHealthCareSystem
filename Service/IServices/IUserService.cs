@@ -11,10 +11,14 @@ namespace Service.IServices
     {
         Task<List<User>> GetStaffsAsync();
         Task<List<User>> GetConsultantsAsync();
+        Task<List<User>> GetUsersAsync();
         Task<User?> GetByIdAsync(Guid id);
         Task AddStaffAsync(User user);
         Task AddConsultantAsync(User user);
+        Task AddUserAsync(User user);
         Task UpdateAsync(User user);
         Task DeleteAsync(Guid id);
+        Task<User?> GetUserByEmailAsync(string email);
+        Task<User?> GetUserByPhoneAsync(string phoneNumber);
     }
 }

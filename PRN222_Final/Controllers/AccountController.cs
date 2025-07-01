@@ -56,6 +56,7 @@ namespace PRN222_Final.Controllers
                 // Claims-based authentication
                 var claimsIdentity = new ClaimsIdentity(new[]
                 {
+                    new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
                     new Claim(ClaimTypes.Name, user.Username),
                     new Claim(ClaimTypes.Email, user.Email),
                     new Claim(ClaimTypes.Role, user.Role)
