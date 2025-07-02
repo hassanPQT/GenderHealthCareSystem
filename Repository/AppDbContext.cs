@@ -257,8 +257,6 @@ namespace Repository
                 entity.HasOne(f => f.TestBooking)
                       .WithOne(s => s.Feedback)
                        .HasForeignKey<Feedback>(e => e.TestBookingId);
-
-
             });
 
             modelBuilder.Entity<MenstrualCycle>(entity =>

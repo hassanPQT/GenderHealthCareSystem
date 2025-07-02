@@ -9,10 +9,11 @@ namespace Repository.IRepositories
 {
     public interface IServiceRepositories
     {
-        List<Service> GetServices();
-        Service GetServiceById(Guid serviceId);
-        void AddService(Service service);
-        void UpdateService(Service service);
-        void DeleteService(Guid serviceId);
+        Task<List<Service>> GetServicesAsync();
+        Task<Service?> GetServiceByIdAsync(Guid serviceId);
+        Task AddServiceAsync(Service service);
+        Task UpdateServiceAsync(Service service);
+        Task DeleteServiceAsync(Guid serviceId);
+        Task<List<Service>> GetServicesByIdsAsync(List<Guid> serviceIds);
     }
 }

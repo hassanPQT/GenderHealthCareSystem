@@ -16,7 +16,7 @@ namespace Service.Services
         {
             _userRepository = userRepositories;
         }
-
+        public Task<List<User>> GetUsersAsync() => _userRepository.GetUsersByRoleAsync("USER");
         public Task<List<User>> GetStaffsAsync() => _userRepository.GetUsersByRoleAsync("STAFF");
         public Task<List<User>> GetConsultantsAsync() => _userRepository.GetUsersByRoleAsync("CONSULTANT");
 
@@ -51,5 +51,16 @@ namespace Service.Services
 		{
 			return await _userRepository.UpdateAccount(user);
 		}
-	}
+        public Task AddUserAsync(User user)
+        {
+            user.Role = "USER";
+            return _userRepository.AddUserAsync(user);
+        }
+
+        //public Task UpdateAsync(User user) => _repo.UpdateUserAsync(user);
+        //public Task DeleteAsync(Guid id) => _repo.DeleteUserAsync(id);
+        public Task<User?> GetUserByEmailAsync(string email) => _userRepository.GetUserByEmailAsync(email);
+        public Task<User?> GetUserByAsync(Guid id) => _userRepository.GetUserByIdAsync(id);
+        public Task<User?> GetUserByPhoneAsync(string phoneNumber) => _userRepository.GetUserByPhoneAsync(phoneNumber);
+    }
 }

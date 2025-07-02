@@ -8,44 +8,31 @@ using Microsoft.EntityFrameworkCore;
 using BussinessObject;
 using Repository;
 using Service.IServices;
+using System.Security.Claims;
 
 namespace PRN222_Final.Controllers
 {
     public class UsersController : Controller
     {
-        private readonly IUserServices _userServices;
+        private readonly IUserService _userService;
 
-        public UsersController(IUserServices userServices)
+        public UsersController(IUserService userService)
         {
-            _userServices = userServices;
+            _userService = userService;
         }
 
         // GET: Users
-        public async Task<IActionResult> Index()
+        public async Task<ActionResult<IEnumerable<User>>> Index()
         {
-            return View(_userServices.GetAllUsers());
+            return View(await _userService.GetUsersAsync());
         }
-
-        //// GET: Users/Details/5
-        //public async Task<IActionResult> Details(Guid? id)
-        //{
-        //    if (id == null)
-        //    {
-        //        return NotFound();
-        //    }
-
-        //    var user = _userServices.GetUserById((Guid) id);
-        //    if (user == null)
-        //    {
-        //        return NotFound();
-        //    }
-
-        //    return View(user);
-        //}
 
         // GET: Users/Create
         public IActionResult Create()
         {
+            //var role = User.FindFirstValue(ClaimTypes.Role);
+            //if (role != "ADMIN")
+            //    return Forbid("You do not have permission to create a user.");
             return View();
         }
 
@@ -54,21 +41,20 @@ namespace PRN222_Final.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("UserId,Username,FullName,Password,Gender,Email,PhoneNumber,Address,Dob,Degree,Image,IsDeleted,Role")] User user)
+        public async Task<IActionResult> Create([Bind("Username,FullName,Password,Gender,Email,PhoneNumber,Address,Dob,Degree,Image,Role")] User user)
         {
-            //if (!ModelState.IsValid)
-            //{
-            //    var errors = ModelState.Values.SelectMany(v => v.Errors);
-            //    foreach (var error in errors)
-            //    {
-            //        Console.WriteLine(error.ErrorMessage);
-            //    }
-            //}
+            
+            var existingUser = await _userService.GetUserByEmailAsync(user.Email);
+            if (existingUser != null)
+            {
+                ModelState.AddModelError("Email", "Email already exists.");
+            }
+
             if (ModelState.IsValid)
             {
                 user.UserId = Guid.NewGuid();
                 user.IsDeleted = false;
-                _userServices.AddUser(user);
+                await _userService.AddUserAsync(user);
                 return RedirectToAction(nameof(Index));
             }
             return View(user);
@@ -77,12 +63,15 @@ namespace PRN222_Final.Controllers
         // GET: Users/Edit/5
         public async Task<IActionResult> Edit(Guid? id)
         {
+            //var role = User.FindFirstValue(ClaimTypes.Role);
+            //if (role != "ADMIN")
+            //    return Forbid("You do not have permission to edit a user.");
             if (id == null)
             {
                 return NotFound();
             }
 
-            var user = _userServices.GetUserById((Guid) id);
+            var user = await _userService.GetByIdAsync((Guid) id);
             if (user == null)
             {
                 return NotFound();
@@ -102,57 +91,60 @@ namespace PRN222_Final.Controllers
                 return NotFound();
             }
 
-            if(_userServices.GetUserByEmail(user.Email))
-            {
-                ModelState.AddModelError("Email", "Email already exists.");
-            }
-
-            if (!ModelState.IsValid)
-            {
-                var errors = ModelState.Values.SelectMany(v => v.Errors);
-                foreach (var error in errors)
-                {
-                    Console.WriteLine(error.ErrorMessage);
-                }
-            }
-
-            var existingUser = _userServices.GetUserById(user.UserId);
+            var existingUser = await _userService.GetByIdAsync(id);
             if (existingUser == null)
             {
-                return NotFound(); // Ensure the user exists
+                return NotFound();
+            }
+
+            // Nếu email bị thay đổi → kiểm tra trùng email
+            if (!string.Equals(user.Email, existingUser.Email, StringComparison.OrdinalIgnoreCase))
+            {
+                var userWithSameEmail = await _userService.GetUserByEmailAsync(user.Email);
+                if (userWithSameEmail != null)
+                {
+                    ModelState.AddModelError("Email", "Email already exists.");
+                }
             }
 
             if (ModelState.IsValid)
             {
-                try
+                existingUser.Username = user.Username;
+                existingUser.FullName = user.FullName;
+                existingUser.Gender = user.Gender;
+                existingUser.Email = user.Email;
+                existingUser.PhoneNumber = user.PhoneNumber;
+                existingUser.Address = user.Address;
+                existingUser.Dob = user.Dob;
+                existingUser.Degree = user.Degree;
+                existingUser.Image = user.Image;
+                existingUser.IsDeleted = user.IsDeleted;
+                existingUser.Role = user.Role;
+
+                // Preserve password if empty
+                if (!string.IsNullOrWhiteSpace(user.Password))
                 {
-                    _userServices.UpdateUser(user);
+                    existingUser.Password = user.Password;
                 }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!UserExists(user.UserId))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
+                await _userService.UpdateAsync(existingUser);
                 return RedirectToAction(nameof(Index));
             }
+
             return View(user);
         }
 
         // GET: Users/Delete/5
         public async Task<IActionResult> Delete(Guid? id)
         {
+            //var role = User.FindFirstValue(ClaimTypes.Role);
+            //if (role != "ADMIN")
+            //    return Forbid("You do not have permission to delete a user.");
             if (id == null)
             {
                 return NotFound();
             }
 
-            var user = _userServices.GetUserById((Guid) id);
+            var user = await _userService.GetByIdAsync((Guid)id);
             if (user == null)
             {
                 return NotFound();
@@ -166,10 +158,10 @@ namespace PRN222_Final.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(Guid id)
         {
-            var user = _userServices.GetUserById(id);
+            var user = await _userService.GetByIdAsync(id);
             if (user != null)
             {
-                _userServices.DeleteUser(id);
+                await _userService.DeleteAsync(id);
             }
 
             return RedirectToAction(nameof(Index));
@@ -177,7 +169,7 @@ namespace PRN222_Final.Controllers
 
         private bool UserExists(Guid id)
         {
-            return _userServices.GetAllUsers().Any(e => e.UserId == id);
+            return _userService.GetByIdAsync(id) != null;
         }
     }
 }

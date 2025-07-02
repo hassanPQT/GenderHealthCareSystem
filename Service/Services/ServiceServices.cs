@@ -16,29 +16,29 @@ namespace Service.Services
         {
             _serviceRepositories = serviceRepositories;
         }
-        public void AddService(BussinessObject.Service service)
+        public async Task<List<BussinessObject.Service>> GetServicesAsync()
         {
-            _serviceRepositories.AddService(service);
+            return await _serviceRepositories.GetServicesAsync();
         }
-
-        public void DeleteService(Guid serviceId)
+        public async Task<BussinessObject.Service?> GetServiceByIdAsync(Guid serviceId)
         {
-            _serviceRepositories.DeleteService(serviceId);
+            return await _serviceRepositories.GetServiceByIdAsync(serviceId);
         }
-
-        public BussinessObject.Service GetServiceById(Guid serviceId)
+        public async Task AddServiceAsync(BussinessObject.Service service)
         {
-            return _serviceRepositories.GetServiceById(serviceId);
+            await _serviceRepositories.AddServiceAsync(service);
         }
-
-        public List<BussinessObject.Service> GetServices()
+        public async Task UpdateServiceAsync(BussinessObject.Service service)
         {
-            return _serviceRepositories.GetServices();
+            await _serviceRepositories.UpdateServiceAsync(service);
         }
-
-        public void UpdateService(BussinessObject.Service service)
+        public async Task DeleteServiceAsync(Guid serviceId)
         {
-            _serviceRepositories.UpdateService(service);
+            await _serviceRepositories.DeleteServiceAsync(serviceId);
+        }
+        public async Task<List<BussinessObject.Service>> GetServicesByIdsAsync(List<Guid> serviceIds)
+        {
+            return await _serviceRepositories.GetServicesByIdsAsync(serviceIds);
         }
     }
 }

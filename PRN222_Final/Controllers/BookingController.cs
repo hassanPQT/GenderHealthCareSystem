@@ -27,10 +27,10 @@ namespace PRN222_Final.Controllers
         public ActionResult Index()
         {
             // Get all available services for the booking form
-            var services = _serviceServices.GetServices();
+            var services = _serviceServices.GetServicesAsync();
             var viewModel = new BookingViewModel
             {
-                AvailableServices = services
+                AvailableServices = services.Result
             };
             return View(viewModel);
         }
@@ -102,10 +102,10 @@ namespace PRN222_Final.Controllers
 
         public ActionResult Create()
         {
-            var services = _serviceServices.GetServices();
+            var services = _serviceServices.GetServicesAsync();
             var viewModel = new BookingViewModel
             {
-                AvailableServices = services
+                AvailableServices = services.Result
             };
             return View(viewModel);
         }
@@ -121,7 +121,7 @@ namespace PRN222_Final.Controllers
                 if (!ModelState.IsValid)
                 {
                     // Reload services for display
-                    model.AvailableServices = _serviceServices.GetServices();
+                    model.AvailableServices = _serviceServices.GetServicesAsync().Result;
                     TempData["ErrorMessage"] = "Please fill in all required fields correctly.";
                     return View("Index", model);
                 }
@@ -147,7 +147,7 @@ namespace PRN222_Final.Controllers
                 if (model.CreateTestBooking && model.AppointmentDate.HasValue)
                 {
                     // Get all services and calculate total price
-                    var allServices = _serviceServices.GetServices();
+                    var allServices = _serviceServices.GetServicesAsync().Result;
                     double totalPrice = 0;
                     
                     List<BussinessObject.Service> selectedServices = new List<BussinessObject.Service>();
@@ -218,7 +218,7 @@ namespace PRN222_Final.Controllers
                 TempData["ErrorMessage"] = $"Error creating booking: {ex.Message}";
                 
                 // Reload services if there's an error
-                model.AvailableServices = _serviceServices.GetServices();
+                model.AvailableServices = _serviceServices.GetServicesAsync().Result;
                 return View("Index", model);
             }
         }
