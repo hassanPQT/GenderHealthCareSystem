@@ -4,7 +4,7 @@
 	Layout = null;
 }
 
-<DOCTYPE! html>
+<!DOCTYPE html>
 	<html lang="en">
 	<head>
 		<meta charset="utf-8">
@@ -82,6 +82,29 @@
 				background-color: #17a2b8;
 				color: white;
 			}
+
+			.star-rating {
+				direction: rtl;
+				display: inline-flex;
+				gap: 5px;
+			}
+
+			.star-rating input[type="radio"] {
+				display: none;
+			}
+
+			.star-rating label {
+				font-size: 1.75rem;
+				color: #ccc;
+				cursor: pointer;
+				transition: color 0.2s ease-in-out;
+			}
+
+				.star-rating input[type="radio"]:checked ~ label,
+				.star-rating label:hover,
+				.star-rating label:hover ~ label {
+					color: #ffc107;
+				}
 		</style>
 
 	</head>

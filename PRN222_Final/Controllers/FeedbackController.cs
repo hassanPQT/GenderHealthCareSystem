@@ -53,8 +53,6 @@ namespace PRN222_Final.Controllers
             var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var userBookings = await _bookingService.GetBookingsByStaffIdAsync(userId);
 
-            ViewData["TestBooking"] = new SelectList(userBookings, "TestBookingId", "Note", id);
-
             return View(new Feedback
             {
                 TestBookingId = id
@@ -68,6 +66,10 @@ namespace PRN222_Final.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Title,Content,Rating,TestBookingId")] Feedback feedback)
         {
+
+            ModelState.Remove("User");
+            ModelState.Remove("TestBooking");
+
             feedback.FeedbackId = Guid.NewGuid();
             feedback.IsActive = true;
             feedback.PublishDate = DateTime.Now;
@@ -92,8 +94,6 @@ namespace PRN222_Final.Controllers
             }
 
             var bookings = await _bookingService.GetBookingsByStaffIdAsync(feedback.UserId);
-            ViewData["TestBooking"] = new SelectList(bookings, "TestBookingId", "Note", feedback.TestBookingId);
-
             return View(feedback);
         }
 
@@ -124,6 +124,9 @@ namespace PRN222_Final.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Guid id, [Bind("FeedbackId,Title,Content,Rating,TestBookingId")] Feedback feedback)
         {
+            ModelState.Remove("User");
+            ModelState.Remove("TestBooking");
+
             var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var userBookings = await _bookingService.GetBookingsByStaffIdAsync(userId);
 
