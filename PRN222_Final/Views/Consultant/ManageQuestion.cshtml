@@ -1,0 +1,206 @@
+﻿@using BussinessObject
+@model PRN222_Final.Models.AnswerQuestionDTO
+@{
+	Layout = "~/Views/Shared/Consultant_Share.cshtml";
+	var list = ViewBag.Questions as List<Question>;
+    var status = ViewBag.Status as string;
+}
+<div class="content container-fluid">
+
+	<!-- Page Header -->
+	<div class="page-header">
+		<div class="row">
+			<div class="col-sm-12">
+				<h3 class="page-title">Manage Question</h3>
+
+			</div>
+		</div>
+	</div>
+	<!-- /Page Header -->
+
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="card">
+				<div class="card-body" style="margin-left:250px">
+					<div class="table-responsive">
+						<table class="datatable table table-hover table-center mb-0">
+							<thead>
+								<tr>
+									<th>Number</th>
+									<th>Title</th>
+									<th>Content</th>
+									<th>FullName</th>
+									<th>Status</th>
+									<th>Actions</th>
+								</tr>
+							</thead>
+							<tbody>
+								@if (list != null)
+								{
+									@foreach (var item in list)
+									{
+										var count = 0;
+										<tr>
+											<td>@(count + 1)</td>
+											<td>@item.Tittle</td>
+											<td>@item.Content</td>
+											<td>@item.User.FullName</td>
+											<td>
+												@item.Status
+											</td>
+											@if(status == "OPEN")
+											{
+												<td>
+													<div class="actions">
+
+														<a data-bs-toggle="modal"
+														   href="#answer_question"
+														   class="btn btn-sm bg-success-light me-2 answer-btn"
+														   data-question-id="@item.QuestionId"
+														   data-question-tile="@item.Tittle"
+														   data-question-content="@item.Content"
+														   data-question-user="@item.UserId">
+
+															<i class="fe fe-pencil"></i> Answer
+														</a>
+														<a class="btn btn-sm bg-danger-light" data-bs-toggle="modal" href="#delete_modal">
+															<i class="fe fe-trash"></i> Delete
+														</a>
+													</div>
+												</td>
+											}
+											@if (status == "ANSWERED")
+											{
+												<td>
+													<div class="actions">
+
+														<a data-bs-toggle="modal"
+														   href="#detail_question"
+														   class="btn btn-sm bg-success-light me-2 detail-btn"
+														   data-question-title="@item.Tittle"
+														   data-question-content="@item.Content"
+														   data-question-user="@item.User.FullName"
+														   data-question-answer="@item.Answer">
+															<i class="fe fe-pencil"></i> Detail
+														</a>
+
+													</div>
+												</td>
+											}
+										</tr>
+									}
+								}
+
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+<div class="modal fade" id="answer_question" aria-hidden="true" role="dialog">
+	<div class="modal-dialog modal-dialog-centered" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Answer Question</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<form asp-action="AnswerQuestion" asp-controller="Consultant" method="post">
+					<!-- Hidden input để lưu QuestionId -->
+					<input type="hidden" asp-for="QuestionId" id="modal-question-id" name="QuestionId" />
+					<input type="hidden" asp-for="Title" id="modal-question-tile" name="Tile" />
+					<input type="hidden" asp-for="Content" id="modal-question-content" name="Content" />
+
+					<input type="hidden" asp-for="UserId" id="modal-question-user" name="UserId" />
+
+					<div class="row">
+						<div class="col-12 col-sm-6">
+
+							<div class="mb-3">
+								<label class="mb-2">Answer</label>
+								<textarea asp-for="Answer" class="form-control" rows="3"></textarea>
+							</div>
+						</div>
+					</div>
+					<button type="submit" class="btn btn-primary w-100">Save</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade" id="detail_question" aria-hidden="true" role="dialog">
+	<div class="modal-dialog modal-dialog-centered" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Detail Question</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<div class="mb-3">
+					<label for="modal-question-title" class="form-label">Title</label>
+					<input type="text" id="modal-question-title" name="Title" class="form-control" readonly />
+				</div>
+				<div class="mb-3">
+					<label for="modal-question-content" class="form-label">Content</label>
+					<input type="text" id="modal-question-content-answer" name="Content" class="form-control" readonly />
+				</div>
+				<div class="mb-3">
+					<label for="modal-question-user" class="form-label">User</label>
+					<input type="text" id="modal-question-user-answer" name="UserId" class="form-control" readonly />
+				</div>
+				<div class="mb-3">
+					<label for="modal-question-answer" class="form-label">Answer</label>
+					<textarea class="form-control" rows="3" id="modal-question-answer" readonly></textarea>
+				</div>
+				<button type="button" class="btn btn-primary w-100" data-bs-dismiss="modal">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+		// Lắng nghe click trên tất cả nút Answer
+		document.querySelectorAll('.answer-btn').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var qid = this.getAttribute('data-question-id');
+				var qtitle = this.getAttribute('data-question-title');
+				var qcontent = this.getAttribute('data-question-content');
+				var quser = this.getAttribute('data-question-user');
+				var qanswer = this.getAttribute('data-question-answer');
+				document.getElementById('modal-question-id').value = qid;
+				document.getElementById('modal-question-title').value = qtitle;
+				document.getElementById('modal-question-content').value = qcontent;
+				document.getElementById('modal-question-user').value = quser;
+				document.getElementById('modal-question-answer').value = qanswer; // Gán giá trị cho trường Answer
+				// Kiểm tra xem ID đã được gán đúng chưa
+
+				console.log('Question ID:', qid); // Kiểm tra xem ID đã được lấy đúng chưa
+				console.log('Question Title:', qtitle); // Kiểm tra xem tiêu đề đã được lấy đúng chưa
+				console.log('Question Content:', qcontent); // Kiểm tra xem nội dung đã được lấy đúng chưa
+				console.log('Question User:', quser); // Kiểm tra xem người dùng đã được lấy đúng chưa
+				console.log('Question Answer:', qanswer); // Kiểm tra xem câu trả lời đã được lấy đúng chưa
+
+			});
+		});
+		document.querySelectorAll('.detail-btn').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var qtitle = this.getAttribute('data-question-title');
+				var qcontent = this.getAttribute('data-question-content');
+				var quser = this.getAttribute('data-question-user');
+				var qanswer = this.getAttribute('data-question-answer');
+				document.getElementById('modal-question-title').value = qtitle || "";
+				document.getElementById('modal-question-content-answer').value = qcontent || "";
+				document.getElementById('modal-question-user-answer').value = quser || "";
+				document.getElementById('modal-question-answer').value = qanswer || "";
+				console.log('Question Title:', qtitle); // Kiểm tra xem tiêu đề đã được lấy đúng chưa
+				console.log('Question Content:', qcontent); // Kiểm tra xem nội dung đã được lấy đúng chưa
+				console.log('Question User:', quser); // Kiểm tra xem người dùng đã được lấy đúng chưa
+				console.log('Question Answer:', qanswer); // Kiểm tra xem câu trả lời đã được lấy đúng chưa
+			});
+		});
+	});
+</script>

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BussinessObject;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,6 +19,10 @@ namespace Service.IServices
         Task AddUserAsync(User user);
         Task UpdateAsync(User user);
         Task DeleteAsync(Guid id);
+		Task<User?> GetUserByEmail(string email);
+
+        Task<User?> FindAccountById(Guid userId);
+		Task<User?> UpdateAccount(User user);
         Task<User?> GetUserByEmailAsync(string email);
         Task<User?> GetUserByPhoneAsync(string phoneNumber);
     }

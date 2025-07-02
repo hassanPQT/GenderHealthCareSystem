@@ -9,10 +9,10 @@ using System.Threading.Tasks;
 
 namespace Service.Services
 {
-    public class BookingService : IBookingService
+    public class StaffBookingService : IStaffBookingService
     {
-        private readonly IBookingRepository _bookingRepository;
-        public BookingService(IBookingRepository bookingRepository)
+        private readonly IStaffBookingRepository _bookingRepository;
+        public StaffBookingService(IStaffBookingRepository bookingRepository)
         {
             _bookingRepository = bookingRepository;
         }
@@ -39,6 +39,14 @@ namespace Service.Services
         public async Task<List<TestBooking>> GetBookingsByStaffIdAsync(Guid staffId)
         {
             return await _bookingRepository.GetBookingsByStaffIdAsync(staffId);
+        }
+        public async Task<TestBooking> GetTestBookingWithDetailsAsync(Guid testBookingId)
+        {
+            return await _bookingRepository.GetBookingWithDetailsAsync(testBookingId);
+        }
+        public async Task<bool> HasCommentBookingAsync(Guid bookingId)
+        {
+            return await _bookingRepository.HasCommentBooking(bookingId);
         }
     }
 }

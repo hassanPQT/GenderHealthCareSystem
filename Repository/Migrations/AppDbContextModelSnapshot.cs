@@ -75,6 +75,9 @@ namespace Repository.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime>("PublistDate")
                         .HasColumnType("datetime2");
 
@@ -174,28 +177,33 @@ namespace Repository.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasDefaultValueSql("NEWID()");
 
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
+                    b.Property<int?>("CycleLength")
+                        .HasColumnType("int");
 
-                    b.Property<DateTime>("FertilityWindowEnd")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly?>("EndDate")
+                        .HasColumnType("date");
 
-                    b.Property<DateTime>("FertilityWindowStart")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly?>("FertilityWindowEnd")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("FertilityWindowStart")
+                        .HasColumnType("date");
 
                     b.Property<string>("Note")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<DateTime>("OvulationDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly?>("OvulationDate")
+                        .HasColumnType("date");
 
-                    b.Property<DateTime>("PillReminder")
-                        .HasColumnType("datetime2");
+                    b.Property<int?>("PeriodLength")
+                        .HasColumnType("int");
 
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly?>("PillReminder")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
 
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
@@ -255,9 +263,7 @@ namespace Repository.Migrations
                         .HasDefaultValueSql("NEWID()");
 
                     b.Property<string>("Answer")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("AnswerDate")
                         .HasColumnType("datetime2");
@@ -267,14 +273,14 @@ namespace Repository.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("PublishDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Tittle")
                         .IsRequired()
@@ -352,6 +358,54 @@ namespace Repository.Migrations
                             IsActive = true,
                             Price = 45.0,
                             ServiceName = "Syphilis Test"
+                        },
+                        new
+                        {
+                            ServiceId = new Guid("e4e2e3e2-9c9c-4a8a-9c9e-1a9e8b7c6d5f"),
+                            Description = "Test to detect high-risk types of Human Papillomavirus (HPV).",
+                            IsActive = true,
+                            Price = 60.0,
+                            ServiceName = "HPV Test"
+                        },
+                        new
+                        {
+                            ServiceId = new Guid("f6b7d1a3-1234-4f8b-a2cd-3b7d11a8f0b1"),
+                            Description = "Blood test to check for Hepatitis B infection.",
+                            IsActive = true,
+                            Price = 55.0,
+                            ServiceName = "Hepatitis B Test"
+                        },
+                        new
+                        {
+                            ServiceId = new Guid("a3b8e2f9-41c6-4fae-87e4-81c2b3d9bfb2"),
+                            Description = "Blood test to detect Hepatitis C virus antibodies.",
+                            IsActive = true,
+                            Price = 60.0,
+                            ServiceName = "Hepatitis C Test"
+                        },
+                        new
+                        {
+                            ServiceId = new Guid("db99b2e7-49ad-4b3a-8f23-b4562d1fe913"),
+                            Description = "Urine or swab test to diagnose Trichomoniasis infection.",
+                            IsActive = true,
+                            Price = 35.0,
+                            ServiceName = "Trichomoniasis Test"
+                        },
+                        new
+                        {
+                            ServiceId = new Guid("d17aa716-1f30-4d7b-9b70-cb33a109c45d"),
+                            Description = "Blood or lesion test to detect HSV-1 and HSV-2 infections.",
+                            IsActive = true,
+                            Price = 50.0,
+                            ServiceName = "Herpes Test"
+                        },
+                        new
+                        {
+                            ServiceId = new Guid("cc667c94-e94f-4fc3-b34e-d66b4f8205c9"),
+                            Description = "Full panel testing for common STIs including HIV, Chlamydia, Gonorrhea, and Syphilis.",
+                            IsActive = true,
+                            Price = 150.0,
+                            ServiceName = "Comprehensive STI Panel"
                         });
                 });
 
@@ -381,7 +435,7 @@ namespace Repository.Migrations
                     b.Property<double>("TotalPrice")
                         .HasColumnType("float");
 
-                    b.Property<Guid>("UserId")
+                    b.Property<Guid?>("UserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("TestBookingId");
@@ -447,7 +501,6 @@ namespace Repository.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Degree")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("Dob")
@@ -465,7 +518,6 @@ namespace Repository.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Image")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsDeleted")
@@ -473,7 +525,8 @@ namespace Repository.Migrations
 
                     b.Property<string>("Password")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("PhoneNumber")
                         .HasMaxLength(10)
@@ -622,7 +675,6 @@ namespace Repository.Migrations
                         .WithMany("TestBookings")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired()
                         .HasConstraintName("FK_TestBooking_User");
 
                     b.Navigation("Staff");

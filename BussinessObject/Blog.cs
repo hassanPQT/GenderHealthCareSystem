@@ -25,5 +25,6 @@ namespace BussinessObject
 
         [ForeignKey("UserId")]
         public User User { get; set; }
+        public bool IsActive { get; set; }
     }
 }

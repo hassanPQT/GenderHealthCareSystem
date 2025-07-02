@@ -1,551 +1,798 @@
-﻿@model BookingModels
+﻿@model PRN222_Final.Models.StaffBookingModels
 
 @{
 	Layout = null;
 }
-<DOCTYPE! html>
-	<html lang="en">
-	<head>
+<!DOCTYPE html>
+<html lang="en">
 
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<meta name="description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
-		<meta name="keywords" content="practo clone, doccure, doctor appointment, Practo clone html template, doctor booking template">
-		<meta name="author" content="Practo Clone HTML Template - Doctor Booking Template">
-		<meta property="og:url" content="https://doccure.dreamstechnologies.com/html/">
-		<meta property="og:type" content="website">
-		<meta property="og:title" content="Doctors Appointment HTML Website Templates | Doccure">
-		<meta property="og:description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
-		<meta property="og:image" content="~/user-assets/assets/img/preview-banner.jpg">
-		<meta name="twitter:card" content="summary_large_image">
-		<meta property="twitter:domain" content="https://doccure.dreamstechnologies.com/html/">
-		<meta property="twitter:url" content="https://doccure.dreamstechnologies.com/html/">
-		<meta name="twitter:title" content="Doctors Appointment HTML Website Templates | Doccure">
-		<meta name="twitter:description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
-		<meta name="twitter:image" content="~/user-assets/assets/img/preview-banner.jpg">
-		<title>Create Test Booking</title>
+<head>
 
-		<!-- Favicon -->
-		<link rel="shortcut icon" href="~/user-assets/assets/img/favicon.png" type="image/x-icon">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description"
+		  content="Book medical test appointments online. Schedule laboratory tests and health screenings with ease.">
+	<meta name="keywords"
+		  content="medical tests, laboratory, health screening, appointment booking, medical services">
+	<meta name="author" content="Medical Test Booking System">
+	<meta property="og:url" content="">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Medical Test Booking System">
+	<meta property="og:description"
+		  content="Book medical test appointments online. Schedule laboratory tests and health screenings with ease.">
+	<meta property="og:image" content="">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="twitter:domain" content="">
+	<meta property="twitter:url" content="">
+	<meta name="twitter:title" content="Medical Test Booking System">
+	<meta name="twitter:description"
+		  content="Book medical test appointments online. Schedule laboratory tests and health screenings with ease.">
+	<meta name="twitter:image" content="">
+	<title>Book Test Appointment</title>
 
-		<!-- Apple Touch Icon -->
-		<link rel="apple-touch-icon" sizes="180x180" href="~/user-assets/assets/img/apple-touch-icon.png">
+	<!-- Favicon -->
+	<link rel="shortcut icon" href="~/user-assets/assets/img/favicon.png" type="image/x-icon">
 
-		<!-- Theme Settings Js -->
-		<script src="~/user-assets/assets/js/theme-script.js" type="0fc4cc339f5e69497dcfdbbe-text/javascript"></script>
+	<!-- Apple Touch Icon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="~/user-assets/assets/img/apple-touch-icon.png">
 
-		<!-- Bootstrap CSS -->
-		<link rel="stylesheet" href="~/user-assets/assets/css/bootstrap.min.css">
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/bootstrap.min.css">
 
-		<!-- Fontawesome CSS -->
-		<link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/fontawesome.min.css">
-		<link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/all.min.css">
+	<!-- Fontawesome CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/fontawesome.min.css">
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/all.min.css">
 
-		<!-- Feathericon CSS -->
-		<link rel="stylesheet" href="~/user-assets/assets/css/feather.css">
+	<!-- Iconsax CSS-->
+	<link rel="stylesheet" href="~/user-assets/assets/css/iconsax.css">
 
-		<!-- Iconsax CSS-->
-		<link rel="stylesheet" href="~/user-assets/assets/css/iconsax.css">
+	<!-- Feathericon CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/feather.css">
 
-		<!-- Owl carousel CSS -->
-		<link rel="stylesheet" href="~/user-assets/assets/css/owl.carousel.min.css">
+	<!-- Datetimepicker CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/bootstrap-datetimepicker.min.css">
 
-		<!-- select CSS -->
-		<link rel="stylesheet" href="~/user-assets/assets/plugins/select2/css/select2.min.css">
+	<!-- select CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/select2/css/select2.min.css">
 
-		<!-- Animation CSS -->
-		<link rel="stylesheet" href="~/user-assets/assets/css/aos.css">
+	<!-- Main CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/custom.css">
 
-		<!-- Main CSS -->
-		<link rel="stylesheet" href="~/user-assets/assets/css/custom.css">
+</head>
 
-	</head>
-	<body>
-		<div class="main-wrapper">
-			<!-- Header -->
-			<div class="header">
-				<div class="container">
-					<nav class="navbar navbar-expand-lg header-nav">
-						<div class="navbar-header">
-							<a id="mobile_btn" href="javascript:void(0);">
-								<span class="bar-icon">
-									<span></span>
-									<span></span>
-									<span></span>
-								</span>
-							</a>
-							<a href="index.html" class="navbar-brand logo">
-								<img src="~/user-assets/assets/img/logo.svg" class="img-fluid" alt="Logo">
-							</a>
-						</div>
-						<div class="main-menu-wrapper">
-							<div class="menu-header">
-								<a href="index.html" class="menu-logo">
-									<img src="~/user-assets/assets/img/logo.png" class="img-fluid" alt="Logo">
-								</a>
-								<a id="menu_close" class="menu-close" href="javascript:void(0);">
-									<i class="fas fa-times"></i>
+<body>
+	<!-- Main Wrapper -->
+	<div class="main-wrapper">
+		<!-- Header -->
+		<header class="header header-custom header-fixed inner-header relative">
+			<div class="container">
+				<nav class="navbar navbar-expand-lg header-nav">
+					<div class="navbar-header">
+						<a id="mobile_btn" href="javascript:void(0);">
+							<span class="bar-icon">
+								<span></span>
+								<span></span>
+								<span></span>
+							</span>
+						</a>
+						<a href="index.html" class="navbar-brand logo">
+							<img src="~/user-assets/assets/img/logo.svg" class="img-fluid" alt="Logo">
+						</a>
+					</div>
+				</nav>
+			</div>
+		</header>
+		<!-- /Header -->
+
+		<div class="doctor-content">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-10 mx-auto">
+						<div class="booking-wizard">
+							<!-- Add My Bookings link -->
+							<div class="mb-3 text-end">
+								<a href="@Url.Action("Index", "StaffBooking")" class="btn btn-outline-primary btn-sm">
+									<i class="fa fa-list"></i> My Test Bookings
 								</a>
 							</div>
-							<ul class="main-nav">
-								<li class="has-submenu megamenu active">
-									<a href="javascript:void(0);">Home <i class="fas fa-chevron-down"></i></a>
-									<ul class="submenu mega-submenu">
-										<li>
-											<div class="megamenu-wrapper">
+
+							<ul class="form-wizard-steps d-sm-flex align-items-center justify-content-center" id="progressbar2">
+								<li class="progress-active">
+									<div class="profile-step">
+										<span class="multi-steps">1</span>
+										<div class="step-section">
+											<h6>Select Services</h6>
+										</div>
+									</div>
+								</li>
+								<li>
+									<div class="profile-step">
+										<span class="multi-steps">2</span>
+										<div class="step-section">
+											<h6>Date & Time</h6>
+										</div>
+									</div>
+								</li>
+								<li>
+									<div class="profile-step">
+										<span class="multi-steps">3</span>
+										<div class="step-section">
+											<h6>Additional Info</h6>
+										</div>
+									</div>
+								</li>
+								<li>
+									<div class="profile-step">
+										<span class="multi-steps">4</span>
+										<div class="step-section">
+											<h6>Confirmation</h6>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+
+						<form asp-action="Create" method="post" class="booking-widget multistep-form mb-5">
+							<!-- Step 1: Service Selection -->
+							<fieldset id="first">
+								<div class="card booking-card mb-0">
+									<div class="card-header">
+										<div class="booking-header pb-0">
+											<div class="card mb-0">
+												<div class="card-body">
+													<div class="d-flex align-items-center flex-wrap rpw-gap-2 flex-wrap row-gap-2">
+														<span class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0">
+															<i class="fa fa-flask fa-3x text-primary"></i>
+														</span>
+														<div>
+															<h4 class="mb-1">Laboratory Services</h4>
+															<p class="text-indigo mb-3 fw-medium">Healthcare Testing Center</p>
+															<p class="mb-0"><i class="isax isax-location me-2"></i>Professional Medical Testing Services</p>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="card-body booking-body">
+										<div class="card mb-0">
+											<div class="card-body pb-1">
+												<div class="d-flex justify-content-between align-items-center mb-3">
+													<h6 class="mb-0">Available Services</h6>
+													<div class="service-summary text-end">
+														<small class="text-muted d-block" id="selected-services-count">0 services selected</small>
+														<small class="fw-medium text-primary" id="selected-services-total">$0.00</small>
+													</div>
+												</div>
 												<div class="row">
-													<div class="col-lg-2">
-														<div class="single-demo">
-															<div class="demo-img">
-																<a href="/Home/Index" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home.jpg" class="img-fluid " alt="img"></a>
+													@if (Model?.AvailableServices != null && Model.AvailableServices.Any())
+													{
+														@foreach (var service in Model.AvailableServices.Where(s => s.IsActive))
+														{
+															<div class="col-lg-4 col-md-6 mb-3">
+																<div class="service-item border rounded p-3">
+																	<input class="form-check-input ms-0 mt-0" name="SelectedServices[]"
+																		   type="checkbox" id="service_@service.ServiceId" value="@service.ServiceId">
+																	<label class="form-check-label ms-2 w-100" for="service_@service.ServiceId">
+																		<span class="service-title d-block mb-1 fw-medium">@service.ServiceName</span>
+																		<span class="fs-14 d-block text-primary">$@service.Price.ToString("F2")</span>
+																		@if (!string.IsNullOrEmpty(service.Description))
+																		{
+																			<small class="text-muted d-block mt-1">@service.Description</small>
+																		}
+																	</label>
+																</div>
 															</div>
-															<div class="demo-info">
-																<a href="index.html" class="inner-demo-img">General Home 1</a>
-															</div>
+														}
+													}
+													else
+													{
+														<div class="col-12">
+															<p class="text-muted">No services available at the moment.</p>
+														</div>
+													}
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="card-footer">
+										<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+											<a href="javascript:void(0);" class="btn btn-md btn-dark inline-flex align-items-center rounded-pill">
+												<i class="isax isax-arrow-left-2 me-1"></i>
+												Back
+											</a>
+											<a href="javascript:void(0);" class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill">
+												Select Date & Time
+												<i class="isax isax-arrow-right-3 ms-1"></i>
+											</a>
+										</div>
+									</div>
+								</div>
+							</fieldset>
+
+							<!-- Step 2: Date & Time Selection -->
+							<fieldset>
+								<div class="card booking-card mb-0">
+									<div class="card-header">
+										<div class="booking-header pb-0">
+											<div class="card mb-0">
+												<div class="card-body">
+													<div class="d-flex align-items-center flex-wrap rpw-gap-2 mb-4 flex-wrap row-gap-2">
+														<span class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0">
+															<i class="fa fa-flask fa-3x text-primary"></i>
+														</span>
+														<div>
+															<h4 class="mb-1">Laboratory Services</h4>
+															<p class="text-indigo mb-3 fw-medium">Healthcare Testing Center</p>
+															<p class="mb-0"><i class="isax isax-location me-2"></i>Professional Medical Testing Services</p>
 														</div>
 													</div>
-													<div class="col-lg-2">
-														<div class="single-demo ">
-															<div class="demo-img">
-																<a href="index-4.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-01.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-4.html" class="inner-demo-img">General Home 2</a>
-															</div>
-														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo">
-															<div class="demo-img">
-																<a href="index-2.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-02.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-2.html" class="inner-demo-img">General Home 3</a>
+													<h6 class="mb-2">Selected Services</h6>
+													<div class="row gx-2 gy-3">
+														<div class="col-lg-6">
+															<div>
+																<h6 class="fs-14 fw-medium mb-1">Services</h6>
+																<p class="mb-0 booking-info-services text-muted">None selected</p>
 															</div>
 														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo active">
-															<div class="demo-img">
-																<a href="index-3.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-03.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-3.html" class="inner-demo-img">General Home 4</a>
-															</div>
-														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo">
-															<div class="demo-img">
-																<a href="index-5.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-04.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-5.html" class="inner-demo-img">Cardiology</a>
-															</div>
-														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo">
-															<div class="demo-img">
-																<a href="index-6.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-05.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-6.html" class="inner-demo-img">Eyecare</a>
-															</div>
-														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo ">
-															<div class="demo-img">
-																<a href="index-7.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-06.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-7.html" class="inner-demo-img">Veterinary</a>
-															</div>
-														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo">
-															<div class="demo-img">
-																<a href="index-8.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-07.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-8.html" class="inner-demo-img">Pediatric</a>
-															</div>
-														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo">
-															<div class="demo-img">
-																<a href="index-9.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-08.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-9.html" class="inner-demo-img">Fertility</a>
-															</div>
-														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo">
-															<div class="demo-img">
-																<a href="index-10.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-09.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-10.html" class="inner-demo-img">ENT</a>
-															</div>
-														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo">
-															<div class="demo-img">
-																<a href="index-11.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-10.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-11.html" class="inner-demo-img">Cosmetics</a>
-															</div>
-														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo">
-															<div class="demo-img">
-																<a href="index-12.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-11.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-12.html" class="inner-demo-img">Lab Test</a>
-															</div>
-														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo">
-															<div class="demo-img">
-																<a href="pharmacy-index.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-12.jpg" class="img-fluid" alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-12.html" class="inner-demo-img">Pharmacy</a>
-															</div>
-														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo">
-															<div class="demo-img">
-																<a href="index-13.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-13.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-13.html" class="inner-demo-img">Home Care</a>
-															</div>
-														</div>
-													</div>
-													<div class="col-lg-2">
-														<div class="single-demo">
-															<div class="demo-img">
-																<a href="index-14.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-14.jpg" class="img-fluid " alt="img"></a>
-															</div>
-															<div class="demo-info">
-																<a href="index-14.html" class="inner-demo-img">Dentists</a>
+														<div class="col-lg-6">
+															<div>
+																<h6 class="fs-14 fw-medium mb-1">Total Cost</h6>
+																<p class="mb-0 service-cost">$0.00</p>
 															</div>
 														</div>
 													</div>
 												</div>
 											</div>
-										</li>
-									</ul>
-								</li>
-								<li class="has-submenu">
-									<a href="javascript:void(0);">Doctors <i class="fas fa-chevron-down"></i></a>
-									<ul class="submenu">
-										<li><a href="doctor-dashboard.html">Doctor Dashboard</a></li>
-										<li><a href="appointments.html">Appointments</a></li>
-										<li><a href="available-timings.html">Available Timing</a></li>
-										<li>
-											<a asp-controller="Users" asp-action="Index"> <span>Patients</span></a>
-										</li>
-										<li>
-											<a asp-controller="Services" asp-action="Index"> <span>Services</span></a>
-										</li>
-										<li><a href="patient-profile.html">Patients Profile</a></li>
-										<li><a href="chat-doctor.html">Chat</a></li>
-										<li><a href="invoices.html">Invoices</a></li>
-										<li><a href="doctor-profile-settings.html">Profile Settings</a></li>
-										<li><a href="reviews.html">Reviews</a></li>
-										<li><a href="doctor-register.html">Doctor Register</a></li>
-										<li class="has-submenu">
-											<a href="doctor-blog.html">Blog</a>
-											<ul class="submenu">
-												<li><a href="doctor-blog.html">Blog</a></li>
-												<li><a href="blog-details.html">Blog view</a></li>
-												<li><a href="doctor-add-blog.html">Add Blog</a></li>
-											</ul>
-										</li>
-									</ul>
-								</li>
-								<li class="has-submenu">
-									<a href="javascript:void(0);">Patients <i class="fas fa-chevron-down"></i></a>
-									<ul class="submenu">
-										<li><a href="patient-dashboard.html">Patient Dashboard</a></li>
-										<li class="has-submenu">
-											<a href="javascript:void(0);">Doctors</a>
-											<ul class="submenu inner-submenu">
-												<li><a href="map-grid.html">Map Grid</a></li>
-												<li><a href="map-list.html">Map List</a></li>
-												<li><a href="map-list-availability.html">Map with Availability</a></li>
-											</ul>
-										</li>
-										<li class="has-submenu">
-											<a href="javascript:void(0);">Search Doctor</a>
-											<ul class="submenu inner-submenu">
-												<li><a href="search.html">Search Doctor 1</a></li>
-												<li><a href="search-2.html">Search Doctor 2</a></li>
-											</ul>
-										</li>
-										<li class="has-submenu">
-											<a href="javascript:void(0);">Doctor Profile</a>
-											<ul class="submenu inner-submenu">
-												<li><a href="doctor-profile.html">Doctor Profile 1</a></li>
-												<li><a href="doctor-profile-2.html">Doctor Profile 2</a></li>
-											</ul>
-										</li>
-										<li class="has-submenu">
-											<a href="javascript:void(0);">Booking</a>
-											<ul class="submenu inner-submenu">
-												<li><a href="booking.html">Booking</a></li>
-												<li><a href="booking-1.html">Booking 1</a></li>
-												<li><a href="booking-2.html">Booking 2</a></li>
-												<li><a href="booking-popup.html">Booking Popup</a></li>
-											</ul>
-										</li>
-										<li><a href="checkout.html">Checkout</a></li>
-										<li><a href="booking-success.html">Booking Success</a></li>
-										<li><a href="favourites.html">Favourites</a></li>
-										<li><a href="chat.html">Chat</a></li>
-										<li><a href="profile-settings.html">Profile Settings</a></li>
-										<li><a href="change-password.html">Change Password</a></li>
-									</ul>
-								</li>
-								<li class="has-submenu">
-									<a href="javascript:void(0);">Pharmacy <i class="fas fa-chevron-down"></i></a>
-									<ul class="submenu">
-										<li><a href="pharmacy-index.html">Pharmacy</a></li>
-										<li><a href="pharmacy-details.html">Pharmacy Details</a></li>
-										<li><a href="pharmacy-search.html">Pharmacy Search</a></li>
-										<li><a href="product-all.html">Product</a></li>
-										<li><a href="product-description.html">Product Description</a></li>
-										<li><a href="cart.html">Cart</a></li>
-										<li><a href="product-checkout.html">Product Checkout</a></li>
-										<li><a href="payment-success.html">Payment Success</a></li>
-										<li><a href="pharmacy-register.html">Pharmacy Register</a></li>
-									</ul>
-								</li>
-								<li class="has-submenu">
-									<a href="javascript:void(0);">Pages <i class="fas fa-chevron-down"></i></a>
-									<ul class="submenu">
-										<li><a href="about-us.html">About Us</a></li>
-										<li><a href="contact-us.html">Contact Us</a></li>
-										<li class="has-submenu">
-											<a href="javascript:void(0);">Other Pages</a>
-											<ul class="submenu inner-submenu">
-												<li><a href="blank-page.html">Starter Page</a></li>
-												<li><a href="pricing.html">Pricing Plan</a></li>
-												<li><a href="faq.html">FAQ</a></li>
-												<li><a href="maintenance.html">Maintenance</a></li>
-												<li><a href="coming-soon.html">Coming Soon</a></li>
-												<li><a href="terms-condition.html">Terms & Condition</a></li>
-												<li><a href="privacy-policy.html">Privacy Policy</a></li>
-												<li><a href="components.html">Components</a></li>
-											</ul>
-										</li>
-										<li class="has-submenu">
-											<a href="javascript:void(0);">Authentication</a>
-											<ul class="submenu inner-submenu">
-												<li><a href="login-email.html">Login Email</a></li>
-												<li><a href="login-phone.html">Login Phone</a></li>
-												<li><a href="doctor-signup.html">Doctor Signup</a></li>
-												<li><a href="patient-signup.html">Patient Signup</a></li>
-												<li><a href="forgot-password.html">Forgot Password 1</a></li>
-												<li><a href="forgot-password2.html">Forgot Password 2</a></li>
-												<li><a href="login-email-otp.html">Email OTP</a></li>
-												<li><a href="login-phone-otp.html">Phone OTP</a></li>
-											</ul>
-										</li>
-										<li class="has-submenu">
-											<a href="javascript:void(0);">Error Pages</a>
-											<ul class="submenu inner-submenu">
-												<li><a href="error-404.html">404 Error</a></li>
-												<li><a href="error-500.html">500 Error</a></li>
-											</ul>
-										</li>
-										<li><a href="hospitals.html">Hospitals</a></li>
-										<li><a href="speciality.html">Speciality</a></li>
-										<li><a href="clinic.html">Clinic</a></li>
-										<li class="has-submenu">
-											<a href="javascript:void(0);">Call</a>
-											<ul class="submenu inner-submenu">
-												<li><a href="voice-call.html">Voice Call</a></li>
-												<li><a href="video-call.html">Video Call</a></li>
-											</ul>
-										</li>
-										<li class="has-submenu">
-											<a href="javascript:void(0);">Invoices</a>
-											<ul class="submenu inner-submenu">
-												<li><a href="invoices.html">Invoices</a></li>
-												<li><a href="invoice-view.html">Invoice View</a></li>
-											</ul>
-										</li>
-									</ul>
-								</li>
-								<li class="has-submenu">
-									<a href="#">Blog <i class="fas fa-chevron-down"></i></a>
-									<ul class="submenu">
-										<li><a href="blog-list.html">Blog List</a></li>
-										<li><a href="blog-grid.html">Blog Grid</a></li>
-										<li><a href="blog-details.html">Blog Details</a></li>
-									</ul>
-								</li>
-								<li class="has-submenu">
-									<a href="#">Admin <i class="fas fa-chevron-down"></i></a>
-									<ul class="submenu">
-										<li><a href="admin/index.html" target="_blank">Admin</a></li>
-										<li><a href="pharmacy/index.html" target="_blank">Pharmacy Admin</a></li>
-									</ul>
-								</li>
-								<li class="login-link">
-									<a href="/Account/Login">Login / Signup</a>
-								</li>
-							</ul>
-						</div>
-						<ul class="nav header-navbar-rht">
-							<li class="header-theme me-1">
-								<a href="javascript:void(0);" id="dark-mode-toggle" class="theme-toggle">
-									<i class="isax isax-sun-1"></i>
-								</a>
-								<a href="javascript:void(0);" id="light-mode-toggle" class="theme-toggle activate">
-									<i class="isax isax-moon"></i>
-								</a>
-							</li>
-							<li class="contact-item"><i class="isax isax-call"></i><span>Contact :</span>+1 315 369 5943</li>
-							@{
-								var userEmail = Context.Request.Cookies["UserEmail"];
-								var userName = Context.Request.Cookies["UserName"];
-							}
-							@if (!string.IsNullOrEmpty(userEmail))
-							{
-								<li class="nav-item dropdown has-arrow">
-									<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
-										<span class="user-img"><img class="rounded-circle" src="~/user-assets/assets/img/doctor-profiles/doc-profile-01.jpg" width="31" alt="User"></span>
-									</a>
-									<div class="dropdown-menu">
-										<div class="user-header">
-											<div class="avatar avatar-sm">
-												<img src="~/user-assets/assets/img/doctor-profiles/doc-profile-01.jpg" alt="User Image" class="avatar-img rounded-circle">
-											</div>
-											<div class="user-text">
-												<h6>@userName</h6>
-												<p class="text-muted mb-0">User</p>
-											</div>
 										</div>
-										<a class="dropdown-item" href="/Account/Profile">My Profile</a>
-										<a class="dropdown-item" href="/Account/Settings">Settings</a>
-										<a class="dropdown-item" href="/Account/Logout">Logout</a>
 									</div>
-								</li>
-							}
-							else
-							{
-								<li class="nav-item">
-									<a class="nav-link btn btn-primary header-login d-inline-flex align-items-center" href="/Account/Login"><i class="isax isax-user-octagon"></i>Login / Sign up </a>
-								</li>
-							}
-						</ul>
-					</nav>
-				</div>
-			</div>
-			<!-- /Header -->
-			<div class="page-wrapper" style="margin-top: 120px;">
-				<div class="container mt-5">
-					<div class="row justify-content-center">
-						<div class="col-md-8 col-lg-6">
-							<div class="card shadow-lg border-0 rounded-4">
-								<div class="card-header bg-primary text-white text-center rounded-top">
-									<h4 class="mb-0">Create Test Booking</h4>
-								</div>
-								<div class="card-body">
-									<form asp-action="Create" method="post">
-										<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-										<!-- Phone Number -->
-										<div class="form-group mb-3">
-											<label asp-for="PhoneNumber" class="form-label">Phone Number</label>
-											<input asp-for="PhoneNumber" class="form-control" placeholder="e.g. 0123456789" />
-											<span asp-validation-for="PhoneNumber" class="text-danger"></span>
-										</div>
-
-										<!-- Note Field -->
-										<div class="form-group mb-3">
-											<label asp-for="Note" class="form-label">Note</label>
-											<input asp-for="Note" class="form-control" placeholder="e.g. Need early morning slot" />
-											<span asp-validation-for="Note" class="text-danger"></span>
-										</div>
-
-										<!-- Select Service Field -->
-										<div class="form-group mb-3">
-											<label class="form-label">Select Services</label>
-											<div>
-												@foreach (var service in ViewBag.Services)
-												{
-													<div class="form-check">
-														<input class="form-check-input"
-															   type="checkbox"
-															   name="SelectedServices"
-															   value="@service.ServiceId"
-															   id="service_@service.ServiceId"
-															   @(Model.SelectedServices.Contains(service.ServiceId) ? "checked" : "") />
-														<label class="form-check-label" for="service_@service.ServiceId">
-															@service.ServiceName
-														</label>
+									<div class="card-body booking-body">
+										<div class="card mb-0">
+											<div class="card-body pb-1">
+												<div class="row">
+													<div class="col-lg-5">
+														<div class="card">
+															<div class="card-body p-2 pt-3">
+																<div class="mb-3">
+																	<label class="form-label">Select Date</label>
+																	<input type="date" class="form-control" id="appointmentDate" min="@DateTime.Today.ToString("yyyy-MM-dd")">
+																</div>
+															</div>
+														</div>
 													</div>
-												}
+													<div class="card mb-3">
+														<div class="card-body p-2 pt-3">
+															<div class="mb-3">
+																<label for="phoneNumber" class="form-label">Phone Number</label>
+																<input type="tel" class="form-control" id="phoneNumber" name="phoneNumber" placeholder="e.g. 0123-456-789" pattern="[0-9]{10,15}" required>
+															</div>
+														</div>
+													</div>
+													<div class="col-lg-7">
+														<div class="card booking-wizard-slots">
+															<div class="card-body">
+																<h6 class="mb-3">Preferred Time (Optional)</h6>
+																<p class="text-muted">Select your preferred time for the test. If not specified, we'll schedule it for the morning.</p>
+																<div class="book-title">
+																	<h6 class="fs-14 mb-2">Morning</h6>
+																</div>
+																<div class="token-slot mt-2 mb-2">
+																	<div class="form-check-inline visits me-0">
+																		<label class="visit-btns">
+																			<input type="radio" name="selectedTimeSlot" value="09:00">
+																			<span class="visit-rsn">09:00</span>
+																		</label>
+																	</div>
+																	<div class="form-check-inline visits me-0">
+																		<label class="visit-btns">
+																			<input type="radio" name="selectedTimeSlot" value="09:30">
+																			<span class="visit-rsn">09:30</span>
+																		</label>
+																	</div>
+																	<div class="form-check-inline visits me-0">
+																		<label class="visit-btns">
+																			<input type="radio" name="selectedTimeSlot" value="10:00">
+																			<span class="visit-rsn">10:00</span>
+																		</label>
+																	</div>
+																	<div class="form-check-inline visits me-0">
+																		<label class="visit-btns">
+																			<input type="radio" name="selectedTimeSlot" value="10:30">
+																			<span class="visit-rsn">10:30</span>
+																		</label>
+																	</div>
+																	<div class="form-check-inline visits me-0">
+																		<label class="visit-btns">
+																			<input type="radio" name="selectedTimeSlot" value="11:00">
+																			<span class="visit-rsn">11:00</span>
+																		</label>
+																	</div>
+																	<div class="form-check-inline visits me-0">
+																		<label class="visit-btns">
+																			<input type="radio" name="selectedTimeSlot" value="11:30">
+																			<span class="visit-rsn">11:30</span>
+																		</label>
+																	</div>
+																</div>
+																<div class="book-title">
+																	<h6 class="fs-14 mb-2">Afternoon</h6>
+																</div>
+																<div class="token-slot mt-2 mb-2">
+																	<div class="form-check-inline visits me-0">
+																		<label class="visit-btns">
+																			<input type="radio" name="selectedTimeSlot" value="14:00">
+																			<span class="visit-rsn">14:00</span>
+																		</label>
+																	</div>
+																	<div class="form-check-inline visits me-0">
+																		<label class="visit-btns">
+																			<input type="radio" name="selectedTimeSlot" value="14:30">
+																			<span class="visit-rsn">14:30</span>
+																		</label>
+																	</div>
+																	<div class="form-check-inline visits me-0">
+																		<label class="visit-btns">
+																			<input type="radio" name="selectedTimeSlot" value="15:00">
+																			<span class="visit-rsn">15:00</span>
+																		</label>
+																	</div>
+																	<div class="form-check-inline visits me-0">
+																		<label class="visit-btns">
+																			<input type="radio" name="selectedTimeSlot" value="15:30">
+																			<span class="visit-rsn">15:30</span>
+																		</label>
+																	</div>
+																	<div class="form-check-inline visits me-0">
+																		<label class="visit-btns">
+																			<input type="radio" name="selectedTimeSlot" value="16:00">
+																			<span class="visit-rsn">16:00</span>
+																		</label>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
 											</div>
-											<span asp-validation-for="SelectedServices" class="text-danger"></span>
 										</div>
-
-										<!-- Submit Button -->
-										<div class="form-group text-center mt-4">
-											<button type="submit" class="btn btn-success px-4">Create Booking</button>
-											<a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+									</div>
+									<div class="card-footer">
+										<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+											<a href="javascript:void(0);" class="btn btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
+												<i class="isax isax-arrow-left-2 me-1"></i>
+												Back
+											</a>
+											<a href="javascript:void(0);" class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill">
+												Add Additional Information
+												<i class="isax isax-arrow-right-3 ms-1"></i>
+											</a>
 										</div>
-									</form>
+									</div>
 								</div>
-							</div>
+							</fieldset>
+
+							<!-- Step 3: Additional Information -->
+							<fieldset>
+								<div class="card booking-card mb-0">
+									<div class="card-header">
+										<div class="booking-header pb-0">
+											<div class="card mb-0">
+												<div class="card-body">
+													<div class="d-flex align-items-center flex-wrap rpw-gap-2 mb-4 flex-wrap row-gap-2">
+														<span class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0">
+															<i class="fa fa-flask fa-3x text-primary"></i>
+														</span>
+														<div>
+															<h4 class="mb-1">Laboratory Services</h4>
+															<p class="text-indigo mb-3 fw-medium">Healthcare Testing Center</p>
+															<p class="mb-0"><i class="isax isax-location me-2"></i>Professional Medical Testing Services</p>
+														</div>
+													</div>
+													<h6 class="mb-2">Booking Summary</h6>
+													<div class="row gx-2 gy-3">
+														<div class="col-lg-6">
+															<div>
+																<h6 class="fs-14 fw-medium mb-1">Services</h6>
+																<p class="mb-0 booking-info-services text-muted">None selected</p>
+															</div>
+														</div>
+														<div class="col-lg-6">
+															<div>
+																<h6 class="fs-14 fw-medium mb-1">Date & Time</h6>
+																<p class="mb-0 booking-info-datetime">
+																	@if (Model?.AppointmentDate != null)
+																	{
+																		@Model.FormattedDateTime
+																	}
+																	else
+																	{
+																		<span class="text-muted">Not selected</span>
+																	}
+																</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="card-body booking-body">
+										<div class="card mb-0">
+											<div class="card-body pb-1">
+												<div class="row">
+													<div class="col-lg-12">
+														<div class="mb-3">
+															<label class="form-label">Additional Notes (Optional)</label>
+															<textarea asp-for="Note" class="form-control" rows="2" placeholder="Any specific instructions or preferences (e.g., preferred time for sample collection)"></textarea>
+															<small class="form-text text-muted">Optional: Add specific notes for your test booking</small>
+														</div>
+													</div>
+
+													<!-- Hidden inputs -->
+													<input asp-for="CreateTestBooking" type="hidden" value="true" />
+													<input asp-for="AppointmentDate" type="hidden" id="appointmentDateHidden" />
+													<input type="hidden" id="selectedTimeSlotHidden" name="SelectedTimeSlot" value="" />
+
+													<!-- Hidden fields to preserve service data -->
+													@if (Model?.AvailableServices != null)
+													{
+														@for (int i = 0; i < Model.AvailableServices.Count; i++)
+														{
+															<input asp-for="AvailableServices[i].ServiceId" type="hidden" />
+															<input asp-for="AvailableServices[i].ServiceName" type="hidden" />
+															<input asp-for="AvailableServices[i].Price" type="hidden" />
+															<input asp-for="AvailableServices[i].IsActive" type="hidden" />
+														}
+													}
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="card-footer">
+										<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+											<a href="javascript:void(0);" class="btn btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
+												<i class="isax isax-arrow-left-2 me-1"></i>
+												Back
+											</a>
+											<button type="submit" class="btn btn-md btn-primary-gradient inline-flex align-items-center rounded-pill" id="confirmBookingBtn">
+												Confirm Booking
+												<i class="isax isax-arrow-right-3 ms-1"></i>
+											</button>
+										</div>
+									</div>
+								</div>
+							</fieldset>
+
+							<!-- Step 4: Confirmation -->
+							<fieldset>
+								<div class="card booking-card">
+									<div class="card-body booking-body pb-1">
+										<div class="row">
+											<div class="col-lg-8 d-flex">
+												<div class="flex-fill">
+													<div class="card">
+														<div class="card-header">
+															<h5 class="d-flex align-items-center flex-wrap rpw-gap-2">
+																<i class="isax isax-tick-circle5 text-success me-2"></i>
+																Booking Confirmed
+															</h5>
+														</div>
+														<div class="card-header d-flex align-items-center flex-wrap rpw-gap-2">
+															<span class="avatar avatar-lg avatar-rounded me-2 flex-shrink-0">
+																<i class="fa fa-check-circle fa-2x text-success"></i>
+															</span>
+															<p class="mb-0">Your Test Booking has been confirmed. Please be on time for your scheduled test.</p>
+														</div>
+														<div class="card-body pb-1">
+															<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between mb-3">
+																<h6>Booking Information</h6>
+																<a href="@Url.Action("MyTestBookings", "Booking")" class="btn btn-light rounded-pill">
+																	<i class="isax isax-calendar me-1"></i>View My Bookings
+																</a>
+															</div>
+															<div class="row">
+																<div class="col-md-6">
+																	<div class="mb-3">
+																		<label class="form-label">Services</label>
+																		<div class="form-plain-text booking-info-services">No services selected</div>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="mb-3">
+																		<label class="form-label">Date & Time</label>
+																		<div class="form-plain-text booking-info-datetime">
+																			@if (Model?.AppointmentDate != null)
+																			{
+																				@Model.FormattedDateTime
+																			}
+																			else
+																			{
+																				<span class="text-muted">Not selected</span>
+																			}
+																		</div>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="mb-3">
+																		<label class="form-label">Appointment Type</label>
+																		<div class="form-plain-text">Test Booking</div>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="mb-3">
+																		<label class="form-label">Total Cost</label>
+																		<div class="form-plain-text service-cost">$0.00</div>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="card">
+														<div class="card-body d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+															<div>
+																<h6 class="mb-1">Need Our Assistance?</h6>
+																<p class="mb-0">Call us if you face any issues with your booking or need to make changes.</p>
+															</div>
+															<a href="javascript:void(0);" class="btn btn-light rounded-pill">
+																<i class="isax isax-call5 me-1"></i>Call Us
+															</a>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="col-lg-4 d-flex">
+												<div class="card flex-fill">
+													<div class="card-body d-flex flex-column justify-content-between">
+														<div class="text-center">
+															@if (TempData["BookingNumber"] != null)
+															{
+																<h6 class="fs-14 mb-2">Booking Number</h6>
+																<span class="booking-id-badge mb-3">@TempData["BookingNumber"]</span>
+															}
+															<div class="text-center my-3">
+																<i class="fa fa-qrcode fa-4x text-muted"></i>
+															</div>
+															<p>QR Code for booking details will be generated</p>
+															@if (TempData["TestBookingId"] != null)
+															{
+																<div class="alert alert-success mt-3">
+																	<i class="fa fa-check-circle me-2"></i>
+																	<strong>Test Booking Created Successfully!</strong><br />
+																	<small>Test Booking ID: @TempData["TestBookingId"]</small>
+																</div>
+															}
+														</div>
+														<div>
+															<a href="javascript:void(0);" class="btn w-100 mb-3 btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
+																Add To Calendar
+															</a>
+															<a href="@Url.Action("Index", "Booking")" class="btn w-100 btn-md btn-primary-gradient inline-flex align-items-center rounded-pill">
+																Start New Booking
+															</a>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div>
+									<a href="@Url.Action("MyTestBookings", "Booking")" class="">
+										<i class="isax isax-arrow-left-2 me-1"></i>
+										Back to My Bookings
+									</a>
+								</div>
+							</fieldset>
+						</form>
+						<div class="text-center">
+							<p class="mb-0">Copyright © 2025. All Rights Reserved</p>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-		<script data-cfasync="false" src="../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
-		<script src="~/user-assets/assets/js/jquery-3.7.1.min.js"></script>
+		<!-- Cursor -->
+		<div class="mouse-cursor cursor-outer"></div>
+		<div class="mouse-cursor cursor-inner"></div>
+		<!-- /Cursor -->
+	</div>
+	<!-- /Main Wrapper -->
+	<!-- jQuery -->
+	<script src="~/user-assets/assets/js/jquery-3.7.1.min.js"></script>
+	<!-- Bootstrap Bundle JS -->
+	<script src="~/user-assets/assets/js/bootstrap.bundle.min.js"></script>
+	<!-- Feather Icon JS -->
+	<script src="~/user-assets/assets/js/feather.min.js"></script>
+	<!-- Datetimepicker JS -->
+	<script src="~/user-assets/assets/js/moment.min.js"></script>
+	<script src="~/user-assets/assets/js/bootstrap-datetimepicker.min.js"></script>
+	<!-- select JS -->
+	<script src="~/user-assets/assets/plugins/select2/js/select2.min.js"></script>
+	<!-- Custom JS -->
+	<script src="~/user-assets/assets/js/script.js"></script>
 
-		<!-- Bootstrap Core JS -->
-		<script src="~/user-assets/assets/js/bootstrap.bundle.min.js"></script>
+	<!-- Booking Form JS -->
+	<script>
+		$(document).ready(function() {
+			// Initialize booking info on page load
+			updateBookingInfo();
 
-		<!-- Owl Carousel JS -->
-		<script src="~/user-assets/assets/js/owl.carousel.min.js"></script>
+			// Handle service selection and price calculation
+					$('input[name="SelectedServices[]"]').change(function() {
+			updateBookingInfo();
+		});
 
-		<!-- Slick JS -->
-		<script src="~/user-assets/assets/js/slick.js"></script>
+			// Handle time slot selection (optional)
+			$('input[name="selectedTimeSlot"]').change(function() {
+				const selectedTime = $(this).val();
+				updateHiddenDateTime();
+				updateBookingInfo();
+			});
 
-		<!-- Datepicker JS -->
-		<script src="~/user-assets/assets/js/moment.min.js"></script>
-		<script src="~/user-assets/assets/js/bootstrap-datetimepicker.min.js"></script>
+			// Handle date selection
+			$('#appointmentDate').change(function() {
+				const selectedDate = $(this).val();
+				updateHiddenDateTime();
+				updateBookingInfo();
+			});
 
-		<!-- select JS -->
-		<script src="~/user-assets/assets/plugins/select2/js/select2.min.js"></script>
+			// Handle form submission
+			$('#confirmBookingBtn').click(function(e) {
+				e.preventDefault();
 
-		<!-- Back toTop JS -->
-		<script src="~/user-assets/assets/js/backToTop.js"></script>
+				// Update hidden datetime before validation
+				updateHiddenDateTime();
 
-		<!-- Animation JS -->
-		<script src="~/user-assets/assets/js/aos.js"></script>
+				// Validate form before submission
+				const selectedServices = $('input[name="SelectedServices[]"]:checked').length;
+				const appointmentDate = $('#appointmentDate').val();
+				const appointmentDateTime = $('#appointmentDateHidden').val();
 
-		<!-- Custom JS -->
-		<script src="~/user-assets/assets/js/script.js"></script>
-	</body>
+				if (selectedServices === 0) {
+					alert('Please select at least one service.');
+					return;
+				}
+
+				if (!appointmentDate) {
+					alert('Please select an appointment date.');
+					return;
+				}
+
+				// Submit the form
+				$('form').submit();
+			});
+
+			function updateHiddenDateTime() {
+				const appointmentDate = $('#appointmentDate').val();
+				const selectedTimeSlot = $('input[name="selectedTimeSlot"]:checked').val();
+
+				if (appointmentDate) {
+					let dateTimeValue = appointmentDate;
+
+					// If a time slot is selected, combine date and time
+					if (selectedTimeSlot) {
+						// Combine date and time in ISO format (YYYY-MM-DDTHH:mm)
+						dateTimeValue = `${appointmentDate}T${selectedTimeSlot}:00`;
+						$('#selectedTimeSlotHidden').val(selectedTimeSlot);
+					} else {
+						// If no time selected, default to 09:00 AM
+						dateTimeValue = `${appointmentDate}T09:00:00`;
+						$('#selectedTimeSlotHidden').val('09:00');
+					}
+
+					$('#appointmentDateHidden').val(dateTimeValue);
+				} else {
+					$('#appointmentDateHidden').val('');
+					$('#selectedTimeSlotHidden').val('');
+				}
+			}
+
+			function updateBookingInfo() {
+				// Get selected services
+				const selectedServices = [];
+				let totalServiceCost = 0;
+				$('input[name="SelectedServices[]"]:checked').each(function() {
+					const serviceId = $(this).val();
+					const serviceName = $(this).closest('.service-item').find('.service-title').text();
+					const servicePriceText = $(this).closest('.service-item').find('.fs-14').text();
+					const servicePrice = parseFloat(servicePriceText.replace('$', '')) || 0;
+
+					selectedServices.push(serviceName);
+					totalServiceCost += servicePrice;
+				});
+
+				// Update service summary indicators
+				const serviceCount = selectedServices.length;
+				$('#selected-services-count').text(serviceCount + ' service' + (serviceCount !== 1 ? 's' : '') + ' selected');
+				$('#selected-services-total').text('$' + totalServiceCost.toFixed(2));
+
+				// Get selected date
+				const appointmentDate = $('#appointmentDate').val();
+				const selectedTimeSlot = $('input[name="selectedTimeSlot"]:checked').val();
+
+				let dateTimeText = 'Not selected';
+				if (appointmentDate) {
+					const date = new Date(appointmentDate);
+					const dateStr = date.toLocaleDateString('en-US', {
+						day: '2-digit',
+						month: 'short',
+						year: 'numeric'
+					});
+					if (selectedTimeSlot) {
+						dateTimeText = `${selectedTimeSlot}, ${dateStr}`;
+					} else {
+						dateTimeText = `${dateStr} (Time will be arranged)`;
+					}
+				}
+
+				// Update all booking info sections
+				updateAllBookingInfoSections(selectedServices, dateTimeText, totalServiceCost);
+			}
+
+			function updateAllBookingInfoSections(services, dateTime, totalServiceCost) {
+				// Update service information in all booking info sections
+				$('.booking-info-services').each(function() {
+					if (services.length > 0) {
+						$(this).html(services.join(', '));
+					} else {
+						$(this).html('<span class="text-muted">No services selected</span>');
+					}
+				});
+
+				// Update date/time in all booking info sections
+				$('.booking-info-datetime').html(dateTime);
+
+				// Update pricing information
+				$('.service-cost').text('$' + totalServiceCost.toFixed(2));
+			}
+
+			// Handle multi-step form navigation
+			$('.next_btns').click(function(e) {
+				e.preventDefault();
+				const currentFieldset = $(this).closest('fieldset');
+				const nextFieldset = currentFieldset.next('fieldset');
+
+				if (nextFieldset.length > 0) {
+					currentFieldset.hide();
+					nextFieldset.show();
+
+					// Update progress bar
+					const currentStep = currentFieldset.index() + 1;
+					updateProgressBar(currentStep + 1);
+
+					// Update booking info when moving to next step
+					updateBookingInfo();
+				}
+			});
+
+			$('.prev_btns').click(function(e) {
+				e.preventDefault();
+				const currentFieldset = $(this).closest('fieldset');
+				const prevFieldset = currentFieldset.prev('fieldset');
+
+				if (prevFieldset.length > 0) {
+					currentFieldset.hide();
+					prevFieldset.show();
+
+					// Update progress bar
+					const currentStep = currentFieldset.index() + 1;
+					updateProgressBar(currentStep - 1);
+				}
+			});
+
+			function updateProgressBar(step) {
+				$('#progressbar2 li').removeClass('progress-active');
+				$('#progressbar2 li:lt(' + step + ')').addClass('progress-active');
+			}
+
+			// Initialize - show first step only
+			$('fieldset').hide();
+			$('fieldset:first').show();
+
+			// Initialize booking info and hidden datetime
+			updateHiddenDateTime();
+			updateBookingInfo();
+		});
+	</script>
+</body>
 </html>
-

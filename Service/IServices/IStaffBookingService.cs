@@ -5,15 +5,17 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Repository.IRepositories
+namespace Service.IServices
 {
-    public interface IBookingRepository
+    public interface IStaffBookingService
     {
         Task<List<TestBooking>> GetBookingsAsync();
         Task<TestBooking?> GetBookingByIdAsync(Guid bookingId);
-        Task AddBookingAsync(TestBooking testBooking);
+        Task AddBookingAsync(TestBooking booking);
         Task UpdateBookingAsync(TestBooking updatedBooking);
         Task DeleteBookingAsync(Guid bookingId);
         Task<List<TestBooking>> GetBookingsByStaffIdAsync(Guid staffId);
+        Task<TestBooking> GetTestBookingWithDetailsAsync(Guid testBookingId);
+        Task<bool> HasCommentBookingAsync(Guid bookingId);
     }
 }

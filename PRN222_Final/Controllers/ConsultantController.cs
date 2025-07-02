@@ -2,17 +2,26 @@
 using Microsoft.EntityFrameworkCore;
 using BussinessObject;
 using Repository;
+using PRN222_Final.Models;
+using Service.IServices;
+using System.Security.Claims;
 
 namespace PRN222_Final.Controllers
 {
     public class ConsultantController : Controller
     {
         private readonly AppDbContext _context;
+		private readonly IQuestionService _questionService;
+		private readonly IUserService _userService;
 
-        public ConsultantController(AppDbContext context)
+		// Constructor injection
+
+		public ConsultantController(AppDbContext context, IQuestionService questionService, IUserService userService)
         {
             _context = context;
-        }
+            _questionService = questionService;
+			_userService = userService;
+		}
 
         // === LIST CONSULTANTS ===
         public async Task<IActionResult> Index(string? search)
@@ -139,5 +148,35 @@ namespace PRN222_Final.Controllers
             }
             return RedirectToAction(nameof(Index));
         }
-    }
+        public  IActionResult IndexQuestion()
+        {
+            return View();
+        }
+
+		[HttpGet]
+		public async Task<IActionResult> GetAllQuestions(string status)
+		{
+			var questions = await _questionService.GetQuestionsByStatusAsync(status);
+			ViewBag.Questions = questions;
+			ViewBag.Status = status;
+			return View("ManageQuestion");
+		}
+
+		[HttpPost]
+		public async Task<IActionResult> AnswerQuestion(AnswerQuestionDTO request)
+		{
+			var email = User.FindFirst(ClaimTypes.Email)?.Value;
+			var consultant = await _userService.GetUserByEmail(email);
+			var question = await _questionService.GetQuestionByIdAsync(request.QuestionId);
+			if (question != null)
+			{
+				question.ConsultantId = consultant.UserId;
+				question.Status = Question.Statuss.ANSWERED.ToString();
+				question.Answer = request.Answer;
+				question.AnswerDate = DateTime.Now;
+				await _questionService.UpdateAsync(question);
+			}
+			return RedirectToAction("GetAllQuestions", new { status = "Open" });
+		}
+	}
 }

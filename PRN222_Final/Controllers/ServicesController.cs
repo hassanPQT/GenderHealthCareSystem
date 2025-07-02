@@ -26,6 +26,13 @@ namespace PRN222_Final.Controllers
             return View( await _serviceServices.GetServicesAsync());
         }
 
+        // GET: Services/ViewList - Public view for services
+        public async Task<IActionResult> ViewList()
+        {
+            var services = _serviceServices.GetServicesAsync().Result.Where(s => s.IsActive).ToList();
+            return View(services);
+        }
+
         // GET: Services/Details/5
         public async Task<IActionResult> Details(Guid? id)
         {

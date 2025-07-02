@@ -9,10 +9,10 @@ using System.Threading.Tasks;
 
 namespace Repository.Repositories
 {
-    public class BookingRepository : IBookingRepository
+    public class StaffBookingRepository : IStaffBookingRepository
     {
         private readonly AppDbContext _context;
-        public BookingRepository(AppDbContext context)
+        public StaffBookingRepository(AppDbContext context)
         {
             _context = context;
         }
@@ -48,7 +48,7 @@ namespace Repository.Repositories
             existingBooking.StaffId = updatedBooking.StaffId;
             existingBooking.BookingDate = updatedBooking.BookingDate;
             existingBooking.Status = updatedBooking.Status;
-            existingBooking.Note = updatedBooking.Note;
+            existingBooking.Note = updatedBooking.Note ?? string.Empty;
             existingBooking.TotalPrice = updatedBooking.TotalPrice;
 
             // If you want to update TestResults as well through navigation property
@@ -79,6 +79,25 @@ namespace Repository.Repositories
             return await _context.TestBookings
                 .Where(b => b.StaffId == staffId)
                 .ToListAsync();
+        }
+
+        public async Task<TestBooking> GetBookingWithDetailsAsync(Guid id)
+        {
+            return await _context.TestBookings
+                .Include(tb => tb.User)
+                .Include(tb => tb.Staff)
+                .Include(tb => tb.Payment)
+                .Include(tb => tb.TestResults)
+                    .ThenInclude(tr => tr.Service)
+                .FirstOrDefaultAsync(tb => tb.TestBookingId == id);
+        }
+
+        public async Task<bool> HasCommentBooking(Guid bookingId)
+        {
+            var booking = await _context.TestBookings
+                .Include(tb => tb.Feedback)
+                .FirstOrDefaultAsync(tb => tb.TestBookingId == bookingId);
+            return booking?.Feedback != null;
         }
     }
 }

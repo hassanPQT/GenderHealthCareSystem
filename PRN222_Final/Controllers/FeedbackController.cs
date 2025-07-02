@@ -15,9 +15,9 @@ namespace PRN222_Final.Controllers
     public class FeedbackController : Controller
     {
         private readonly IFeedbackService _feedbackService;
-        private readonly IBookingService _bookingService;
+        private readonly IStaffBookingService _bookingService;
         private readonly IUserService _userService;
-        public FeedbackController(IFeedbackService feedbackService, IBookingService bookingService, IUserService userService)
+        public FeedbackController(IFeedbackService feedbackService, IStaffBookingService bookingService, IUserService userService)
         {
             _feedbackService = feedbackService;
             _bookingService = bookingService;
@@ -48,14 +48,17 @@ namespace PRN222_Final.Controllers
         }
 
         // GET: Feedback/Create
-        public async Task<IActionResult> Create()
+        public async Task<IActionResult> Create(Guid id)
         {
             var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var userBookings = await _bookingService.GetBookingsByStaffIdAsync(userId);
 
-            ViewData["TestBooking"] = new SelectList(userBookings, "TestBookingId", "Note");
+            ViewData["TestBooking"] = new SelectList(userBookings, "TestBookingId", "Note", id);
 
-            return View();
+            return View(new Feedback
+            {
+                TestBookingId = id
+            });
         }
 
         // POST: Feedback/Create
