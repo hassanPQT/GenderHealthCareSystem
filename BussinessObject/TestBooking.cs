@@ -12,7 +12,7 @@ namespace BussinessObject
     {
         [Key]
         public Guid TestBookingId { get; set; }
-        public Guid UserId { get; set; }
+        public Guid? UserId { get; set; }
         public Guid? StaffId { get; set; }
         [Required]
         public DateTime BookingDate { get; set; }
@@ -33,7 +33,7 @@ namespace BussinessObject
         public User Staff { get; set; }
         public ICollection<TestResult> TestResults { get; set; } = new List<TestResult>();
 
-        public virtual Payment Payment { get; set; } 
+        public virtual Payment Payment { get; set; }
 
         public virtual Feedback Feedback { get; set; }
     }

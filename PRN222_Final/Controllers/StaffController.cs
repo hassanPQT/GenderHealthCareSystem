@@ -7,16 +7,21 @@ using Microsoft.EntityFrameworkCore;
 using BussinessObject;
 using Repository;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Service.IServices;
+
 
 namespace PRN222_Final.Controllers
 {
     public class StaffController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly IEmailService _emailService;
 
-        public StaffController(AppDbContext context)
+
+        public StaffController(AppDbContext context, IEmailService emailService)
         {
             _context = context;
+            _emailService = emailService;
         }
 
         // === LIST USERS ===
@@ -193,59 +198,139 @@ namespace PRN222_Final.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // === Xem lịch sử đặt xét nghiệm ===
-        public async Task<IActionResult> BookingHistory()
+
+
+        public class BookingHistoryGroupViewModel
         {
-            var bookings = await _context.TestBookings
+            public string UserName { get; set; }
+            public DateTime BookingDate { get; set; }
+            public List<TestBooking> Bookings { get; set; }
+        }
+
+
+
+
+        // === Xem lịch sử đặt xét nghiệm ===
+        public async Task<IActionResult> BookingHistory(string searchName, string searchDate)
+        {
+            var groupedData = await _context.TestBookings
                 .Include(tb => tb.User)
                 .Include(tb => tb.Staff)
+                .Include(tb => tb.TestResults)
+                    .ThenInclude(tr => tr.Service)
                 .OrderByDescending(tb => tb.BookingDate)
                 .ToListAsync();
 
-            return View("BookingHistory", bookings);
+            if (!string.IsNullOrEmpty(searchName))
+            {
+                groupedData = groupedData
+                    .Where(tb => tb.User.FullName.Contains(searchName, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            if (DateTime.TryParse(searchDate, out DateTime parsedDate))
+            {
+                groupedData = groupedData
+                    .Where(tb => tb.BookingDate.Date == parsedDate.Date)
+                    .ToList();
+            }
+
+            var grouped = groupedData
+                .GroupBy(tb => new { tb.UserId, tb.BookingDate.Date })
+                .Select(g => new BookingHistoryGroupViewModel
+                {
+                    UserName = g.First().User.FullName,
+                    BookingDate = g.Key.Date,
+                    Bookings = g.ToList()
+                })
+                .ToList();
+
+            ViewBag.SearchName = searchName;
+            ViewBag.SearchDate = searchDate;
+
+            return View(grouped);
         }
+
+
 
         // === Gửi kết quả xét nghiệm ===
         [HttpGet]
         public IActionResult SendTestResult(Guid id)
         {
-            // Tìm TestResult nếu đã tồn tại với TestBookingId
-            var result = _context.TestResults
-                .FirstOrDefault(r => r.TestBookingId == id);
+            var results = _context.TestResults
+     .Include(r => r.Service) // <--- thêm dòng này
+     .Where(r => r.TestBookingId == id)
+     .ToList();
 
-            if (result == null)
+
+
+            if (!results.Any())
             {
-                result = new TestResult
+                // Nếu chưa có kết quả nào, bạn có thể thêm mẫu mặc định nếu cần
+                results.Add(new TestResult
                 {
                     TestBookingId = id,
                     TestDate = DateTime.Now
-                };
+                });
             }
 
             ViewBag.TestBookingId = id;
-            ViewBag.ServiceId = new SelectList(_context.Services.Where(s => s.IsActive), "ServiceId", "ServiceName", result?.ServiceId);
 
-            return View(result);
+            return View(results);
         }
+
 
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SendTestResult(TestResult result)
+        public async Task<IActionResult> SendTestResultEmail(Guid testBookingId)
         {
-            if (ModelState.IsValid)
-            {
-                result.TestResultId = Guid.NewGuid();
-                _context.TestResults.Add(result);
-                await _context.SaveChangesAsync();
+            var results = await _context.TestResults
+                .Where(r => r.TestBookingId == testBookingId)
+                .Include(r => r.Service)
+                .ToListAsync();
 
+            if (!results.Any())
+            {
+                ModelState.AddModelError("", "Không tìm thấy kết quả xét nghiệm để gửi.");
                 return RedirectToAction(nameof(BookingHistory));
             }
 
-            ViewBag.TestBookingId = result.TestBookingId;
-            ViewBag.ServiceId = new SelectList(_context.Services.Where(s => s.IsActive), "ServiceId", "ServiceName", result.ServiceId);
-            return View(result);
+            var booking = await _context.TestBookings
+                .Include(tb => tb.User)
+                .FirstOrDefaultAsync(tb => tb.TestBookingId == testBookingId);
+
+            if (booking == null || booking.User == null)
+            {
+                ModelState.AddModelError("", "Không tìm thấy thông tin khách hàng.");
+                return RedirectToAction(nameof(BookingHistory));
+            }
+
+            // Chuẩn bị nội dung email
+            var toEmail = booking.User.Email;
+            var subject = "Your Medical Test Results";
+
+            var bodyBuilder = new System.Text.StringBuilder();
+            bodyBuilder.Append($"<h3>Dear {booking.User.FullName},</h3>");
+            bodyBuilder.Append("<p>Your test results are ready:</p>");
+            foreach (var result in results)
+            {
+                bodyBuilder.Append("<hr>");
+                bodyBuilder.Append($"<p><strong>Test Name:</strong> {result.TestName}</p>");
+                bodyBuilder.Append($"<p><strong>Service:</strong> {result.Service?.ServiceName}</p>");
+                bodyBuilder.Append($"<p><strong>Details:</strong> {result.ResultDetail}</p>");
+                bodyBuilder.Append($"<p><strong>Result Date:</strong> {result.ResultDate:dd/MM/yyyy}</p>");
+            }
+            bodyBuilder.Append("<p>Thank you for using our service.</p>");
+
+            await _emailService.SendEmailAsync(toEmail, subject, bodyBuilder.ToString());
+
+            TempData["Success"] = "Test result email has been sent.";
+            return RedirectToAction(nameof(BookingHistory));
         }
+
+
+
 
 
 
