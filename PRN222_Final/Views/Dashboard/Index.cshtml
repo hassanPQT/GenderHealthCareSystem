@@ -1,0 +1,136 @@
+﻿@using static PRN222_Final.Controllers.DashboardController
+@model DashboardDataViewModel
+
+@{
+    Layout = "_AdminLayout";
+    var labels = Model.TestCounts.Select(x => x.ServiceName).ToList();
+    var testCounts = Model.TestCounts.Select(x => x.TestCount).ToList();
+    var avgRatings = Model.RatingStats.Select(x => x.AverageRating).ToList();
+    var ageLabels = Model.AgeGroupStats.Select(x => x.AgeGroup).ToList();
+    var ageCounts = Model.AgeGroupStats.Select(x => x.UserCount).ToList();
+}
+
+<h2 class="mb-4 text-center"> Dashboard</h2>
+
+<div class="row">
+    <!-- Biểu đồ 1: Số lượng bài test -->
+    <div class="col-md-6 mb-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <canvas id="testCountChart"></canvas>
+                <p class="text-center mt-3 fw-bold">Bảng 1: Biểu đồ số lượng bài test theo dịch vụ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biểu đồ 2: Rating trung bình -->
+    <div class="col-md-6 mb-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <canvas id="ratingChart"></canvas>
+                <p class="text-center mt-3 fw-bold">Bảng 2: Biểu đồ rating trung bình theo dịch vụ</p>
+            </div>
+        </div>
+    </div>
+
+	<!-- Biểu đồ 3: Số lượng người dùng theo độ tuổi -->
+    <div class="col-md-6 mb-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <canvas id="ageGroupChart"></canvas>
+                <p class="text-center mt-3 fw-bold">Bảng 3: Biểu đồ phân bố người dùng theo nhóm tuổi</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(labels));
+        const testCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(testCounts));
+        const avgRatings = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(avgRatings));
+        const ageLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ageLabels));
+        const ageCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ageCounts));
+
+        new Chart(document.getElementById('testCountChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Số lượng bài test',
+                    data: testCounts,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        },
+                        suggestedMax: Math.max(...testCounts) + 1
+                    }
+                }
+
+            }
+        });
+
+        new Chart(document.getElementById('ratingChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Rating trung bình',
+                    data: avgRatings,
+                    backgroundColor: 'rgba(255, 206, 86, 0.6)',
+                    borderColor: 'rgba(255, 206, 86, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 5
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('ageGroupChart'), {
+            type: 'pie',
+            data: {
+                labels: ageLabels,
+                datasets: [{
+                    label: 'Người dùng theo độ tuổi',
+                    data: ageCounts,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.6)',
+                        'rgba(54, 162, 235, 0.6)',
+                        'rgba(255, 206, 86, 0.6)',
+                        'rgba(75, 192, 192, 0.6)',
+                        'rgba(153, 102, 255, 0.6)'
+                    ],
+                    borderColor: 'rgba(255, 255, 255, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    </script>
+}
