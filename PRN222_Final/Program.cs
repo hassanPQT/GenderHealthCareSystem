@@ -31,13 +31,13 @@ namespace PRN222_Final
             builder.Services.AddScoped<IResultService, ResultService>();
             builder.Services.AddScoped<ITestBookingRepository, TestBookingRepository>();
             builder.Services.AddScoped<ITestBookingService, TestBookingService>();
+            builder.Services.AddScoped<IVnPayService, VnPayService>();
 
-
-            builder.Services.AddScoped<IMenstrualCycleService, MenstrualCycleService>();
+			builder.Services.AddScoped<IMenstrualCycleService, MenstrualCycleService>();
 			builder.Services.AddScoped<IEmailHelper, EmailHelper>();
 			builder.Services.AddScoped<IUserService, UserService>();
-
-            builder.Services.AddScoped<IEmailService, EmailService>();
+            builder.Services.AddScoped<IPaymentService, PaymentService>();
+			builder.Services.AddScoped<IEmailService, EmailService>();
 
 
 
@@ -47,6 +47,7 @@ namespace PRN222_Final
             builder.Services.AddScoped<ITestResultRepository, TestResultRepository>();
             builder.Services.AddScoped<ITestResultService, TestResultService>();
 			builder.Services.AddScoped<IMenstrualCycleRespository, MenstrualCycleRespository>();
+            builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
 			builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 

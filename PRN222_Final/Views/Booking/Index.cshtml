@@ -130,6 +130,14 @@
 										</div>
 									</div>
 								</li>
+								<li>
+									<div class="profile-step">
+										<span class="multi-steps">4</span>
+										<div class="step-section">
+											<h6>Payment</h6>
+										</div>
+									</div>
+								</li>
 							</ul>
 						</div>
 
@@ -453,7 +461,7 @@
 												<i class="isax isax-arrow-left-2 me-1"></i>
 												Back
 											</a>
-											<button type="submit" class="btn btn-md btn-primary-gradient inline-flex align-items-center rounded-pill" id="confirmBookingBtn">
+											<button type="button" class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill" id="confirmBookingBtn">
 												Confirm Booking
 												<i class="isax isax-arrow-right-3 ms-1"></i>
 											</button>
@@ -461,8 +469,42 @@
 									</div>
 								</div>
 							</fieldset>
-
-							<!-- Step 4: Confirmation -->
+							<!-- Step 4: Payment Method Selection -->
+							<fieldset>
+								<div class="card booking-card mb-0">
+									<div class="card-header">
+										<h5>Choose Payment Method</h5>
+									</div>
+									<div class="card-body pb-1">
+										<div class="form-check mb-2">
+											<input class="form-check-input" type="radio" name="PaymentMethod" id="pay-cash" value="Cash" checked>
+											<label class="form-check-label" for="pay-cash">
+												Pay at Counter (Tiền mặt tại quầy)
+											</label>
+										</div>
+										<div class="form-check mb-2">
+											<input class="form-check-input" type="radio" name="PaymentMethod" id="pay-vnpay" value="VNPay">
+											<label class="form-check-label" for="pay-vnpay">
+												Pay with VNPay
+												<img src="/images/vnpay-logo.png" alt="VNPay" width="60" />
+											</label>
+										</div>
+									</div>
+									<div class="card-footer">
+										<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+											<a href="javascript:void(0);" class="btn btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
+												<i class="isax isax-arrow-left-2 me-1"></i>
+												Back
+											</a>
+											<button type="submit" class="btn btn-md btn-primary-gradient inline-flex align-items-center rounded-pill" id="confirmBookingBtnPay">
+												Confirm & Pay
+												<i class="isax isax-arrow-right-3 ms-1"></i>
+											</button>
+										</div>
+									</div>
+								</div>
+							</fieldset>
+							<!-- Step 5: Confirmation -->
 							<fieldset>
 								<div class="card booking-card">
 									<div class="card-body booking-body pb-1">
@@ -582,6 +624,8 @@
 									</a>
 								</div>
 							</fieldset>
+
+							
 						</form>
 						<div class="text-center">
 							<p class="mb-0">Copyright © 2025. All Rights Reserved</p>
@@ -613,185 +657,182 @@
 	
 	<!-- Booking Form JS -->
 	<script>
-		$(document).ready(function() {
-			// Initialize booking info on page load
-			updateBookingInfo();
-			
-			// Handle service selection and price calculation
-			$('input[name="SelectedServiceIds"]').change(function() {
-				updateBookingInfo();
-			});
-			
-			// Handle time slot selection (optional)
-			$('input[name="selectedTimeSlot"]').change(function() {
-				const selectedTime = $(this).val();
+		$(document).ready(function () {
+			initBookingForm();
+
+			function initBookingForm() {
+				// Khởi tạo
+				$('fieldset').hide();
+				$('fieldset:first').show();
+
 				updateHiddenDateTime();
 				updateBookingInfo();
-			});
-			
-			// Handle date selection
-			$('#appointmentDate').change(function() {
-				const selectedDate = $(this).val();
-				updateHiddenDateTime();
-				updateBookingInfo();
-			});
-			
-			// Handle form submission
-			$('#confirmBookingBtn').click(function(e) {
-				e.preventDefault();
-				
-				// Update hidden datetime before validation
-				updateHiddenDateTime();
-				
-				// Validate form before submission
-				const selectedServices = $('input[name="SelectedServiceIds"]:checked').length;
-				const appointmentDate = $('#appointmentDate').val();
-				const appointmentDateTime = $('#appointmentDateHidden').val();
-				
-				if (selectedServices === 0) {
-					alert('Please select at least one service.');
-					return;
-				}
-				
-				if (!appointmentDate) {
-					alert('Please select an appointment date.');
-					return;
-				}
-				
-				// Submit the form
-				$('form').submit();
-			});
-			
+
+				// Chọn dịch vụ
+				$('input[name="SelectedServiceIds"]').change(updateBookingInfo);
+
+				// Chọn ngày
+				$('#appointmentDate').change(function () {
+					updateHiddenDateTime();
+					updateBookingInfo();
+				});
+
+				// Chọn giờ
+				$('input[name="selectedTimeSlot"]').change(function () {
+					updateHiddenDateTime();
+					updateBookingInfo();
+				});
+
+				// Step 3 - chỉ chuyển bước, không submit
+				$('#confirmBookingBtn').click(function (e) {
+					e.preventDefault();
+					updateHiddenDateTime();
+
+					const selectedServices = $('input[name="SelectedServiceIds"]:checked').length;
+					const appointmentDate = $('#appointmentDate').val();
+
+					if (selectedServices === 0) {
+						alert('Please select at least one service.');
+						return;
+					}
+
+					if (!appointmentDate) {
+						alert('Please select an appointment date.');
+						return;
+					}
+
+					// Chuyển sang bước thanh toán (step 4)
+					const currentFieldset = $(this).closest('fieldset');
+					const nextFieldset = currentFieldset.next('fieldset');
+
+					if (nextFieldset.length > 0) {
+						currentFieldset.hide();
+						nextFieldset.show();
+						updateBookingInfo();
+						scrollToTop();
+					}
+				});
+
+				// Step 4 - thực sự submit
+				$('#confirmBookingBtnPay').click(function (e) {
+					e.preventDefault();
+					updateHiddenDateTime();
+
+					const form = $(this).closest('form');
+					const selectedServices = $('input[name="SelectedServiceIds"]:checked').length;
+					const appointmentDate = $('#appointmentDate').val();
+
+					if (selectedServices === 0) {
+						alert('Please select at least one service.');
+						return;
+					}
+
+					if (!appointmentDate) {
+						alert('Please select an appointment date.');
+						return;
+					}
+
+					form.submit(); // ✅ Chỉ submit ở đây
+				});
+
+				// Chuyển bước tiếp theo
+				$('.next_btns').click(function (e) {
+					e.preventDefault();
+					const currentFieldset = $(this).closest('fieldset');
+					const nextFieldset = currentFieldset.next('fieldset');
+
+					if (nextFieldset.length > 0) {
+						currentFieldset.hide();
+						nextFieldset.show();
+						updateBookingInfo();
+						scrollToTop();
+					}
+				});
+
+				// Quay lại bước trước
+				$('.prev_btns').click(function (e) {
+					e.preventDefault();
+					const currentFieldset = $(this).closest('fieldset');
+					const prevFieldset = currentFieldset.prev('fieldset');
+
+					if (prevFieldset.length > 0) {
+						currentFieldset.hide();
+						prevFieldset.show();
+						scrollToTop();
+					}
+				});
+			}
+
 			function updateHiddenDateTime() {
 				const appointmentDate = $('#appointmentDate').val();
 				const selectedTimeSlot = $('input[name="selectedTimeSlot"]:checked').val();
-				
+
 				if (appointmentDate) {
 					let dateTimeValue = appointmentDate;
-					
-					// If a time slot is selected, combine date and time
-					if (selectedTimeSlot) {
-						// Combine date and time in ISO format (YYYY-MM-DDTHH:mm)
+
+					if (selectedTimeSlot && /^\d{2}:\d{2}$/.test(selectedTimeSlot)) {
 						dateTimeValue = `${appointmentDate}T${selectedTimeSlot}:00`;
 						$('#selectedTimeSlotHidden').val(selectedTimeSlot);
 					} else {
-						// If no time selected, default to 09:00 AM
 						dateTimeValue = `${appointmentDate}T09:00:00`;
 						$('#selectedTimeSlotHidden').val('09:00');
 					}
-					
+
 					$('#appointmentDateHidden').val(dateTimeValue);
 				} else {
 					$('#appointmentDateHidden').val('');
 					$('#selectedTimeSlotHidden').val('');
 				}
 			}
-			
+
 			function updateBookingInfo() {
-				// Get selected services
 				const selectedServices = [];
 				let totalServiceCost = 0;
-				$('input[name="SelectedServiceIds"]:checked').each(function() {
-					const serviceId = $(this).val();
+
+				$('input[name="SelectedServiceIds"]:checked').each(function () {
 					const serviceName = $(this).closest('.service-item').find('.service-title').text();
-					const servicePriceText = $(this).closest('.service-item').find('.fs-14').text();
-					const servicePrice = parseFloat(servicePriceText.replace('$', '')) || 0;
-					
+					const priceText = $(this).closest('.service-item').find('.fs-14').text();
+					const price = parseFloat(priceText.replace('$', '')) || 0;
+
 					selectedServices.push(serviceName);
-					totalServiceCost += servicePrice;
+					totalServiceCost += price;
 				});
-				
-				// Update service summary indicators
+
 				const serviceCount = selectedServices.length;
-				$('#selected-services-count').text(serviceCount + ' service' + (serviceCount !== 1 ? 's' : '') + ' selected');
-				$('#selected-services-total').text('$' + totalServiceCost.toFixed(2));
-				
-				// Get selected date
+				$('#selected-services-count').text(`${serviceCount} service${serviceCount !== 1 ? 's' : ''} selected`);
+				$('#selected-services-total').text(`$${totalServiceCost.toFixed(2)}`);
+
 				const appointmentDate = $('#appointmentDate').val();
 				const selectedTimeSlot = $('input[name="selectedTimeSlot"]:checked').val();
-				
-				let dateTimeText = 'Not selected';
+				let dateTimeText = '<span class="text-muted">Not selected</span>';
+
 				if (appointmentDate) {
 					const date = new Date(appointmentDate);
-					const dateStr = date.toLocaleDateString('en-US', { 
-						day: '2-digit', 
-						month: 'short', 
-						year: 'numeric' 
+					const dateStr = date.toLocaleDateString('en-US', {
+						day: '2-digit', month: 'short', year: 'numeric'
 					});
-					if (selectedTimeSlot) {
-						dateTimeText = `${selectedTimeSlot}, ${dateStr}`;
-					} else {
-						dateTimeText = `${dateStr} (Time will be arranged)`;
-					}
+					dateTimeText = selectedTimeSlot
+						? `${selectedTimeSlot}, ${dateStr}`
+						: `${dateStr} (Time will be arranged)`;
 				}
-				
-				// Update all booking info sections
-				updateAllBookingInfoSections(selectedServices, dateTimeText, totalServiceCost);
+
+				// Cập nhật UI
+				$('.booking-info-services').html(
+					selectedServices.length > 0
+						? selectedServices.join(', ')
+						: '<span class="text-muted">No services selected</span>'
+				);
+				$('.booking-info-datetime').html(dateTimeText);
+				$('.service-cost').text(`$${totalServiceCost.toFixed(2)}`);
 			}
-			
-			function updateAllBookingInfoSections(services, dateTime, totalServiceCost) {
-				// Update service information in all booking info sections
-				$('.booking-info-services').each(function() {
-					if (services.length > 0) {
-						$(this).html(services.join(', '));
-					} else {
-						$(this).html('<span class="text-muted">No services selected</span>');
-					}
-				});
-				
-				// Update date/time in all booking info sections
-				$('.booking-info-datetime').html(dateTime);
-				
-				// Update pricing information
-				$('.service-cost').text('$' + totalServiceCost.toFixed(2));
+
+			function scrollToTop() {
+				$('html, body').animate({
+					scrollTop: $('form').offset().top
+				}, 400);
 			}
-			
-			// Handle multi-step form navigation
-			$('.next_btns').click(function(e) {
-				e.preventDefault();
-				const currentFieldset = $(this).closest('fieldset');
-				const nextFieldset = currentFieldset.next('fieldset');
-				
-				if (nextFieldset.length > 0) {
-					currentFieldset.hide();
-					nextFieldset.show();
-					
-					// Update progress bar
-					const currentStep = currentFieldset.index() + 1;
-					updateProgressBar(currentStep + 1);
-					
-					// Update booking info when moving to next step
-					updateBookingInfo();
-				}
-			});
-			
-			$('.prev_btns').click(function(e) {
-				e.preventDefault();
-				const currentFieldset = $(this).closest('fieldset');
-				const prevFieldset = currentFieldset.prev('fieldset');
-				
-				if (prevFieldset.length > 0) {
-					currentFieldset.hide();
-					prevFieldset.show();
-					
-					// Update progress bar
-					const currentStep = currentFieldset.index() + 1;
-					updateProgressBar(currentStep - 1);
-				}
-			});
-			
-			function updateProgressBar(step) {
-				$('#progressbar2 li').removeClass('progress-active');
-				$('#progressbar2 li:lt(' + step + ')').addClass('progress-active');
-			}
-			
-			// Initialize - show first step only
-			$('fieldset').hide();
-			$('fieldset:first').show();
-			
-			// Initialize booking info and hidden datetime
-			updateHiddenDateTime();
-			updateBookingInfo();
 		});
 	</script>
+
+
 </body>

@@ -876,15 +876,31 @@
                                         </p>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="invoice-info invoice-info2">
-                                        <h6 class="customer-text">Booking Summary</h6>
-                                        <p class="invoice-details">
-                                            Total Price: <span id="modal-total-price">Loading...</span><br>
-                                            Payment Status: <span class="badge bg-success">Paid</span><br>
-                                        </p>
+                                @foreach (var booking in Model)
+                                {
+                                    <div class="invoice-item">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="invoice-info invoice-info2">
+                                                    <h6 class="customer-text">Booking Summary</h6>
+                                                    <p class="invoice-details">
+                                                        Booking ID: @booking.TestBookingId <br>
+                                                        Total Price:
+                                                        <span class="fw-bold">
+                                                            $@booking.Payment?.PaymentPrice.ToString("0.00")
+                                                        </span><br>
+                                                        Payment Status:
+                                                        <span class="badge @(booking.Payment?.Status == "COMPLETE" ? "bg-success" :
+                                                                                                           booking.Payment?.Status == "PENDING" ? "bg-warning" :
+                                                                                                           "bg-secondary")">
+                                                        @booking.Payment?.Status ?? "UNKNOWN"
+                                                    </span><br>
+                                                </p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
+                                                                }
                             </div>
                         </div>
 
