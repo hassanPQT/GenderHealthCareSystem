@@ -84,6 +84,7 @@ namespace PRN222_Final
 
 			builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
             builder.Services.AddScoped<IQuestionService, QuestionService>();
+            builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 			var app = builder.Build();
 

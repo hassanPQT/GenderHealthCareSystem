@@ -1,0 +1,334 @@
+﻿@model DashboardDataViewModel
+
+@{
+    Layout = "_AdminLayout";
+    var labels = Model.TestCounts.Select(x => x.ServiceName).ToList();
+    var testCounts = Model.TestCounts.Select(x => x.TestCount).ToList();
+    var avgRatings = Model.RatingStats.Select(x => x.AverageRating).ToList();
+    var ageLabels = Model.AgeGroupStats.Select(x => x.AgeGroup).ToList();
+    var ageCounts = Model.AgeGroupStats.Select(x => x.UserCount).ToList();
+    var revenueLabels = Model.MonthlyRevenue.Select(x => x.Month).ToList();
+    var revenueData = Model.MonthlyRevenue.Select(x => x.Revenue).ToList();
+    var yearlyRevenueLabels = Model.YearlyRevenue.Select(x => x.Year).ToList();
+    var yearlyRevenueData = Model.YearlyRevenue.Select(x => x.Revenue).ToList();
+    var servicePopularityLabels = Model.ServicePopularity.Select(x => x.ServiceName).ToList();
+    var servicePopularityData = Model.ServicePopularity.Select(x => x.TotalBookings).ToList();
+    var userRegistrationLabels = Model.UserRegistrationTrends.Select(x => x.Month).ToList();
+    var newUsersData = Model.UserRegistrationTrends.Select(x => x.NewUsers).ToList();
+    var activeUsersData = Model.UserRegistrationTrends.Select(x => x.ActiveUsers).ToList();
+}
+
+<h2 class="mb-4 text-center">Dashboard</h2>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Users</h5>
+                <h3 class="card-text">@Model.Summary.TotalUsers</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Bookings</h5>
+                <h3 class="card-text">@Model.Summary.TotalBookings</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Revenue</h5>
+                <h3 class="card-text">$@Model.Summary.TotalRevenue.ToString("N0")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <h5 class="card-title">Average Rating</h5>
+                <h3 class="card-text">@Model.Summary.AverageRating.ToString("F1")</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Biểu đồ 1: Số lượng bài test -->
+    <div class="col-md-6 mb-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <canvas id="testCountChart"></canvas>
+                <p class="text-center mt-3 fw-bold">Bảng 1: Biểu đồ số lượng bài test theo dịch vụ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biểu đồ 2: Rating trung bình -->
+    <div class="col-md-6 mb-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <canvas id="ratingChart"></canvas>
+                <p class="text-center mt-3 fw-bold">Bảng 2: Biểu đồ rating trung bình theo dịch vụ</p>
+            </div>
+        </div>
+    </div>
+
+	<!-- Biểu đồ 3: Số lượng người dùng theo độ tuổi -->
+    <div class="col-md-6 mb-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <canvas id="ageGroupChart"></canvas>
+                <p class="text-center mt-3 fw-bold">Bảng 3: Biểu đồ phân bố người dùng theo nhóm tuổi</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biểu đồ 4: Doanh thu theo tháng/năm -->
+    <div class="col-md-6 mb-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="mb-0">Revenue Chart</h6>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="revenueToggle">
+                        <label class="form-check-label" for="revenueToggle">
+                            <span id="revenueToggleLabel">Monthly</span>
+                        </label>
+                    </div>
+                </div>
+                <canvas id="revenueChart"></canvas>
+                <p class="text-center mt-3 fw-bold">Bảng 4: Biểu đồ doanh thu theo tháng/năm</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biểu đồ 5: Độ phổ biến của dịch vụ -->
+    <div class="col-md-6 mb-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <canvas id="servicePopularityChart"></canvas>
+                <p class="text-center mt-3 fw-bold">Bảng 5: Biểu đồ độ phổ biến của dịch vụ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biểu đồ 6: Xu hướng đăng ký người dùng -->
+    <div class="col-md-6 mb-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <canvas id="userRegistrationChart"></canvas>
+                <p class="text-center mt-3 fw-bold">Bảng 6: Biểu đồ xu hướng đăng ký người dùng</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(labels));
+        const testCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(testCounts));
+        const avgRatings = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(avgRatings));
+        const ageLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ageLabels));
+        const ageCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ageCounts));
+        const revenueLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(revenueLabels));
+        const revenueData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(revenueData));
+        const yearlyRevenueLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(yearlyRevenueLabels));
+        const yearlyRevenueData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(yearlyRevenueData));
+        const servicePopularityLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(servicePopularityLabels));
+        const servicePopularityData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(servicePopularityData));
+        const userRegistrationLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(userRegistrationLabels));
+        const newUsersData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(newUsersData));
+        const activeUsersData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(activeUsersData));
+
+        new Chart(document.getElementById('testCountChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Số lượng bài test',
+                    data: testCounts,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        },
+                        suggestedMax: Math.max(...testCounts) + 1
+                    }
+                }
+
+            }
+        });
+
+        new Chart(document.getElementById('ratingChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Rating trung bình',
+                    data: avgRatings,
+                    backgroundColor: 'rgba(255, 206, 86, 0.6)',
+                    borderColor: 'rgba(255, 206, 86, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 5
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('ageGroupChart'), {
+            type: 'pie',
+            data: {
+                labels: ageLabels,
+                datasets: [{
+                    label: 'Người dùng theo độ tuổi',
+                    data: ageCounts,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.6)',
+                        'rgba(54, 162, 235, 0.6)',
+                        'rgba(255, 206, 86, 0.6)',
+                        'rgba(75, 192, 192, 0.6)',
+                        'rgba(153, 102, 255, 0.6)'
+                    ],
+                    borderColor: 'rgba(255, 255, 255, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // Revenue Chart with Toggle
+        let revenueChart = new Chart(document.getElementById('revenueChart'), {
+            type: 'line',
+            data: {
+                labels: revenueLabels,
+                datasets: [{
+                    label: 'Doanh thu ($)',
+                    data: revenueData,
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 2,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Revenue Toggle Functionality
+        document.getElementById('revenueToggle').addEventListener('change', function() {
+            const isYearly = this.checked;
+            const toggleLabel = document.getElementById('revenueToggleLabel');
+            
+            if (isYearly) {
+                revenueChart.data.labels = yearlyRevenueLabels;
+                revenueChart.data.datasets[0].data = yearlyRevenueData;
+                toggleLabel.textContent = 'Yearly';
+            } else {
+                revenueChart.data.labels = revenueLabels;
+                revenueChart.data.datasets[0].data = revenueData;
+                toggleLabel.textContent = 'Monthly';
+            }
+            
+            revenueChart.update();
+        });
+
+        // Service Popularity Chart
+        new Chart(document.getElementById('servicePopularityChart'), {
+            type: 'doughnut',
+            data: {
+                labels: servicePopularityLabels,
+                datasets: [{
+                    label: 'Số lượng đặt lịch',
+                    data: servicePopularityData,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.6)',
+                        'rgba(54, 162, 235, 0.6)',
+                        'rgba(255, 206, 86, 0.6)',
+                        'rgba(75, 192, 192, 0.6)',
+                        'rgba(153, 102, 255, 0.6)',
+                        'rgba(255, 159, 64, 0.6)'
+                    ],
+                    borderColor: 'rgba(255, 255, 255, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // User Registration Chart
+        new Chart(document.getElementById('userRegistrationChart'), {
+            type: 'bar',
+            data: {
+                labels: userRegistrationLabels,
+                datasets: [{
+                    label: 'Người dùng mới',
+                    data: newUsersData,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'Người dùng hoạt động',
+                    data: activeUsersData,
+                    backgroundColor: 'rgba(255, 206, 86, 0.6)',
+                    borderColor: 'rgba(255, 206, 86, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: true } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}
