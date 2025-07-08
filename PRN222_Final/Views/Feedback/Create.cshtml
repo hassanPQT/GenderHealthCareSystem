@@ -690,7 +690,7 @@
 
 												<div class="mb-4">
 													<div class="star-rating d-flex justify-content-center">
-														@for (int i = 1; i <= 5; i++)
+														@for (int i = 5; i >= 1; i--)
 														{
 															<input type="radio" id="star-@i" name="Rating" value="@i" @(Model?.Rating == i ? "checked" : "") />
 															<label for="star-@i" class="fa fa-star @(Model?.Rating >= i ? "text-warning" : "text-secondary")"
@@ -728,7 +728,7 @@
 					radios[index].checked = true;
 
 					labels.forEach((l, i) => {
-						if (i >= index) {
+						if (i <= index) {
 							l.classList.remove("text-secondary");
 							l.classList.add("text-warning");
 						} else {
