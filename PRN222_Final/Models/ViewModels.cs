@@ -7,5 +7,6 @@ namespace PRN222_Final.Models.ViewModels
 	{
 		public List<User> StaffList { get; set; }
 		public List<User> ConsultantList { get; set; }
-	}
+		public List<User> UserList { get; set; }
+    }
 }

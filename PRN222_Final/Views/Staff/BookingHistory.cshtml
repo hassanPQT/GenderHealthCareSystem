@@ -1,30 +1,49 @@
-﻿@model IEnumerable<BussinessObject.TestBooking>
+﻿@model IEnumerable<PRN222_Final.Controllers.StaffController.BookingHistoryGroupViewModel>
+
+@{
+    ViewData["Title"] = "Booking History";
+    var searchName = ViewBag.SearchName as string;
+    var searchDate = ViewBag.SearchDate as string;
+}
 
 <div class="container mt-5">
-    <div class="card shadow-sm border-0">
-        <div class="card-header bg-white border-bottom">
-            <h4 class="mb-0 fw-bold">Lịch sử đặt xét nghiệm</h4>
+    <h4 class="fw-bold mb-4">Medical Test Booking History</h4>
+
+    <!-- Search Form -->
+    <form asp-action="BookingHistory" method="get" class="row g-3 mb-4">
+        <div class="col-md-5">
+            <input type="text" name="searchName" value="@searchName" class="form-control" placeholder="Search by user name..." />
         </div>
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover table-striped mb-0">
+        <div class="col-md-4">
+            <input type="date" name="searchDate" value="@searchDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </form>
+
+    <!-- Results -->
+    @foreach (var group in Model)
+    {
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0 fw-bold">👤 @group.UserName — 📅 @group.BookingDate.ToString("dd/MM/yyyy")</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-bordered table-striped mb-0">
                     <thead class="table-light text-center">
                         <tr>
-                            <th>Ngày đặt</th>
-                            <th>Khách hàng</th>
-                            <th>Nhân viên phụ trách</th>
-                            <th>Trạng thái</th>
-                            <th>Ghi chú</th>
-                            <th>Tổng tiền</th>
-                            <th>Thao tác</th>
+                            <th>Assigned Staff</th>
+                            <th>Status</th>
+                            <th>Note</th>
+                            <th>Total Price</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody class="text-center align-middle">
-                        @foreach (var booking in Model)
+                        @foreach (var booking in group.Bookings)
                         {
                             <tr>
-                                <td>@booking.BookingDate.ToString("dd/MM/yyyy")</td>
-                                <td>@booking.User?.FullName</td>
                                 <td>@booking.Staff?.FullName</td>
                                 <td>
                                     <span class="badge bg-@(booking.Status == "COMPLETED" ? "success" : "secondary")">
@@ -38,7 +57,7 @@
                                        asp-action="SendTestResult"
                                        asp-route-id="@booking.TestBookingId"
                                        class="btn btn-outline-primary btn-sm">
-                                        Gửi kết quả
+                                        Send Result
                                     </a>
                                 </td>
                             </tr>
@@ -47,5 +66,5 @@
                 </table>
             </div>
         </div>
-    </div>
+    }
 </div>

@@ -18,5 +18,6 @@ namespace Service.IServices
         Task<bool> DeleteTestBookingAsync(Guid testBookingId);
         Task<List<TestBooking>> GetTestBookingsByStatusAsync(string status);
         Task<TestBooking> CreateTestBookingFromBookingAsync(Guid userId, List<Guid> serviceIds, DateTime bookingDate, string note, decimal totalPrice);
+        
     }
 }

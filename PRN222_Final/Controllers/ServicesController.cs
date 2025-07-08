@@ -23,13 +23,13 @@ namespace PRN222_Final.Controllers
         // GET: Services
         public async Task<IActionResult> Index()
         {
-            return View(_serviceServices.GetServices());
+            return View( await _serviceServices.GetServicesAsync());
         }
 
         // GET: Services/ViewList - Public view for services
         public async Task<IActionResult> ViewList()
         {
-            var services = _serviceServices.GetServices().Where(s => s.IsActive).ToList();
+            var services = _serviceServices.GetServicesAsync().Result.Where(s => s.IsActive).ToList();
             return View(services);
         }
 
@@ -41,7 +41,7 @@ namespace PRN222_Final.Controllers
                 return NotFound();
             }
 
-            var service = _serviceServices.GetServiceById((Guid)id);
+            var service = await _serviceServices.GetServiceByIdAsync((Guid)id);
             if (service == null)
             {
                 return NotFound();
@@ -68,7 +68,7 @@ namespace PRN222_Final.Controllers
 
                 service.ServiceId = Guid.NewGuid();
                 service.IsActive = true;
-                _serviceServices.AddService(service);
+                await _serviceServices.AddServiceAsync(service);
                 return RedirectToAction(nameof(Index));
             }
             return View(service);
@@ -82,7 +82,7 @@ namespace PRN222_Final.Controllers
                 return NotFound();
             }
 
-            var service = _serviceServices.GetServiceById((Guid)id);
+            var service = await _serviceServices.GetServiceByIdAsync((Guid)id);
             if (service == null)
             {
                 return NotFound();
@@ -116,18 +116,11 @@ namespace PRN222_Final.Controllers
                 try
                 {
                     service.ServiceId = id;
-                    _serviceServices.UpdateService(service);
+                    await _serviceServices.UpdateServiceAsync(service);
                 }
-                catch (DbUpdateConcurrencyException)
+                catch (Exception ex)
                 {
-                    if (!ServiceExists(service.ServiceId))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+
                 }
                 return RedirectToAction(nameof(Index));
             }
@@ -142,7 +135,7 @@ namespace PRN222_Final.Controllers
                 return NotFound();
             }
 
-            var service = _serviceServices.GetServiceById((Guid)id);
+            var service = await _serviceServices.GetServiceByIdAsync((Guid)id);
             if (service == null)
             {
                 return NotFound();
@@ -156,18 +149,18 @@ namespace PRN222_Final.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(Guid id)
         {
-            var service = _serviceServices.GetServiceById(id);
+            var service = _serviceServices.GetServiceByIdAsync(id);
             if (service != null)
             {
-                _serviceServices.DeleteService(id);
+                await _serviceServices.DeleteServiceAsync(id);
             }
 
             return RedirectToAction(nameof(Index));
         }
 
-        private bool ServiceExists(Guid id)
+        private async Task<bool> ServiceExists(Guid id)
         {
-            return _serviceServices.GetServices().Any(e => e.ServiceId.Equals(id));
+            return await _serviceServices.GetServiceByIdAsync(id) != null;
         }
     }
 }

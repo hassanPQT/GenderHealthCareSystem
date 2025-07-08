@@ -1,4 +1,5 @@
 ﻿using BussinessObject;
+using Microsoft.EntityFrameworkCore;
 using Repository.IRepositories;
 using System;
 using System.Collections.Generic;
@@ -16,65 +17,65 @@ namespace Repository.Repositories
         {
             _context = context;
         }
-
-        public List<Service> GetServices()
+        public async Task<List<Service>> GetServicesAsync()
         {
-            return _context.Services.Where(s => s.IsActive).ToList();
+            return await _context.Services.Where(s => s.IsActive).ToListAsync();
         }
-
-        public Service GetServiceById(Guid serviceId)
+        public async Task<Service?> GetServiceByIdAsync(Guid serviceId)
+        {
+            return await _context.Services.FirstOrDefaultAsync(s => s.ServiceId == serviceId && s.IsActive);
+        }
+        public async Task AddServiceAsync(Service service)
         {
             try
             {
-                return _context.Services.FirstOrDefault(s => s.ServiceId == serviceId && s.IsActive);
+                await _context.Services.AddAsync(service);
+                await _context.SaveChangesAsync();
             }
             catch (Exception ex)
             {
                 throw new Exception(ex.Message);
             }
         }
-
-        public void AddService(Service service)
-        {
-            try
-            {
-                _context.Services.Add(service);
-                _context.SaveChanges();
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.Message);
-            }
-        }
-
-        public void UpdateService(Service service)
+        public async Task UpdateServiceAsync(Service service)
         {
             try
             {
                 _context.Entry<Service>(service).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
-                _context.SaveChanges();
+                await _context.SaveChangesAsync();
             }
             catch (Exception ex)
             {
                 throw new Exception(ex.Message);
             }
         }
-
-        public void DeleteService(Guid serviceId)
+        public async Task DeleteServiceAsync(Guid serviceId)
         {
             try
             {
-                var service = GetServiceById(serviceId);
+                var service = await GetServiceByIdAsync(serviceId);
                 if (service != null)
                 {
                     _context.Services.Remove(service);
-                    _context.SaveChanges();
+                    await _context.SaveChangesAsync();
                 }
             }
             catch (Exception ex)
             {
                 throw new Exception(ex.Message);
             }
+        }
+
+        public async Task<List<Service>> GetServicesByIdAsync(List<Guid> serviceIds)
+        {
+            return await _context.Services.Where(s => serviceIds.Contains(s.ServiceId) && s.IsActive).ToListAsync();
+        }
+
+        public async Task<List<Service>> GetServicesByIdsAsync(List<Guid> serviceIds)
+        {
+            return await _context.Services
+                .Where(s => serviceIds.Contains(s.ServiceId) && s.IsActive)
+                .ToListAsync();
         }
     }
 }

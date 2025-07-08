@@ -23,8 +23,12 @@ namespace PRN222_Final
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IServiceRepositories, ServiceRepositories>();
             builder.Services.AddScoped<IServiceServices, ServiceServices>();
-            builder.Services.AddScoped<IUserRepositories, UserRepositories>();
-            builder.Services.AddScoped<IUserServices, UserServices>();
+            builder.Services.AddScoped<IFeedbackRepository, FeedbackRepository>();
+            builder.Services.AddScoped<IFeedbackService, FeedbackService>();
+            builder.Services.AddScoped<IStaffBookingRepository, StaffBookingRepository>();
+            builder.Services.AddScoped<IStaffBookingService, StaffBookingService>();
+            builder.Services.AddScoped<IResultRepository, ResultRepository>();
+            builder.Services.AddScoped<IResultService, ResultService>();
             builder.Services.AddScoped<ITestBookingRepository, TestBookingRepository>();
             builder.Services.AddScoped<ITestBookingService, TestBookingService>();
 
@@ -32,8 +36,13 @@ namespace PRN222_Final
             builder.Services.AddScoped<IMenstrualCycleService, MenstrualCycleService>();
 			builder.Services.AddScoped<IEmailHelper, EmailHelper>();
 			builder.Services.AddScoped<IUserService, UserService>();
+
+            builder.Services.AddScoped<IEmailService, EmailService>();
+
+
+
+            builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IBlogService, BlogService>();
-			builder.Services.AddScoped<IUserRepositories, UserRepositories>();
             builder.Services.AddScoped<IBlogRespository, BlogRespository>();
             builder.Services.AddScoped<ITestResultRepository, TestResultRepository>();
             builder.Services.AddScoped<ITestResultService, TestResultService>();
@@ -41,9 +50,6 @@ namespace PRN222_Final
 			builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-            
-
-            
             // Add Authentication
             builder.Services.AddAuthentication(options =>
             {
@@ -78,6 +84,7 @@ namespace PRN222_Final
 
 			builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
             builder.Services.AddScoped<IQuestionService, QuestionService>();
+            builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 			var app = builder.Build();
 
