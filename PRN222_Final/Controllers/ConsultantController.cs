@@ -49,19 +49,40 @@ namespace PRN222_Final.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreateConsultant(User user)
+        public async Task<IActionResult> CreateConsultant(User user, IFormFile? imageFile)
         {
             if (ModelState.IsValid)
             {
                 user.UserId = Guid.NewGuid();
                 user.Role = "CONSULTANT";
                 user.IsDeleted = false;
+
+                // Nếu người dùng có upload ảnh
+                if (imageFile != null && imageFile.Length > 0)
+                {
+                    // Lưu file vào wwwroot/uploads/avatars
+                    var fileName = $"{Guid.NewGuid()}{Path.GetExtension(imageFile.FileName)}";
+                    var uploadPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/avatars", fileName);
+                    using (var stream = new FileStream(uploadPath, FileMode.Create))
+                    {
+                        await imageFile.CopyToAsync(stream);
+                    }
+                    user.Image = fileName; // Lưu tên file vào DB
+                }
+                else
+                {
+                    // Nếu không upload ảnh, set avatar mặc định
+                    user.Image = "default-avatar.png";
+                }
+
                 _context.Users.Add(user);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View("Create", user); // ⚠️ sửa ở đây
+            return View("Create", user);
         }
+
+
 
 
         // === DETAILS ===
@@ -88,27 +109,56 @@ namespace PRN222_Final.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(Guid id, User user)
+        public async Task<IActionResult> Edit(Guid id, User user, IFormFile? avatarFile)
         {
-            if (id != user.UserId || user.Role != "CONSULTANT")
-                return NotFound();
+            if (id != user.UserId) return NotFound();
 
             if (ModelState.IsValid)
             {
-                try
-                {
-                    var existingUser = await _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.UserId == id);
-                    if (existingUser == null || existingUser.IsDeleted || existingUser.Role != "CONSULTANT")
-                        return NotFound();
+                var existingUser = await _context.Users
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(u => u.UserId == id);
 
-                    // Nếu không nhập mật khẩu mới -> giữ mật khẩu cũ
-                    if (string.IsNullOrWhiteSpace(user.Password))
+                if (existingUser == null || existingUser.IsDeleted || existingUser.Role != "CONSULTANT")
+                    return NotFound();
+
+                // Giữ nguyên mật khẩu nếu không nhập mới
+                if (string.IsNullOrWhiteSpace(user.Password))
+                {
+                    user.Password = existingUser.Password;
+                }
+
+                // Xử lý upload ảnh mới nếu có
+                if (avatarFile != null && avatarFile.Length > 0)
+                {
+                    // Tạo thư mục upload nếu chưa có
+                    var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/avatars");
+                    Directory.CreateDirectory(uploadsFolder);
+
+                    // Tạo tên file duy nhất
+                    var uniqueFileName = Guid.NewGuid() + Path.GetExtension(avatarFile.FileName);
+                    var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                    // Lưu file
+                    using (var stream = new FileStream(filePath, FileMode.Create))
                     {
-                        user.Password = existingUser.Password;
+                        await avatarFile.CopyToAsync(stream);
                     }
 
+                    // Gán tên file mới vào User.Image
+                    user.Image = uniqueFileName;
+                }
+                else
+                {
+                    // Nếu không upload ảnh mới, giữ nguyên ảnh cũ
+                    user.Image = existingUser.Image;
+                }
+
+                try
+                {
                     _context.Update(user);
                     await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -116,12 +166,12 @@ namespace PRN222_Final.Controllers
                         return NotFound();
                     throw;
                 }
-
-                return RedirectToAction(nameof(Index));
             }
 
             return View(user);
         }
+
+
 
 
         // === DELETE ===

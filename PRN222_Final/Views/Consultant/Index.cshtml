@@ -32,6 +32,7 @@
                     <table class="table table-hover table-center mb-0 text-center">
                         <thead class="table-light">
                             <tr>
+                                <th>Avatar</th>
                                 <th>@Html.DisplayNameFor(m => m.First().Username)</th>
                                 <th>@Html.DisplayNameFor(m => m.First().FullName)</th>
                                 <th>@Html.DisplayNameFor(m => m.First().Gender)</th>
@@ -47,7 +48,7 @@
                             @if (!Model.Any())
                             {
                                 <tr>
-                                    <td colspan="9" class="text-muted">No consultants found.</td>
+                                    <td colspan="10" class="text-muted">No consultants found.</td>
                                 </tr>
                             }
                             else
@@ -55,6 +56,16 @@
                                 foreach (var item in Model)
                                 {
                                     <tr>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(item.Image))
+                                            {
+                                                <img src="~/uploads/avatars/@item.Image" class="rounded-circle" style="width: 50px; height: 50px; object-fit: cover;" alt="Avatar" />
+                                            }
+                                            else
+                                            {
+                                                <img src="~/images/default-avatar.png" class="rounded-circle" style="width: 50px; height: 50px;" alt="Default Avatar" />
+                                            }
+                                        </td>
                                         <td>@item.Username</td>
                                         <td>@item.FullName</td>
                                         <td>@(item.Gender == true ? "Male" : "Female")</td>
@@ -65,13 +76,13 @@
                                         <td>@item.Role</td>
                                         <td>
                                             <div class="btn-group">
-                                                <a asp-action="Edit" asp-route-id="@item.UserId" class="btn btn-sm btn-warning">
+                                                <a asp-action="Edit" asp-route-id="@item.UserId" class="btn btn-sm btn-warning" title="Edit">
                                                     <i class="fe fe-edit"></i>
                                                 </a>
-                                                <a asp-action="Details" asp-route-id="@item.UserId" class="btn btn-sm btn-info">
+                                                <a asp-action="Details" asp-route-id="@item.UserId" class="btn btn-sm btn-info" title="Details">
                                                     <i class="fe fe-eye"></i>
                                                 </a>
-                                                <a asp-action="Delete" asp-route-id="@item.UserId" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete this consultant?');">
+                                                <a asp-action="Delete" asp-route-id="@item.UserId" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete this consultant?');" title="Delete">
                                                     <i class="fe fe-trash-2"></i>
                                                 </a>
                                             </div>
