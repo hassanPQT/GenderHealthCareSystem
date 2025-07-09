@@ -410,7 +410,7 @@ namespace Repository.Migrations
                     b.Property<double>("TotalPrice")
                         .HasColumnType("float");
 
-                    b.Property<Guid>("UserId")
+                    b.Property<Guid?>("UserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("TestBookingId");
@@ -671,7 +671,6 @@ namespace Repository.Migrations
                         .WithMany("TestBookings")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired()
                         .HasConstraintName("FK_TestBooking_User");
 
                     b.Navigation("Staff");

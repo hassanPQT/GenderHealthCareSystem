@@ -8,6 +8,7 @@ using System;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
 using PRN222_Final.Helpers;
+using CloudinaryDotNet;
 
 namespace PRN222_Final
 {
@@ -73,6 +74,17 @@ namespace PRN222_Final
 			builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
             builder.Services.AddScoped<IAppointmentService, AppointmentService>();
             builder.Services.AddScoped<IGoogleMeetService, GoogleMeetService>();
+            builder.Services.AddScoped<CloudinaryStorageHelper, CloudinaryStorageHelper>();
+
+
+            var cloudName = builder.Configuration["Cloudinary:CloudName"];
+			var apiKey = builder.Configuration["Cloudinary:ApiKey"];
+			var apiSecret = builder.Configuration["Cloudinary:ApiSecret"];
+
+			var account = new Account(cloudName, apiKey, apiSecret);
+			var cloudinary = new Cloudinary(account);
+			builder.Services.AddSingleton(cloudinary);
+
 
 			var app = builder.Build();
 

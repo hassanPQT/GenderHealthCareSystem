@@ -12,7 +12,7 @@ namespace BussinessObject
     {
         [Key]
         public Guid TestBookingId { get; set; }
-        public Guid UserId { get; set; }
+        public Guid? UserId { get; set; }
         public Guid? StaffId { get; set; }
         [Required]
         public DateTime BookingDate { get; set; }
