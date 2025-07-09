@@ -459,6 +459,7 @@
 												<th>Phone</th>
 												<th>Gender</th>
 												<th>Degree</th>
+												<th>PricePerHour</th>
 												<th>Date of Birth</th>
 												<th>Role</th>
 											</tr>
@@ -486,6 +487,7 @@
 
 
 													<td>@doctor.Degree</td>
+													<td>@doctor.PricePerHour?.ToString("C")</td>
 													<td>@doctor.Dob?.ToString("dd/MM/yyyy")</td>
 													<td>@doctor.Role</td>
 												</tr>

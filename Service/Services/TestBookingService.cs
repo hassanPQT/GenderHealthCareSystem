@@ -106,5 +106,10 @@ namespace Service.Services
 
             return await _testBookingRepository.GetTestBookingWithDetailsAsync(testBookingId);
         }
+
+        public async Task<bool> HasCommentBookingAsync(Guid bookingId)
+        {
+            return await _testBookingRepository.HasCommentBooking(bookingId);
+        }
     }
 }
