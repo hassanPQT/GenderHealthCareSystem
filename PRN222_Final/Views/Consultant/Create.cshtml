@@ -78,6 +78,13 @@
             </div>
 
             <div class="col-md-6">
+                <label asp-for="PricePerHour" class="form-label"></label>
+                <input asp-for="PricePerHour" class="form-control" />
+                <span asp-validation-for="PricePerHour" class="text-danger"></span>
+            </div>
+
+
+            <div class="col-md-6">
                 <label asp-for="Degree" class="form-label"></label>
                 <input asp-for="Degree" class="form-control" />
                 <span asp-validation-for="Degree" class="text-danger"></span>

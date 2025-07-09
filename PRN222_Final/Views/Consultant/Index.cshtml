@@ -40,6 +40,8 @@
                                 <th>@Html.DisplayNameFor(m => m.First().PhoneNumber)</th>
                                 <th>@Html.DisplayNameFor(m => m.First().Dob)</th>
                                 <th>@Html.DisplayNameFor(m => m.First().Degree)</th>
+                                <th>@Html.DisplayNameFor(m => m.First().PricePerHour)</th>
+
                                 <th>@Html.DisplayNameFor(m => m.First().Role)</th>
                                 <th>Actions</th>
                             </tr>
@@ -73,6 +75,8 @@
                                         <td>@item.PhoneNumber</td>
                                         <td>@item.Dob?.ToString("dd/MM/yyyy")</td>
                                         <td>@item.Degree</td>
+                                        <td>@item.PricePerHour?.ToString("C")</td>
+
                                         <td>@item.Role</td>
                                         <td>
                                             <div class="btn-group">
