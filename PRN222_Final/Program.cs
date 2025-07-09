@@ -8,6 +8,10 @@ using Repository.Repositories;
 using Service.IServices;
 using Service.Services;
 using System;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
+using PRN222_Final.Helpers;
+using CloudinaryDotNet;
 
 namespace PRN222_Final
 {
@@ -71,7 +75,8 @@ namespace PRN222_Final
                 options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
                 options.CallbackPath = "/signin-google";
                 options.SaveTokens = true;
-            });
+				options.Scope.Add("https://www.googleapis.com/auth/calendar.events");
+			});
             
             builder.Services.AddSession(options =>
             {
@@ -85,8 +90,24 @@ namespace PRN222_Final
 			builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
             builder.Services.AddScoped<IQuestionService, QuestionService>();
             builder.Services.AddScoped<IDashboardService, DashboardService>();
+            builder.Services.AddScoped<ISlotRepository, SlotRepository>();
+            builder.Services.AddScoped<ISlotService, SlotService>();
+			builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
+            builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+            builder.Services.AddScoped<IGoogleMeetService, GoogleMeetService>();
+            builder.Services.AddScoped<CloudinaryStorageHelper, CloudinaryStorageHelper>();
 
-			var app = builder.Build();
+
+            var cloudName = builder.Configuration["Cloudinary:CloudName"];
+			var apiKey = builder.Configuration["Cloudinary:ApiKey"];
+			var apiSecret = builder.Configuration["Cloudinary:ApiSecret"];
+
+			var account = new Account(cloudName, apiKey, apiSecret);
+			var cloudinary = new Cloudinary(account);
+			builder.Services.AddSingleton(cloudinary);
+            builder.Services.AddScoped<IDashboardService, DashboardService>();
+
+            var app = builder.Build();
 
 
 			
