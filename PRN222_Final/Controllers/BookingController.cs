@@ -5,6 +5,7 @@ using BussinessObject;
 using Service.IServices;
 using PRN222_Final.Models;
 using TestResultEntity = BussinessObject.TestResult;
+using System.Security.Claims;
 
 namespace PRN222_Final.Controllers
 {
@@ -14,16 +15,18 @@ namespace PRN222_Final.Controllers
         private readonly ITestBookingService _testBookingService;
         private readonly ITestResultService _testResultService;
         private readonly IUserService _userService;
+        private readonly IFeedbackService _feedbackService;
 
-        public BookingController(IServiceServices serviceServices, ITestBookingService testBookingService, ITestResultService testResultService, IUserService userService)
+        public BookingController(IServiceServices serviceServices, ITestBookingService testBookingService, ITestResultService testResultService, IUserService userService, IFeedbackService feedbackService)
         {
             _serviceServices = serviceServices;
             _testBookingService = testBookingService;
             _testResultService = testResultService;
             _userService = userService;
+            _feedbackService = feedbackService;
         }
 
-        // GET: BookingController
+        //GET: BookingController
         public ActionResult Index()
         {
             // Get all available services for the booking form
@@ -34,6 +37,38 @@ namespace PRN222_Final.Controllers
             };
             return View(viewModel);
         }
+
+        //public async Task<ActionResult> Index()
+        //{
+        //    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        //    Guid.TryParse(userId, out var id);
+
+        //    // Lấy dịch vụ
+        //    var services = await _serviceServices.GetServicesAsync();
+
+        //    // Lấy danh sách các booking của user (ví dụ)
+        //    var bookings = await _testBookingService.GetTestBookingsByUserIdAsync(id);
+
+        //    // Tạo feedbackMap: bookingId => true nếu đã có feedback
+        //    var feedbackMap = new Dictionary<Guid, bool>();
+        //    foreach (var booking in bookings)
+        //    {
+        //        feedbackMap[booking.TestBookingId] = await _testBookingService.HasCommentBookingAsync(id);
+        //    }
+
+        //    // Truyền ViewModel + FeedbackMap
+        //    ViewBag.FeedbackMap = feedbackMap;
+
+        //    // Truyền view model booking form
+        //    var bookingForm = new BookingViewModel
+        //    {
+        //        AvailableServices = services
+        //    };
+
+        //    ViewBag.Bookings = bookings; // nếu bạn cần hiển thị danh sách bookings
+
+        //    return View(bookingForm); // hoặc View("YourView", bookingForm);
+        //}
 
         // GET: BookingController/Details/5
         public async Task<ActionResult> Details(Guid id)
@@ -280,6 +315,12 @@ namespace PRN222_Final.Controllers
                 }
                 
                 var testBookings = await _testBookingService.GetTestBookingsByUserIdAsync(currentUserId);
+                var feedbackMap = testBookings.ToDictionary(
+                    b => b.TestBookingId,
+                    b => b.Feedback != null
+                );
+
+                ViewBag.FeedbackMap = feedbackMap;
                 return View(testBookings);
             }
             catch (Exception ex)

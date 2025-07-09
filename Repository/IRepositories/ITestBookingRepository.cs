@@ -17,5 +17,6 @@ namespace Repository.IRepositories
         Task<TestBooking> UpdateTestBookingAsync(TestBooking testBooking);
         Task<bool> DeleteTestBookingAsync(Guid testBookingId);
         Task<List<TestBooking>> GetTestBookingsByStatusAsync(string status);
+        Task<bool> HasCommentBooking(Guid bookingId);
     }
 }
