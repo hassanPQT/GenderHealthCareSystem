@@ -5,6 +5,7 @@ using BussinessObject;
 using Service.IServices;
 using PRN222_Final.Models;
 using TestResultEntity = BussinessObject.TestResult;
+using System.Security.Claims;
 
 namespace PRN222_Final.Controllers
 {
@@ -14,13 +15,15 @@ namespace PRN222_Final.Controllers
         private readonly ITestBookingService _testBookingService;
         private readonly ITestResultService _testResultService;
         private readonly IUserService _userService;
+        private readonly IFeedbackService _feedbackService;
 
-        public BookingController(IServiceServices serviceServices, ITestBookingService testBookingService, ITestResultService testResultService, IUserService userService)
+        public BookingController(IServiceServices serviceServices, ITestBookingService testBookingService, ITestResultService testResultService, IUserService userService, IFeedbackService feedbackService)
         {
             _serviceServices = serviceServices;
             _testBookingService = testBookingService;
             _testResultService = testResultService;
             _userService = userService;
+            _feedbackService = feedbackService;
         }
 
         // GET: BookingController
@@ -280,6 +283,12 @@ namespace PRN222_Final.Controllers
                 }
                 
                 var testBookings = await _testBookingService.GetTestBookingsByUserIdAsync(currentUserId);
+                var feedbackMap = testBookings.ToDictionary(
+                    b => b.TestBookingId,
+                    b => b.Feedback != null
+                );
+
+                ViewBag.FeedbackMap = feedbackMap;
                 return View(testBookings);
             }
             catch (Exception ex)

@@ -57,34 +57,38 @@ namespace Service.Services
 
         public List<RatingDTO> GetAverageRatingsByService()
         {
-            // First get the data from database with proper joins
-            var ratingData = _context.TestResults
-                .Join(_context.Services, tr => tr.ServiceId, s => s.ServiceId, (tr, s) => new { tr, s })
-                .GroupBy(x => x.s.ServiceName)
-                .Select(g => new
+            var serviceBookings = _context.TestResults
+                .Include(tr => tr.Service)
+                .Select(tr => new
                 {
-                    ServiceName = g.Key,
-                    TestResultIds = g.Select(x => x.tr.TestResultId).ToList()
+                    tr.Service.ServiceName,
+                    tr.TestBookingId
                 })
+                .Distinct()
                 .ToList();
 
-            // Then get feedback data and calculate averages on the client side
-            var result = new List<RatingDTO>();
+            var feedbacks = _context.Feedbacks
+                .Where(fb => fb.IsActive)
+                .ToList();
 
-            foreach (var service in ratingData)
-            {
-                var feedbacks = _context.Feedbacks
-                    .Where(fb => service.TestResultIds.Contains(fb.TestBookingId))
-                    .ToList();
-
-                var averageRating = feedbacks.Any() ? feedbacks.Average(fb => fb.Rating) : 0;
-
-                result.Add(new RatingDTO
+            var result = serviceBookings
+                .GroupBy(sb => sb.ServiceName)
+                .Select(g =>
                 {
-                    ServiceName = service.ServiceName,
-                    AverageRating = averageRating
-                });
-            }
+                    var relevantFeedbacks = g
+                        .Join(feedbacks,
+                              sb => sb.TestBookingId,
+                              fb => fb.TestBookingId,
+                              (sb, fb) => fb.Rating)
+                        .ToList();
+
+                    return new RatingDTO
+                    {
+                        ServiceName = g.Key,
+                        AverageRating = relevantFeedbacks.Any() ? relevantFeedbacks.Average() : 0
+                    };
+                })
+                .ToList();
 
             return result;
         }
