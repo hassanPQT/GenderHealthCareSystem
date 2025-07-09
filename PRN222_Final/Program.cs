@@ -85,9 +85,18 @@ namespace PRN222_Final
                 options.Cookie.IsEssential = true;
             });
 
+            var cloudinarySettings = builder.Configuration.GetSection("Cloudinary");
+            var account = new Account(
+                cloudinarySettings["CloudName"],
+                cloudinarySettings["ApiKey"],
+                cloudinarySettings["ApiSecret"]
+            );
+            var cloudinary = new Cloudinary(account);
+            builder.Services.AddSingleton(cloudinary);
 
 
-			builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
+
+            builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
             builder.Services.AddScoped<IQuestionService, QuestionService>();
             builder.Services.AddScoped<IDashboardService, DashboardService>();
             builder.Services.AddScoped<ISlotRepository, SlotRepository>();
@@ -98,13 +107,7 @@ namespace PRN222_Final
             builder.Services.AddScoped<CloudinaryStorageHelper, CloudinaryStorageHelper>();
 
 
-            var cloudName = builder.Configuration["Cloudinary:CloudName"];
-			var apiKey = builder.Configuration["Cloudinary:ApiKey"];
-			var apiSecret = builder.Configuration["Cloudinary:ApiSecret"];
-
-			var account = new Account(cloudName, apiKey, apiSecret);
-			var cloudinary = new Cloudinary(account);
-			builder.Services.AddSingleton(cloudinary);
+            
             builder.Services.AddScoped<IDashboardService, DashboardService>();
 
             var app = builder.Build();

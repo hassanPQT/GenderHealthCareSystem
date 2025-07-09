@@ -5,6 +5,7 @@ using Repository;
 using PRN222_Final.Models;
 using Service.IServices;
 using System.Security.Claims;
+using PRN222_Final.Helpers;
 
 namespace PRN222_Final.Controllers
 {
@@ -13,15 +14,18 @@ namespace PRN222_Final.Controllers
         private readonly AppDbContext _context;
 		private readonly IQuestionService _questionService;
 		private readonly IUserService _userService;
+        private readonly CloudinaryStorageHelper _cloudinaryHelper;
 
-		// Constructor injection
+        // Constructor injection
 
-		public ConsultantController(AppDbContext context, IQuestionService questionService, IUserService userService)
+        public ConsultantController(AppDbContext context, IQuestionService questionService, IUserService userService, CloudinaryStorageHelper cloudinaryHelper)
         {
             _context = context;
             _questionService = questionService;
-			_userService = userService;
-		}
+            _userService = userService;
+            _cloudinaryHelper = cloudinaryHelper;
+        }
+
 
         // === LIST CONSULTANTS ===
         public async Task<IActionResult> Index(string? search)
@@ -57,22 +61,25 @@ namespace PRN222_Final.Controllers
                 user.Role = "CONSULTANT";
                 user.IsDeleted = false;
 
-                // Nếu người dùng có upload ảnh
+                // Upload ảnh lên Cloudinary
                 if (imageFile != null && imageFile.Length > 0)
                 {
-                    // Lưu file vào wwwroot/uploads/avatars
-                    var fileName = $"{Guid.NewGuid()}{Path.GetExtension(imageFile.FileName)}";
-                    var uploadPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/avatars", fileName);
-                    using (var stream = new FileStream(uploadPath, FileMode.Create))
+                    try
                     {
-                        await imageFile.CopyToAsync(stream);
+                        var imageUrl = await _cloudinaryHelper.UploadImage(imageFile);
+                        Console.WriteLine("Cloudinary URL: " + imageUrl);
+                        user.Image = imageUrl; // Lưu URL Cloudinary vào DB
                     }
-                    user.Image = fileName; // Lưu tên file vào DB
+                    catch (Exception ex)
+                    {
+                        ModelState.AddModelError("", $"Image upload failed: {ex.Message}");
+                        return View("Create", user);
+                    }
                 }
                 else
                 {
-                    // Nếu không upload ảnh, set avatar mặc định
-                    user.Image = "default-avatar.png";
+                    // Nếu không upload ảnh, set avatar mặc định (có thể là link ảnh mặc định Cloudinary)
+                    user.Image = "https://res.cloudinary.com/<your-cloud-name>/image/upload/v1/default-avatar.png";
                 }
 
                 _context.Users.Add(user);
@@ -81,6 +88,7 @@ namespace PRN222_Final.Controllers
             }
             return View("Create", user);
         }
+
 
 
 
@@ -131,26 +139,21 @@ namespace PRN222_Final.Controllers
                 // Xử lý upload ảnh mới nếu có
                 if (avatarFile != null && avatarFile.Length > 0)
                 {
-                    // Tạo thư mục upload nếu chưa có
-                    var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/avatars");
-                    Directory.CreateDirectory(uploadsFolder);
-
-                    // Tạo tên file duy nhất
-                    var uniqueFileName = Guid.NewGuid() + Path.GetExtension(avatarFile.FileName);
-                    var filePath = Path.Combine(uploadsFolder, uniqueFileName);
-
-                    // Lưu file
-                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    try
                     {
-                        await avatarFile.CopyToAsync(stream);
+                        // Upload lên Cloudinary
+                        var imageUrl = await _cloudinaryHelper.UploadImage(avatarFile);
+                        user.Image = imageUrl; // Lưu URL Cloudinary vào DB
                     }
-
-                    // Gán tên file mới vào User.Image
-                    user.Image = uniqueFileName;
+                    catch (Exception ex)
+                    {
+                        ModelState.AddModelError("", $"Image upload failed: {ex.Message}");
+                        return View(user);
+                    }
                 }
                 else
                 {
-                    // Nếu không upload ảnh mới, giữ nguyên ảnh cũ
+                    // Nếu không upload ảnh mới, giữ nguyên URL cũ
                     user.Image = existingUser.Image;
                 }
 
@@ -170,6 +173,7 @@ namespace PRN222_Final.Controllers
 
             return View(user);
         }
+
 
 
 

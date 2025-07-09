@@ -472,8 +472,11 @@
 														<h2 class="table-avatar">
 															<a href="#" class="avatar avatar-sm me-2">
 																<img class="avatar-img rounded-circle"
-																	 src="~/uploads/avatars/@(string.IsNullOrEmpty(doctor.Image) ? "default-avatar.png" : doctor.Image)"
-																	 alt="User Image">
+																	 src="@(string.IsNullOrEmpty(doctor.Image)
+            ? "https://res.cloudinary.com/<your-cloud-name>/image/upload/v1/default-avatar.png"
+            : doctor.Image)"
+																	 alt="User Image" style="object-fit: cover; width: 40px; height: 40px;">
+
 
 															</a>
 															@doctor.FullName
