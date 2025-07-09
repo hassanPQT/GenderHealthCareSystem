@@ -1,4 +1,7 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.EntityFrameworkCore;
+using PRN222_Final.Helpers;
 using Repository;
 using Repository.IRepositories;
 using Repository.Repositories;
@@ -24,16 +27,33 @@ namespace PRN222_Final
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IServiceRepositories, ServiceRepositories>();
             builder.Services.AddScoped<IServiceServices, ServiceServices>();
-            builder.Services.AddScoped<IUserRepositories, UserRepositories>();
-            builder.Services.AddScoped<IUserServices, UserServices>();
+            builder.Services.AddScoped<IFeedbackRepository, FeedbackRepository>();
+            builder.Services.AddScoped<IFeedbackService, FeedbackService>();
+            builder.Services.AddScoped<IStaffBookingRepository, StaffBookingRepository>();
+            builder.Services.AddScoped<IStaffBookingService, StaffBookingService>();
+            builder.Services.AddScoped<IResultRepository, ResultRepository>();
+            builder.Services.AddScoped<IResultService, ResultService>();
+            builder.Services.AddScoped<ITestBookingRepository, TestBookingRepository>();
+            builder.Services.AddScoped<ITestBookingService, TestBookingService>();
 
 
-            builder.Services.AddDbContext<AppDbContext>(options =>
+            builder.Services.AddScoped<IMenstrualCycleService, MenstrualCycleService>();
+			builder.Services.AddScoped<IEmailHelper, EmailHelper>();
+			builder.Services.AddScoped<IUserService, UserService>();
+
+            builder.Services.AddScoped<IEmailService, EmailService>();
+
+
+
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IBlogService, BlogService>();
+            builder.Services.AddScoped<IBlogRespository, BlogRespository>();
+            builder.Services.AddScoped<ITestResultRepository, TestResultRepository>();
+            builder.Services.AddScoped<ITestResultService, TestResultService>();
+			builder.Services.AddScoped<IMenstrualCycleRespository, MenstrualCycleRespository>();
+			builder.Services.AddDbContext<AppDbContext>(options =>
                  options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-            
-
-            
             // Add Authentication
             builder.Services.AddAuthentication(options =>
             {
@@ -69,6 +89,7 @@ namespace PRN222_Final
 
 			builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
             builder.Services.AddScoped<IQuestionService, QuestionService>();
+            builder.Services.AddScoped<IDashboardService, DashboardService>();
             builder.Services.AddScoped<ISlotRepository, SlotRepository>();
             builder.Services.AddScoped<ISlotService, SlotService>();
 			builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
@@ -84,12 +105,14 @@ namespace PRN222_Final
 			var account = new Account(cloudName, apiKey, apiSecret);
 			var cloudinary = new Cloudinary(account);
 			builder.Services.AddSingleton(cloudinary);
+            builder.Services.AddScoped<IDashboardService, DashboardService>();
+
+            var app = builder.Build();
 
 
-			var app = builder.Build();
-
-            // Configure the HTTP request pipeline.
-            if (!app.Environment.IsDevelopment())
+			
+			// Configure the HTTP request pipeline.
+			if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
@@ -108,8 +131,7 @@ namespace PRN222_Final
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
-
-            app.Run();
+			app.Run();
         }
     }
 }

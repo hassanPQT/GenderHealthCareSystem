@@ -19,8 +19,9 @@ namespace PRN222_Final.Controllers
 			var viewModel = new AdminViewModel
 			{
 				StaffList = await _userService.GetStaffsAsync(),          // ✅ dùng await
-				ConsultantList = await _userService.GetConsultantsAsync() // ✅ dùng await
-			};
+				ConsultantList = await _userService.GetConsultantsAsync(), // ✅ dùng await
+				UserList = await _userService.GetUsersAsync() // ✅ dùng await
+            };
 
 			return View(viewModel);
 		}

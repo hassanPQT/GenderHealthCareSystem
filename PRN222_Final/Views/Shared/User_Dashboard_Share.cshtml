@@ -215,7 +215,7 @@
 													<div class="col-lg-2">
 														<div class="single-demo">
 															<div class="demo-img">
-																<a href="pharmacy-index.html" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-12.jpg" class="img-fluid" alt="img"></a>
+																<a href="Services/ViewList" class="inner-demo-img"><img src="~/user-assets/assets/img/home/home-12.jpg" class="img-fluid" alt="img"></a>
 															</div>
 															<div class="demo-info">
 																<a href="index-12.html" class="inner-demo-img">Pharmacy</a>
@@ -299,10 +299,8 @@
 										<li class="has-submenu">
 											<a href="javascript:void(0);">Booking</a>
 											<ul class="submenu inner-submenu">
-												<li><a href="booking.html">Booking</a></li>
-												<li><a href="booking-1.html">Booking 1</a></li>
-												<li><a href="booking-2.html">Booking 2</a></li>
-												<li><a href="booking-popup.html">Booking Popup</a></li>
+												<li><a href="@Url.Action("Index", "Booking")">Booking</a></li>
+												<li><a href="@Url.Action("Create", "Booking")">New Booking</a></li>
 											</ul>
 										</li>
 										<li><a href="checkout.html">Checkout</a></li>
@@ -316,7 +314,7 @@
 								<li class="has-submenu">
 									<a href="javascript:void(0);">Pharmacy <i class="fas fa-chevron-down"></i></a>
 									<ul class="submenu">
-										<li><a href="pharmacy-index.html">Pharmacy</a></li>
+										<li><a href="Services/ViewList">Pharmacy</a></li>
 										<li><a href="pharmacy-details.html">Pharmacy Details</a></li>
 										<li><a href="pharmacy-search.html">Pharmacy Search</a></li>
 										<li><a href="product-all.html">Product</a></li>
@@ -667,6 +665,12 @@
 											<a href="medical-records.html">
 												<i class="isax isax-note-21"></i>
 												<span>Medical Records</span>
+											</a>
+										</li>
+										<li >
+											<a asp-action="CalendarView" asp-controller="MenstrualCycles">
+												<i class="isax isax-category-2"></i>
+												<span>MenstrualCycle</span>
 											</a>
 										</li>
 										<li>

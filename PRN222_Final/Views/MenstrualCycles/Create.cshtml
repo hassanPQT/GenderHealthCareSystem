@@ -1,0 +1,430 @@
+﻿@model PRN222_Final.Models.CycleInputViewModel
+@{
+    Layout = "~/Views/Shared/User_Dashboard_Share.cshtml";
+}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: #f8f9fa;
+        padding: 20px;
+        min-height: 100vh;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 32px;
+        color: #6b7280;
+        font-size: 16px;
+    }
+
+    .form-group {
+        margin-bottom: 24px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 12px;
+        font-weight: 600;
+        color: #1f2937;
+        font-size: 16px;
+    }
+
+    .required {
+        color: #ef4444;
+    }
+
+    .form-description {
+        color: #6b7280;
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .option-group {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .option-card {
+        flex: 1;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: white;
+    }
+
+        .option-card:hover {
+            border-color: #0E82FD;
+        }
+
+        .option-card.selected {
+            border-color: #0E82FD;
+            background: #fef7f7;
+        }
+
+    .option-icon {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 12px;
+        background: #fce7f3;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+
+    .option-card.selected .option-icon {
+        background: #0E82FD;
+        color: white;
+    }
+
+    .option-text {
+        font-weight: 500;
+        color: #1f2937;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .option-card.selected .option-text {
+        color: #0E82FD;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 16px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 16px;
+        background: white;
+        transition: border-color 0.2s;
+    }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #0E82FD;
+        }
+
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+
+    .select-wrapper {
+        position: relative;
+    }
+
+    .form-select {
+        width: 100%;
+        padding: 16px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 16px;
+        background: white;
+        cursor: pointer;
+        appearance: none;
+        transition: border-color 0.2s;
+        margin-bottom: 20px;
+    }
+
+        .form-select:focus {
+            outline: none;
+            border-color: #0E82FD;
+        }
+
+    .select-wrapper::after {
+        content: '▼';
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6b7280;
+        pointer-events: none;
+        font-size: 12px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 16px;
+        background: #0E82FD;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        margin-top: 32px;
+    }
+
+        .submit-btn:hover {
+            background: #0E82FD;
+        }
+
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+
+    .calendar-icon::before {
+        content: '📅';
+    }
+
+    .period-icon::before {
+        content: '🩸';
+    }
+
+    .setting-card {
+        margin-bottom: 24px;
+    }
+
+    .form-section {
+        display: none;
+    }
+
+        .form-section.active {
+            display: block;
+        }
+
+    .custom-error {
+        color: #ef4444;
+        font-size: 14px;
+        margin-top: 8px;
+        display: none;
+    }
+</style>
+
+<div class="col-lg-8 col-xl-9">
+    <div class="card">
+        <div class="card-body">
+            <div class="border-bottom pb-3 mb-3">
+                <h5>Track Menstrual Cycle</h5>
+            </div>
+
+            <!-- Chọn loại chu kỳ -->
+            <div class="setting-card">
+                <label class="form-label mb-2">
+                    Choose Calculation Method <span class="text-danger">*</span>
+                </label>
+                <p class="text-muted mb-2">
+                    Choose the calculation method that suits you best.
+                </p>
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <div class="option-card selected text-center py-3 border rounded"
+                             data-value="regular" id="regularOption">
+                            <div class="option-icon calendar-icon mb-2"></div>
+                            <div class="option-text fw-bold">Regular menstrual cycle</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="option-card text-center py-3 border rounded"
+                             data-value="irregular" id="irregularOption">
+                            <div class="option-icon period-icon mb-2"></div>
+                            <div class="option-text fw-bold">Irregular menstrual cycle</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORM dùng chung -->
+            <form asp-action="Create" asp-controller="MenstrualCycles" method="post">
+                <input type="hidden" asp-for="CycleType" id="cycleTypeInput" value="regular" />
+
+                <!-- REGULAR FORM -->
+                <div id="regularForm" class="form-section active">
+                    <div class="setting-card">
+                        <label class="form-label">First day of your most recent menstrual period <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" asp-for="RegularCycle.StartDate" id="regularStartDate" />
+                        <span asp-validation-for="RegularCycle.StartDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Last day of your most recent menstrual period <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" asp-for="RegularCycle.EndDate" id="regularEndDate" />
+                        <span asp-validation-for="RegularCycle.EndDate" class="text-danger"></span>
+                        <div class="custom-error" id="regularDateError">
+                            The period between first day and last day must be at least 20 days.
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Number of menstruation days <span class="text-danger">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-select" asp-for="RegularCycle.PeriodLength">
+                                <option value="">-- Select --</option>
+                                @for (int i = 3; i <= 10; i++)
+                                {
+                                    <option value="@i">@i days</option>
+                                }
+                            </select>
+                        </div>
+                        <span asp-validation-for="RegularCycle.PeriodLength" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- IRREGULAR FORM -->
+                <div id="irregularForm" class="form-section">
+                    <div class="setting-card">
+                        <label class="form-label">First day of your most recent menstrual period <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" asp-for="IrregularCycle.StartDate" id="irregularStartDate" />
+                        <span asp-validation-for="IrregularCycle.StartDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Shortest menstrual cycle length <span class="text-danger">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-select" asp-for="IrregularCycle.ShortestCycleLength">
+                                <option value="">-- Select --</option>
+                                @for (int i = 21; i <= 35; i++)
+                                {
+                                    <option value="@i">@i days</option>
+                                }
+                            </select>
+                        </div>
+                        <span asp-validation-for="IrregularCycle.ShortestCycleLength" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Longest menstrual cycle length <span class="text-danger">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-select" asp-for="IrregularCycle.LongestCycleLength">
+                                <option value="">-- Select --</option>
+                                @for (int i = 21; i <= 45; i++)
+                                {
+                                    <option value="@i">@i days</option>
+                                }
+                            </select>
+                        </div>
+                        <span asp-validation-for="IrregularCycle.LongestCycleLength" class="text-danger"></span>
+                    </div>
+
+                    <div class="setting-card">
+                        <label class="form-label">Number of menstruation days <span class="text-danger">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-select" asp-for="IrregularCycle.PeriodLength">
+                                <option value="">-- Select --</option>
+                                @for (int i = 3; i <= 10; i++)
+                                {
+                                    <option value="@i">@i days</option>
+                                }
+                            </select>
+                        </div>
+                        <span asp-validation-for="IrregularCycle.PeriodLength" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="modal-btn text-end mt-3">
+                    <button type="submit" class="btn btn-md btn-primary-gradient rounded-pill">Calculate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const regularOption = document.getElementById('regularOption');
+        const irregularOption = document.getElementById('irregularOption');
+        const regularForm = document.getElementById('regularForm');
+        const irregularForm = document.getElementById('irregularForm');
+        const cycleTypeInput = document.getElementById('cycleTypeInput');
+
+        // Date validation elements
+        const regularStartDate = document.getElementById('regularStartDate');
+        const regularEndDate = document.getElementById('regularEndDate');
+        const regularDateError = document.getElementById('regularDateError');
+
+        regularOption.addEventListener('click', function () {
+            regularOption.classList.add('selected');
+            irregularOption.classList.remove('selected');
+            regularForm.classList.add('active');
+            irregularForm.classList.remove('active');
+            cycleTypeInput.value = 'regular';
+        });
+
+        irregularOption.addEventListener('click', function () {
+            irregularOption.classList.add('selected');
+            regularOption.classList.remove('selected');
+            irregularForm.classList.add('active');
+            regularForm.classList.remove('active');
+            cycleTypeInput.value = 'irregular';
+        });
+
+        // Function to validate date difference
+        function validateDateDifference(startDate, endDate, errorElement) {
+            if (startDate && endDate) {
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                const diffTime = Math.abs(end - start);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                if (diffDays < 20) {
+                    errorElement.style.display = 'block';
+                    return false;
+                } else {
+                    errorElement.style.display = 'none';
+                    return true;
+                }
+            }
+            errorElement.style.display = 'none';
+            return true;
+        }
+
+        // Add event listeners for real-time validation
+        if (regularStartDate && regularEndDate) {
+            regularStartDate.addEventListener('change', function() {
+                validateDateDifference(this.value, regularEndDate.value, regularDateError);
+            });
+
+            regularEndDate.addEventListener('change', function() {
+                validateDateDifference(regularStartDate.value, this.value, regularDateError);
+            });
+        }
+
+        // Form submission validation
+        document.querySelector('form').addEventListener('submit', function (e) {
+            const cycleType = document.getElementById('cycleTypeInput').value;
+
+            // Existing validation for irregular cycle
+            if (cycleType === 'irregular') {
+                const shortest = document.querySelector('[name="IrregularCycle.ShortestCycleLength"]').value;
+                const longest = document.querySelector('[name="IrregularCycle.LongestCycleLength"]').value;
+
+                if (shortest && longest && parseInt(shortest) > parseInt(longest)) {
+                    e.preventDefault();
+                    alert('Shortest cycle length cannot be longer than longest cycle length.');
+                    return;
+                }
+            }
+
+            // New validation for regular cycle date difference
+            if (cycleType === 'regular') {
+                const startDate = regularStartDate.value;
+                const endDate = regularEndDate.value;
+
+                if (startDate && endDate) {
+                    const start = new Date(startDate);
+                    const end = new Date(endDate);
+                    const diffTime = Math.abs(end - start);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                    if (diffDays < 20) {
+                        e.preventDefault();
+                        regularDateError.style.display = 'block';
+                        alert('The period between first day and last day must be at least 20 days.');
+                        return;
+                    }
+                }
+            }
+        });
+    });
+</script>

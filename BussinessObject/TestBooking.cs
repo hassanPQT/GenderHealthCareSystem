@@ -33,7 +33,7 @@ namespace BussinessObject
         public User Staff { get; set; }
         public ICollection<TestResult> TestResults { get; set; } = new List<TestResult>();
 
-        public virtual Payment Payment { get; set; } 
+        public virtual Payment Payment { get; set; }
 
         public virtual Feedback Feedback { get; set; }
     }

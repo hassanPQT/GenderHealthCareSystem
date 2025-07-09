@@ -27,11 +27,12 @@ namespace Repository.Repositories
 
         public async Task<User?> GetUserByIdAsync(Guid id)
         {
+
             return await _context.Users.FindAsync(id);
         }
 
         public async Task AddUserAsync(User user)
-        {
+        { 
             await _context.Users.AddAsync(user);
             await _context.SaveChangesAsync();
         }
@@ -57,5 +58,51 @@ namespace Repository.Repositories
             return await _context.Users
 				.FirstOrDefaultAsync(u => u.Email == email && !u.IsDeleted);
 		}
-	}
+
+        public async Task<User?> FindAccountById(Guid userId)
+		{
+			return await _context.Users.FirstOrDefaultAsync(u => u.UserId == userId);
+		}
+
+		public async Task<User?> UpdateAccount(User user)
+		{
+			var userToUpdate = await _context.Users.FindAsync(user.UserId);
+			if (userToUpdate == null)
+			{
+				Console.WriteLine("User not found.");
+				return null;
+			}
+
+			userToUpdate.FullName = user.FullName;
+			userToUpdate.Gender = user.Gender;
+			userToUpdate.Email = user.Email;
+			userToUpdate.PhoneNumber = user.PhoneNumber;
+			userToUpdate.Address = user.Address;
+			userToUpdate.Dob = user.Dob;
+			userToUpdate.Image = user.Image;
+
+			try
+			{
+				await _context.SaveChangesAsync();
+			}
+			catch (Exception ex)
+			{
+				Console.WriteLine($"Error saving changes: {ex.Message}");
+				return null;
+			}
+
+			return userToUpdate;
+		}
+	
+        public async Task<User?> GetUserByEmailAsync(string email)
+        {
+            return await _context.Users
+                .FirstOrDefaultAsync(u => u.Email == email && !u.IsDeleted);
+        }
+        public async Task<User?> GetUserByPhoneAsync(string phoneNumber)
+        {
+            return await _context.Users
+                .FirstOrDefaultAsync(u => u.PhoneNumber == phoneNumber && !u.IsDeleted);
+        }
+    }
 }

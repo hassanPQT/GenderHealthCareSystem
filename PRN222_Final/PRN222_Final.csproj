@@ -5,6 +5,16 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Models\AnswerQuestionDTO.cs" />
+    <Content Include="Models\CreateQuestionDTO.cs" />
+    <Content Include="Models\ErrorViewModel.cs" />
+    <Content Include="Models\LoginModel.cs" />
+    <Content Include="Models\RegisterModel.cs" />
+    <Content Include="Models\UpdateQuestionDTO.cs" />
+    <Content Include="Models\ViewModels.cs" />
+  </ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="CloudinaryDotNet" Version="1.27.4" />
 		<PackageReference Include="Google.Apis.Calendar.v3" Version="1.69.0.3746" />
@@ -26,5 +36,6 @@
 	</ItemGroup>
 	<ItemGroup>
 	  <Folder Include="wwwroot\static_web\" />
+	  <Folder Include="wwwroot\uploads\avatars\" />
 	</ItemGroup>
 </Project>
