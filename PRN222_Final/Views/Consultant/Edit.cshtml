@@ -7,7 +7,7 @@
 <h2 class="mb-4">Edit Consultant</h2>
 
 <div class="card shadow-sm p-4 col-md-8 mx-auto">
-    <form asp-action="Edit">
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
         <input type="hidden" asp-for="UserId" />
         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
@@ -69,10 +69,15 @@
                 <span asp-validation-for="Degree" class="text-danger"></span>
             </div>
 
-            <div class="col-md-12">
-                <label asp-for="Image" class="form-label"></label>
-                <input asp-for="Image" class="form-control" />
-                <span asp-validation-for="Image" class="text-danger"></span>
+            @if (!string.IsNullOrEmpty(Model.Image))
+            {
+                <div class="mb-3">
+                    <img src="~/uploads/avatars/@Model.Image" class="rounded-circle" style="width: 120px; height: 120px;" alt="Avatar" />
+                </div>
+            }
+            <div class="form-group">
+                <label for="avatarFile">Change Avatar</label>
+                <input type="file" name="avatarFile" class="form-control" />
             </div>
 
             <div class="col-md-12 form-check mt-3">
