@@ -8,6 +8,10 @@ using Repository.Repositories;
 using Service.IServices;
 using Service.Services;
 using System;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
+using PRN222_Final.Helpers;
+using CloudinaryDotNet;
 
 namespace PRN222_Final
 {
@@ -72,7 +76,8 @@ namespace PRN222_Final
                 options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
                 options.CallbackPath = "/signin-google";
                 options.SaveTokens = true;
-            });
+				options.Scope.Add("https://www.googleapis.com/auth/calendar.events");
+			});
             
             builder.Services.AddSession(options =>
             {
@@ -81,12 +86,32 @@ namespace PRN222_Final
                 options.Cookie.IsEssential = true;
             });
 
+            var cloudinarySettings = builder.Configuration.GetSection("Cloudinary");
+            var account = new Account(
+                cloudinarySettings["CloudName"],
+                cloudinarySettings["ApiKey"],
+                cloudinarySettings["ApiSecret"]
+            );
+            var cloudinary = new Cloudinary(account);
+            builder.Services.AddSingleton(cloudinary);
 
 
-			builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
+
+            builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
             builder.Services.AddScoped<IQuestionService, QuestionService>();
+            builder.Services.AddScoped<IDashboardService, DashboardService>();
+            builder.Services.AddScoped<ISlotRepository, SlotRepository>();
+            builder.Services.AddScoped<ISlotService, SlotService>();
+			builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
+            builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+            builder.Services.AddScoped<IGoogleMeetService, GoogleMeetService>();
+            builder.Services.AddScoped<CloudinaryStorageHelper, CloudinaryStorageHelper>();
 
-			var app = builder.Build();
+
+            
+            builder.Services.AddScoped<IDashboardService, DashboardService>();
+
+            var app = builder.Build();
 
 
 			

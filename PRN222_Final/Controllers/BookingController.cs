@@ -9,6 +9,7 @@ using Service.Services;
 using System.Data;
 using System.Web;
 using TestResultEntity = BussinessObject.TestResult;
+using System.Security.Claims;
 
 namespace PRN222_Final.Controllers
 {
@@ -18,9 +19,10 @@ namespace PRN222_Final.Controllers
         private readonly ITestBookingService _testBookingService;
         private readonly ITestResultService _testResultService;
         private readonly IUserService _userService;
-        private readonly IVnPayService _vnPayService;
+		private readonly IFeedbackService _feedbackService;
+		private readonly IVnPayService _vnPayService;
         private readonly IPaymentService _paymentService;
-		public BookingController(IServiceServices serviceServices, ITestBookingService testBookingService, ITestResultService testResultService, IUserService userService, IVnPayService vnPayService, IPaymentService paymentService)
+		public BookingController(IServiceServices serviceServices, ITestBookingService testBookingService, ITestResultService testResultService, IUserService userService, IVnPayService vnPayService, IPaymentService paymentService, IFeedbackService feedbackService)
 		{
 			_serviceServices = serviceServices;
 			_testBookingService = testBookingService;
@@ -28,6 +30,7 @@ namespace PRN222_Final.Controllers
 			_userService = userService;
 			_vnPayService = vnPayService;
             _paymentService = paymentService;
+			_feedbackService = feedbackService;
 		}
 
 		// GET: BookingController
@@ -302,6 +305,12 @@ namespace PRN222_Final.Controllers
                 }
                 
                 var testBookings = await _testBookingService.GetTestBookingsByUserIdAsync(currentUserId);
+                var feedbackMap = testBookings.ToDictionary(
+                    b => b.TestBookingId,
+                    b => b.Feedback != null
+                );
+
+                ViewBag.FeedbackMap = feedbackMap;
                 return View(testBookings);
             }
             catch (Exception ex)

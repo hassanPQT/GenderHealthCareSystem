@@ -59,7 +59,9 @@ namespace BussinessObject
 
         public string? Image { get; set; }
 
-        public bool IsDeleted { get; set; }
+		public decimal? PricePerHour { get; set; }
+
+		public bool IsDeleted { get; set; }
         public string Role { get; set; }
 
         [InverseProperty("User")]

@@ -25,6 +25,8 @@ namespace Repository
         public DbSet<MenstrualCycle> MenstrualCycles { get; set; }
         public DbSet<Question> Questions { get; set; }
 
+        public DbSet<Slot> Slots { get; set; }
+        public DbSet<AppointmentSlots> AppointmentSlots { get; set; }
         public DbSet<Payment> Payments { get; set; }
 		protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -227,8 +229,29 @@ namespace Repository
 
 
             });
+            modelBuilder.Entity<Slot>(entity =>
+            {
+                entity.ToTable("Slot");
+				entity.HasKey(e => e.SlotId);
+                entity.Property(e => e.SlotId).HasDefaultValueSql("NEWID()").ValueGeneratedOnAdd();
+			});
 
+            modelBuilder.Entity<AppointmentSlots>(entity =>
+            {
+                entity.ToTable("AppointmentSlots");
+				entity.HasKey(e => new { e.AppointmentId, e.SlotId });
 
+				entity.HasOne(e => e.Appointment)
+					  .WithMany(a => a.AppointmentSlots)
+					  .HasForeignKey(e => e.AppointmentId)
+					  .HasConstraintName("FK_AppointmentSlots_Appointment");
+
+				entity.HasOne(e => e.Slot)
+					  .WithMany(s => s.AppointmentSlots)
+					  .HasForeignKey(e => e.SlotId)
+					  .HasConstraintName("FK_AppointmentSlots_Slot");
+			});
+          
 
             modelBuilder.Entity<Blog>(entity =>
             {

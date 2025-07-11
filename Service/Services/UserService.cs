@@ -62,5 +62,10 @@ namespace Service.Services
         public Task<User?> GetUserByEmailAsync(string email) => _userRepository.GetUserByEmailAsync(email);
         public Task<User?> GetUserByAsync(Guid id) => _userRepository.GetUserByIdAsync(id);
         public Task<User?> GetUserByPhoneAsync(string phoneNumber) => _userRepository.GetUserByPhoneAsync(phoneNumber);
+
+        public async Task<List<User>> GetUsersByRoleAsync(string role)
+        {
+            return await _userRepository.GetUsersByRoleAsync(role);
+        }
     }
 }
