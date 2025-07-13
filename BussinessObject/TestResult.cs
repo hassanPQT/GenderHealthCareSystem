@@ -20,9 +20,9 @@ namespace BussinessObject
         [Required]
         public DateTime TestDate { get; set; }
 
-        [Required]
+        //[Required]
         public DateTime? SampleReceivedDate { get; set; }
-        [Required]
+        //[Required]
         public DateTime? ResultDate { get; set; }
         public bool Status { get; set; }
 

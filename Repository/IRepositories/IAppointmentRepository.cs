@@ -19,6 +19,7 @@ namespace Repository.IRepositories
 		Task<List<Appointment>> GetAppointmentsByUserAndStatus(Guid userId, string status);
 
 		Task<List<Appointment>> GetAppointmentsByConsultantAndStatus(Guid consultantId, string status);
+		Task UpdateStatus(Appointment appointment, string status);
 
 	}
 }

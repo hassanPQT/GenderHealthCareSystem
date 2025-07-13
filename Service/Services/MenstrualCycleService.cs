@@ -60,9 +60,9 @@ namespace Service.Services
 			// Chỉ tính PillReminder nếu chưa có
 			if (cycle.PillReminder == null)
 			{
-				//cycle.PillReminder = cycle.StartDate.AddDays(-1);
+				cycle.PillReminder = cycle.StartDate.AddDays(-1);
 				// test mail
-				cycle.PillReminder = DateOnly.FromDateTime(DateTime.Today);
+				//cycle.PillReminder = DateOnly.FromDateTime(DateTime.Today);
 			}
 		}
 		public List<(DateOnly Date, CycleDayType DayType)> GetExtendedCycleDayTypes(MenstrualCycle latestCycle, DateTime startRange, DateTime endRange)

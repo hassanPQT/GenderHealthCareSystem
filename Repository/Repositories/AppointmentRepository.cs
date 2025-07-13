@@ -99,5 +99,11 @@ namespace Repository.Repositories
 			}
 		}
 
+		public async Task UpdateStatus(Appointment  appointment, string status)
+		{
+			appointment.Status = status;
+			_context.Appointments.Update(appointment);
+			await _context.SaveChangesAsync();
+		}
 	}
 }

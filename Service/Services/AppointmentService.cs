@@ -52,5 +52,10 @@ namespace Service.Services
 		{
 			await _repo.Update(appointment);
 		}
+
+		public async Task UpdateStatus(Appointment appointment, string status)
+		{
+			await _repo.UpdateStatus(appointment, status);
+		}
 	}
 }

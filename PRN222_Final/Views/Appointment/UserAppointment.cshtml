@@ -188,8 +188,8 @@
 			<form method="get" action="/appointment/user">
 				<ul class="nav nav-pills inner-tab" id="pills-tab" role="tablist">
 					<li class="nav-item" role="presentation">
-						<button type="submit" name="status" value="WAITING_PAYMENT"
-								class="nav-link @(Context.Request.Query["status"] == "WAITING_PAYMENT" ? "active" : "")">
+						<button type="submit" name="status" value="WAITING_MEETING"
+								class="nav-link @(Context.Request.Query["status"] == "WAITING_MEETING" ? "active" : "")">
 							Upcoming
 						</button>
 					</li>
@@ -250,20 +250,6 @@
 									<li><i class="isax isax-call5"></i>@item.Consultant.PhoneNumber</li>
 								</ul>
 							</li>
-							@if(item.Status == Status.WAITING_PAYMENT.ToString())
-							{
-								<li class="appointment-action">
-									<ul>
-										<li>
-											<a asp-action="Update" asp-controller="Appointment" method="get" asp-route-id="@item.AppointmentId" class="text-success-icon me-2"><i class="fa-solid fa-pen-to-square"></i>
-											</a>
-										</li>
-										<li>
-											<a asp-action="Cancel" asp-controller="Appointment" asp-route-id="@item.AppointmentId" class="text-danger-icon"><i class="fa-solid fa-xmark"></i></a>
-										</li>
-									</ul>
-								</li>
-							}
 							<li class="appointment-detail-btn">
 								<a href="#"
 								   class="btn btn-md btn-primary-gradient view-detail-btn"
@@ -344,7 +330,12 @@
 			</div>
 		</div>
 	</div>
-
+	<div class="section">
+		<h3>Thanh toán</h3>
+		<div class="payment-box">
+			<button id="pay-now-btn" class="btn btn-primary">Thanh toán ngay</button>
+		</div>
+	</div>
 </div>
 
 <script>
@@ -352,7 +343,6 @@
 	const popup = document.getElementById("popup-detail");
 	const overlay = document.getElementById("popup-overlay");
 	const closeButtons = document.querySelectorAll("#popup-close, #popup-close-bottom");
-
 	viewButtons.forEach(btn => {
 		btn.addEventListener("click", function (e) {
 			e.preventDefault();
@@ -363,7 +353,8 @@
 			const meetingLink = document.getElementById("meeting-url");
 			meetingLink.href = meetingUrl;
 			meetingLink.textContent = "Tham gia cuộc họp";
-
+			const status = this.dataset.status;
+			const appointmentId = this.dataset.appointmentId;
 			popup.classList.add("show");
 			overlay.classList.add("show");
 		});

@@ -551,6 +551,14 @@
                                                 <span class="badge @(Model.TestBooking.Payment.Status == "COMPLETE" ? "bg-success" : "bg-warning")">
                                                     @Model.TestBooking.Payment.Status
                                                 </span> <br>
+                                                 @if (Model.TestBooking.Payment.Status == "PENDING")
+                                                {
+                                                  <a href="@Url.Action("RetryTestBookingPayment", "Booking", new { testBookingId = Model.TestBooking.TestBookingId })" 
+                                                   target="_blank" 
+                                                   class="btn btn-primary mt-2">
+                                                    Thanh toán ngay
+                                                </a>
+                                                 }
                                             </p>
                                         </div>
                                     </div>

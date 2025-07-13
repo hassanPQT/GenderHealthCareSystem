@@ -1,10 +1,12 @@
 ﻿using BussinessObject;
+using BussinessObject.DTO;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PRN222_Final.Helpers;
 using PRN222_Final.Models;
 using Repository.IRepositories;
 using Service.IServices;
+using Service.Services;
 using System.Reflection.Metadata;
 using System.Security.Claims;
 
@@ -16,13 +18,18 @@ namespace PRN222_Final.Controllers
 		private readonly ISlotService _slotService;
 		private readonly IAppointmentService _appointmentService;
 		private readonly IGoogleMeetService _googleService;
-
-		public AppointmentController(IUserService userService, ISlotService slotService, IAppointmentService appointmentService, IGoogleMeetService googleMeetService)
+		private readonly IVnPayService _vnPayService;
+		private readonly IPaymentService _paymentService;
+		private readonly ILogger<AppointmentController> _logger;
+		public AppointmentController(IUserService userService, ISlotService slotService, IAppointmentService appointmentService, IGoogleMeetService googleMeetService, IPaymentService paymentService, IVnPayService vnPayService, ILogger<AppointmentController> logger)
 		{
 			_userService = userService;
 			_slotService = slotService;
 			_appointmentService = appointmentService;
 			_googleService = googleMeetService;
+			_paymentService = paymentService;
+			_vnPayService = vnPayService;
+			_logger = logger;
 		}
 
 		public async Task<IActionResult> Index()
@@ -65,22 +72,34 @@ namespace PRN222_Final.Controllers
 			catch (Exception ex)
 			{
 
-				return StatusCode(500, ex.Message); // Trả về lỗi chi tiết để debug
+				return StatusCode(500, ex.Message); 
 			}
 		}
 
+
 		[HttpPost]
-		public async Task<IActionResult> Create( CreateAppointmentDTO request)
+		public async Task<IActionResult> Create(CreateAppointmentDTO request)
 		{
 			var consultant = await _userService.GetByIdAsync(Guid.Parse(request.ConsultantId));
 			var accessToken = HttpContext.Session.GetString("GoogleAccessToken");
 			var email = User.FindFirst(ClaimTypes.Email)?.Value;
 			var user = await _userService.GetUserByEmail(email);
+
 			if (user == null)
 			{
 				return NotFound("User not found");
 			}
-			var slotIds = request.SlotIds.Select(Guid.Parse).ToList();
+
+			_logger.LogInformation("Received SlotIds: {SlotIds}", string.Join(", ", request.SlotIds));
+			_logger.LogInformation("Received ConsultantId: {ConsultantId}", request.ConsultantId);
+			_logger.LogInformation("Received AppointmentDate: {AppointmentDate}", request.AppointmentDate);
+
+			var slotIds = request.SlotIds
+				.Where(id => Guid.TryParse(id, out _))
+				.Select(Guid.Parse)
+				.Distinct()
+				.ToList();
+
 			var slotInfos = await _slotService.GetSlotsByIdsAsync(slotIds);
 			var appointmentStartTime = slotInfos.Min(s => s.StartTime);
 			var appointmentEndTime = slotInfos.Max(s => s.EndTime);
@@ -89,12 +108,25 @@ namespace PRN222_Final.Controllers
 			var endDateTime = date.ToDateTime(appointmentEndTime);
 
 			var meetLink = await _googleService.CreateGoogleMeetLinkAsync(
-			accessToken,
-			consultant.Email,
-			startDateTime,
-			endDateTime,
-			"Cuộc hẹn với luật sư " + consultant.FullName
-);
+				accessToken,
+				consultant.Email,
+				startDateTime,
+				endDateTime,
+				"Cuộc hẹn với bác sĩ " + consultant.FullName
+			);
+
+			var slotCount = slotInfos.Count;
+			var pricePerHour = consultant.PricePerHour ?? 0;
+			var totalPrice = Math.Round(slotCount * pricePerHour, 0);
+
+
+			foreach (var slot in slotInfos)
+			{
+				var slotDuration = (slot.EndTime - slot.StartTime).TotalHours;
+				_logger.LogInformation("Slot {Start} - {End}: {Duration} hours", slot.StartTime, slot.EndTime, slotDuration);
+			}
+			
+			_logger.LogInformation("Total price: {Price}", totalPrice);
 
 			var appointmentId = Guid.NewGuid();
 
@@ -103,18 +135,79 @@ namespace PRN222_Final.Controllers
 				AppointmentId = appointmentId,
 				UserId = user.UserId,
 				ConsultantId = Guid.Parse(request.ConsultantId),
-				AppointmentDate = DateOnly.Parse(request.AppointmentDate),
+				AppointmentDate = date,
 				MeetingUrl = meetLink,
-				AppointmentSlots = request.SlotIds.Select(slotId => new AppointmentSlots
+				AppointmentSlots = slotIds.Select(slotId => new AppointmentSlots
 				{
-					SlotId = Guid.Parse(slotId),
-					AppointmentId = appointmentId 
+					SlotId = slotId,
+					AppointmentId = appointmentId
 				}).ToList(),
 				Note = request.Note,
 				Status = Status.WAITING_PAYMENT.ToString(),
 			};
+
 			await _appointmentService.AddAsync(appointment);
-			return RedirectToAction("GetAppointmentByUser");
+
+			var payment = new Payment
+			{
+				PaymentId = Guid.NewGuid(),
+				PaymentDate = DateOnly.FromDateTime(DateTime.Now),
+				PaymentMethod = "VNPay",
+				PaymentPrice = (double)totalPrice,
+				AppointmentId = appointmentId,
+				Status = Statuss.PENDING.ToString()
+			};
+			await _paymentService.CreatePaymentAsync(payment);
+
+			var paymentModel = new PaymentInformationModel
+			{
+				Amount = (double)totalPrice,
+				OrderType = "billpayment",
+				OrderDescription = $"Thanh toán lịch hẹn tư vấn {appointmentId}",
+				Name = user.FullName ?? "Khách hàng",
+				OrderId = appointmentId.ToString()
+			};
+
+			var paymentUrl = _vnPayService.CreatePaymentUrl(paymentModel, HttpContext, "APPOINTMENT");
+			return Redirect(paymentUrl);
+		}
+		[HttpGet]    
+		public async Task<IActionResult> PaymentCallbackVnpayAsync()
+		{
+			var response = _vnPayService.HandlePaymentCallback(Request.Query);
+
+			if (!response.Success)
+			{
+				TempData["ErrorMessage"] = "Thanh toán thất bại!";
+				return RedirectToAction("GetAppointmentByUser", "Appointment");
+			}
+
+			if (!Guid.TryParse(response.OrderId, out var appointmentId))
+			{
+				TempData["ErrorMessage"] = "Mã giao dịch không hợp lệ.";
+				return RedirectToAction("GetAppointmentByUser", "Appointment");
+			}
+
+			var payment = await _paymentService.GetPaymentByAppointmentIdAsync(appointmentId);
+			if (payment == null)
+			{
+				TempData["ErrorMessage"] = "Không tìm thấy giao dịch thanh toán.";
+				return RedirectToAction("GetAppointmentByUser", "Appointment");
+			}
+			// Cập nhật trạng thái thanh toán
+			payment.Status = Statuss.COMPLETE.ToString();
+			await _paymentService.UpdatePaymentAsync(payment);
+			var appointment = await _appointmentService.GetById(appointmentId);
+			if (appointment == null)
+			{
+				TempData["ErrorMessage"] = "Không tìm thấy cuộc hẹn.";
+				return RedirectToAction("GetAppointmentByUser", "Appointment");
+			}
+			// Cập nhật trạng thái cuộc hẹn
+			appointment.Status = Status.WAITING_MEETING.ToString();
+			await _appointmentService.UpdateStatus(appointment, Status.WAITING_MEETING.ToString());
+			TempData["SuccessMessage"] = "Thanh toán thành công cho cuộc hẹn!";
+			return RedirectToAction("GetAppointmentByUser", "Appointment");
 		}
 
 		[HttpGet]
