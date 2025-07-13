@@ -72,7 +72,7 @@ namespace PRN222_Final.Controllers
 			catch (Exception ex)
 			{
 
-				return StatusCode(500, ex.Message); // Trả về lỗi chi tiết để debug
+				return StatusCode(500, ex.Message); 
 			}
 		}
 
@@ -171,8 +171,6 @@ namespace PRN222_Final.Controllers
 			var paymentUrl = _vnPayService.CreatePaymentUrl(paymentModel, HttpContext, "APPOINTMENT");
 			return Redirect(paymentUrl);
 		}
-
-
 		[HttpGet]    
 		public async Task<IActionResult> PaymentCallbackVnpayAsync()
 		{
@@ -199,7 +197,15 @@ namespace PRN222_Final.Controllers
 			// Cập nhật trạng thái thanh toán
 			payment.Status = Statuss.COMPLETE.ToString();
 			await _paymentService.UpdatePaymentAsync(payment);
-
+			var appointment = await _appointmentService.GetById(appointmentId);
+			if (appointment == null)
+			{
+				TempData["ErrorMessage"] = "Không tìm thấy cuộc hẹn.";
+				return RedirectToAction("GetAppointmentByUser", "Appointment");
+			}
+			// Cập nhật trạng thái cuộc hẹn
+			appointment.Status = Status.WAITING_MEETING.ToString();
+			await _appointmentService.UpdateStatus(appointment, Status.WAITING_MEETING.ToString());
 			TempData["SuccessMessage"] = "Thanh toán thành công cho cuộc hẹn!";
 			return RedirectToAction("GetAppointmentByUser", "Appointment");
 		}

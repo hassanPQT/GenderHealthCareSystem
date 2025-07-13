@@ -522,6 +522,40 @@ namespace PRN222_Final.Controllers
 				return RedirectToAction("MyTestBookings", "Booking");
 			}
 		}
+		[HttpGet]
+		public async Task<IActionResult> RetryTestBookingPayment(Guid testBookingId)
+		{
+			var testBooking = await _testBookingService.GetTestBookingByIdAsync(testBookingId);
+			if (testBooking == null)
+			{
+				TempData["ErrorMessage"] = "Test Booking không tồn tại.";
+				return RedirectToAction(nameof(MyTestBookings));
+			}
 
+			var payment = await _paymentService.GetPaymentByBookingIdAsync(testBookingId);
+			if (payment == null)
+			{
+				TempData["ErrorMessage"] = "Không tìm thấy thông tin thanh toán cho Test Booking.";
+				return RedirectToAction(nameof(MyTestBookings));
+			}
+
+			if (payment.Status == Statuss.COMPLETE.ToString())
+			{
+				TempData["SuccessMessage"] = "Đơn đã được thanh toán rồi.";
+				return RedirectToAction(nameof(MyTestBookings));
+			}
+
+			var paymentInfo = new PaymentInformationModel
+			{
+				Amount = payment.PaymentPrice,
+				OrderType = "billpayment",
+				OrderDescription = $"paymentfortestbooking_{testBookingId}",
+				Name = "Booking Test",
+				OrderId = testBookingId.ToString()
+			};
+
+			var paymentUrl = _vnPayService.CreatePaymentUrl(paymentInfo, HttpContext, "TESTBOOKING");
+			return Redirect(paymentUrl);
+		}
 	}
 }
