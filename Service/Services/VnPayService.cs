@@ -20,7 +20,7 @@ namespace Service.Services
         _config = config;
     }
 
-    public string CreatePaymentUrl(PaymentInformationModel model, HttpContext context)
+    public string CreatePaymentUrl(PaymentInformationModel model, HttpContext context, string transactionType)
     {
         var vnPay = new VnPayLibrary();
         var timeNow = DateTime.Now;
@@ -40,7 +40,13 @@ namespace Service.Services
 			vnPay.AddRequestData("vnp_OrderInfo", model.OrderDescription);
 			vnPay.AddRequestData("vnp_TxnRef", model.OrderId ?? Guid.NewGuid().ToString());
 			vnPay.AddRequestData("vnp_OrderType", model.OrderType ?? "other");
-			vnPay.AddRequestData("vnp_ReturnUrl", _config["Vnpay:ReturnUrl"]);
+			string returnUrl = transactionType switch
+			{
+				"APPOINTMENT" => _config["Vnpay:ReturnUrlAppointment"],
+				"TESTBOOKING" => _config["Vnpay:ReturnUrlTestBooking"],
+				_ => _config["Vnpay:ReturnUrlAppointment"]
+			};
+			vnPay.AddRequestData("vnp_ReturnUrl", returnUrl);
 
 			Console.WriteLine("VNPay TmnCode: " + _config["Vnpay:TmnCode"]);
 

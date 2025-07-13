@@ -12,5 +12,6 @@ namespace Repository.IRepositories
 		Task CreatePaymentAsync(Payment payment);
 		Task<Payment> GetPaymentByBookingIdAsync(Guid bookingId);
 		Task UpdatePaymentAsync(Payment payment);
+		Task<Payment?> GetPaymentByAppointmentIdAsync(Guid appointmentId);
 	}
 }

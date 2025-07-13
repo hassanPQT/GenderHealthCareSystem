@@ -21,6 +21,9 @@ namespace Service.Services
 		public Task CreatePaymentAsync(Payment payment)
 			=> _paymentRepository.CreatePaymentAsync(payment);
 
+		public Task<Payment?> GetPaymentByAppointmentIdAsync(Guid appointmentId)
+		    => _paymentRepository.GetPaymentByAppointmentIdAsync(appointmentId);
+
 		public Task<Payment> GetPaymentByBookingIdAsync(Guid bookingId)
 			=> _paymentRepository.GetPaymentByBookingIdAsync(bookingId);
 

@@ -224,7 +224,7 @@ namespace PRN222_Final.Controllers
 						Console.WriteLine($"  OrderDescription: {paymentInfo.OrderDescription}");
 
 						// Có thể set txnRef là chính BookingId để sau map lại
-						var paymentUrl = _vnPayService.CreatePaymentUrl(paymentInfo, HttpContext);
+						var paymentUrl = _vnPayService.CreatePaymentUrl(paymentInfo, HttpContext, "TESTBOOKING");
 						Console.WriteLine("VNPay URL: " + paymentUrl);
 
 						return Redirect(paymentUrl);

@@ -10,7 +10,7 @@ namespace Service.IServices
 {
 	public interface IVnPayService
 	{
-		public string CreatePaymentUrl(PaymentInformationModel model, HttpContext context);
+		public string CreatePaymentUrl(PaymentInformationModel model, HttpContext context, string transactionType);
 	     PaymentResponseModel HandlePaymentCallback(IQueryCollection collection);
 
 	}

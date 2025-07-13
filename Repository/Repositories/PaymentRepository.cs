@@ -24,6 +24,12 @@ namespace Repository.Repositories
 			await _context.SaveChangesAsync();
 		}
 
+		public async Task<Payment?> GetPaymentByAppointmentIdAsync(Guid appointmentId)
+		{
+			return await _context.Payments
+			.FirstOrDefaultAsync(p => p.AppointmentId == appointmentId);
+		}
+
 		public async Task<Payment> GetPaymentByBookingIdAsync(Guid bookingId)
 		{
 			return await _context.Payments.FirstOrDefaultAsync(p => p.TestBookingId == bookingId);

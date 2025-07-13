@@ -134,7 +134,121 @@
 				border-color: #007bff;
 				box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
 			}
+	    
+		.consultant-cards-container {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 20px;
+			justify-content: center;
+		}
 
+		.consultant-card {
+			width: 220px !important;
+			border: 2px solid #e0e0e0 !important;
+			border-radius: 15px !important;
+			transition: all 0.3s ease !important;
+			cursor: pointer;
+			position: relative;
+			background: white !important;
+			box-shadow: 0 4px 8px rgba(0,0,0,0.1) !important;
+		}
+
+			.consultant-card:hover {
+				border-color: #66bfff !important;
+				transform: translateY(-5px) !important;
+				box-shadow: 0 8px 20px rgba(102,191,255,0.3) !important;
+			}
+
+			.consultant-card.selected {
+				border-color: #3399ff !important;
+				background: linear-gradient(135deg, #66bfff 0%, #3399ff 100%) !important;
+				color: white !important;
+				transform: translateY(-5px) !important;
+				box-shadow: 0 8px 20px rgba(102,191,255,0.4) !important;
+			}
+
+				.consultant-card.selected label {
+					color: white !important;
+				}
+
+		/* Avatar styling */
+		.consultant-avatar {
+			width: 100px !important;
+			height: 100px !important;
+			border-radius: 50% !important;
+			object-fit: cover !important;
+			margin: 0 auto 15px !important;
+			display: block !important;
+			border: 3px solid #f8f9fa !important;
+			transition: all 0.3s ease !important;
+		}
+
+		/* .consultant-card:hover .consultant-avatar {
+			border-color: #007bff !important;
+			transform: scale(1.05) !important;
+		} */
+
+		.consultant-card.selected .consultant-avatar {
+			border-color: white !important;
+		}
+
+		/* Radio button styling */
+		.consultant-card .form-check-input {
+			position: absolute !important;
+			top: 10px !important;
+			right: 10px !important;
+			width: 20px !important;
+			height: 20px !important;
+			border: 2px solid #007bff !important;
+			background: white !important;
+		}
+
+		.consultant-card.selected .form-check-input {
+			background: white !important;
+			border-color: white !important;
+		}
+
+			.consultant-card.selected .form-check-input:checked {
+				background: white !important;
+				border-color: white !important;
+			}
+
+		/* Name styling */
+		.consultant-name {
+			font-size: 1.2rem !important;
+			font-weight: 600 !important;
+			margin-bottom: 10px !important;
+			color: #2c3e50 !important;
+			transition: color 0.3s ease !important;
+		}
+
+		.consultant-card.selected .consultant-name {
+			color: white !important;
+		}
+
+		/* Selection indicator */
+		.selection-check {
+			position: absolute;
+			top: 15px;
+			right: 15px;
+			width: 25px;
+			height: 25px;
+			border-radius: 50%;
+			background: #007bff;
+			color: white;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 12px;
+			opacity: 0;
+			transform: scale(0);
+			transition: all 0.3s ease;
+		}
+
+		.consultant-card.selected .selection-check {
+			opacity: 1;
+			transform: scale(1);
+		}
 	</style>
 </head>
 <body>
@@ -185,71 +299,65 @@
 										</div>
 									</div>
 								</li>
-
-								@* <li>
+									
+								<li>
+									<div class="profile-step">
+										<span class="multi-steps">3</span>
+										<div class="step-section">
+											<h6> Review and Payment</h6>
+										</div>
+									</div>
+								</li>
+								<li>
 									<div class="profile-step">
 										<span class="multi-steps">4</span>
 										<div class="step-section">
-											<h6>Payment</h6>
+											<h6>Complete</h6>
 										</div>
 									</div>
-								</li> *@
+								</li>
 
 							</ul>
 						</div>
 						<div class="booking-widget multistep-form mb-5">
 							<form asp-controller="Appointment" asp-action="Create" method="post">
-								<input type="hidden" name="consultantId" id="consultantId" />
-								<input type="hidden" name="appointmentDate" id="appointmentDate" />
-@* 								 <input type="hidden" name="SlotIds" id="hiddenSlotIds" />
- *@
-								<fieldset id="first">
+								<input type="hidden" name="ConsultantId" id="consultantId" />
+								<input type="hidden" name="AppointmentDate" id="appointmentDate" />
+								<input type="hidden" name="SlotIds" id="hiddenSlotIds" />
+								<input type="hidden" name="Note" id="hiddenNote" />
+
+								<fieldset id="step1" style="display:block;">
 									<div class="card booking-card mb-0">
-										@* 									 <div class="card-header">
-										<div class="booking-header pb-0">
-										<div class="card mb-0">
-										<div class="card-body">
-										<div class="d-flex align-items-center flex-wrap rpw-gap-2 flex-wrap row-gap-2">
-										<span class="avatar avatar-xxxl avatar-rounded me-2 flex-shrink-0"><img src="~/user-assets/assets/img/clients/client-15.jpg" alt=""></span>
-										<div>
-										<h4 class="mb-1">Dr. Michael Brown <span class="badge bg-orange fs-12"><i class="fa-solid fa-star me-1"></i>5.0</span></h4>
-										<p class="text-indigo mb-3 fw-medium">Psychologist</p>
-										<p class="mb-0"><i class="isax isax-location me-2"></i>5th Street - 1011 W 5th St, Suite 120, Austin, TX 78703</p>
-										</div>
-										</div>
-										</div>
-										</div>
-										</div>
-										</div> *@
 										<h6 class="mb-3">Consultant</h6>
 										@if (consultants != null)
 										{
-											<div class="d-flex flex-wrap gap-3">
+											<div class="consultant-cards-container">
 												@foreach (var item in consultants)
 												{
-													<div class="card text-center shadow-sm p-3 position-relative" style="width: 200px; border: 1px solid #007bff; border-radius: 10px;">
+													<div class="card text-center shadow-sm p-3 position-relative consultant-card"
+														 data-consultant="@item.UserId"
+														 style="width: 220px; border-radius: 15px;">
 														<input class="form-check-input position-absolute top-0 end-0 m-2"
-															   name="selectedConsultant" type="radio" id="@item.UserId" value="@item.UserId" />
-
+															   name="selectedConsultant"
+															   type="radio"
+															   id="consultant_@item.UserId"
+															   value="@item.UserId" />
+														<div class="selection-check">✓</div>
 														<img src="~/user-assets/assets/img/doctors/doctor-04.jpg"
-															 class="rounded-circle mb-2"
-															 alt=""
-															 style="width: 100px; height: 100px; object-fit: cover;" />
-
-														<label class="fw-bold d-block" for="@item.UserId">@item.FullName</label>
+															 class="consultant-avatar"
+															 alt="@item.FullName" />
+														<label class="fw-bold d-block consultant-name" for="consultant_@item.UserId">
+															@item.FullName
+														</label>
+														<label class="text-muted small">
+															@(item.PricePerHour.HasValue ? String.Format("{0:#,##0} VNĐ/hour", item.PricePerHour.Value) : "Chưa cập nhật giá")
+														</label>
 													</div>
 												}
 											</div>
 										}
-
-
-
 										<div class="card-footer">
 											<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
-												<a href="javascript:void(0);" class="btn btn-md btn-dark inline-flex align-items-center rounded-pill">
-													<i class="isax isax-arrow-left-2 me-1"></i>
-													Back
-												</a>
 												<a href="javascript:void(0);" class="btn btn-md btn-primary-gradient next_btns inline-flex align-items-center rounded-pill"
 												   id="next-to-date">
 													Select Date and Time
@@ -259,7 +367,8 @@
 										</div>
 									</div>
 								</fieldset>
-								<fieldset>
+
+								<fieldset id="step2" style="display:none;">
 									<div class="card booking-card mb-0">
 										<div class="card-body booking-body">
 											<div class="card mb-0">
@@ -274,42 +383,46 @@
 														</div>
 														<div class="col-lg-7">
 															<div class="card booking-wizard-slots">
-																<div class="card-body" id="slots-container">
-																</div>
+																<div class="card-body" id="slots-container"></div>
 																<div>
 																	<label>Reason for book appointment</label>
 																	<textarea name="note" rows="4" required></textarea>
 																</div>
 															</div>
-
 														</div>
 													</div>
 												</div>
 											</div>
 										</div>
-										<div class="card-footer">
-											<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
-												<a href="javascript:void(0);" class="btn btn-md btn-dark prev_btns inline-flex align-items-center rounded-pill">
-													<i class="isax isax-arrow-left-2 me-1"></i>
-													Back
-												</a>
-												<button type="submit" id="confirm-btn" class="btn btn-primary">Confirm</button>
-											</div>
+										<div class="d-flex align-items-center flex-wrap rpw-gap-2 justify-content-between">
+											<a href="javascript:void(0);" class="btn btn-md btn-dark back-btn rounded-pill" data-current="step2" data-prev="step1" data-progress="0">
+												<i class="isax isax-arrow-left-2 me-1"></i>Back
+											</a>
+											<button type="button" id="confirm-btn" class="btn btn-primary">Next</button>
+										</div>
+									</div>
+								</fieldset>
+								<fieldset id="step3" style="display:none;">
+									<div class="card booking-card mb-0">
+										<div class="card-body">
+											<h5 class="mb-3">Review Appointment</h5>
+											<p><strong>Consultant:</strong> <span id="review-consultant-name"></span></p>
+											<p><strong>Date:</strong> <span id="review-date"></span></p>
+											<p><strong>Time:</strong> <span id="review-time-range"></span></p>
+											<p><strong>Note:</strong> <span id="review-note"></span></p>
+											<p><strong>Price:</strong> <span id="review-price"></span></p>
+										</div>
+										<div class="card-footer d-flex justify-content-between">
+
+											<a href="javascript:void(0);" class="btn btn-md btn-dark back-btn rounded-pill" data-current="step3" data-prev="step2" data-progress="1">
+												<i class="isax isax-arrow-left-2 me-1"></i>Back
+											</a>
+											<button type="submit" class="btn btn-success rounded-pill">Thanh toán ngay</button>
 										</div>
 									</div>
 								</fieldset>
 							</form>
-							
-							
-					
 						</div>
-						<div class="text-center">
-							<p class="mb-0">Copyright © 2025. All Rights Reserved, Doccure</p>
-						</div>
-					</div>
-				</div>
-
-
 			</div>
 		</div>
 		<!-- /Terms -->
@@ -427,7 +540,7 @@
 			container.querySelectorAll(".slot-checkbox").forEach(checkbox => {
 				checkbox.addEventListener("change", function () {
 					const label = container.querySelector(`label[for="${this.id}"]`);
-					const slotId = this.value; 
+					const slotId = this.value;
 
 					if (this.checked) {
 						label.classList.add("slot-selected");
@@ -445,11 +558,199 @@
 
 
 		}
-		// document.getElementById("confirm-btn").addEventListener("click", function () {
-		// 	document.getElementById("hiddenSlotIds").value = selectedSlotIds;
-		// 	console.log("Final slot ids to submit:", document.getElementById("hiddenSlotIds").value);
-		// });
+				document.addEventListener('DOMContentLoaded', function() {
+					bindConsultantCardEvents();
+					bindConfirmButton();
+					bindBackButtons();
+				});
 
+				function bindConsultantCardEvents() {
+					const consultantCards = document.querySelectorAll('.consultant-card');
+
+					consultantCards.forEach(card => {
+						card.addEventListener('click', function() {
+							const consultantId = this.dataset.consultant;
+							const radio = document.getElementById(`consultant_${consultantId}`);
+
+							consultantCards.forEach(c => c.classList.remove('selected'));
+							this.classList.add('selected');
+							if (radio) radio.checked = true;
+
+							selectedConsultantId = consultantId;
+							document.getElementById("consultantId").value = consultantId;
+						});
+					});
+
+					document.querySelectorAll('input[name="selectedConsultant"]').forEach(radio => {
+						radio.addEventListener('change', function() {
+							if (this.checked) {
+								const consultantId = this.value;
+								const card = document.querySelector(`[data-consultant="${consultantId}"]`);
+
+								consultantCards.forEach(c => c.classList.remove('selected'));
+								if (card) card.classList.add('selected');
+
+								selectedConsultantId = consultantId;
+								document.getElementById("consultantId").value = consultantId;
+							}
+						});
+					});
+				}
+
+				function bindConfirmButton() {
+					document.getElementById("confirm-btn")?.addEventListener("click", function() {
+						const note = document.querySelector('textarea[name="note"]').value.trim();
+						if (!note) return alert("Vui lòng nhập lý do đặt lịch!");
+						if (!selectedConsultantId) return alert("Vui lòng chọn nhân viên tư vấn!");
+						if (selectedSlotIds.length === 0) return alert("Vui lòng chọn khung giờ!");
+
+						document.getElementById("hiddenSlotIds").value = selectedSlotIds;
+						document.getElementById("hiddenNote").value = note;
+
+						const consultantName = document.querySelector(".consultant-card.selected .consultant-name")?.innerText || "Chưa chọn";
+						const date = document.getElementById("appointmentDate").value;
+						document.getElementById("review-consultant-name").innerText = consultantName;
+						document.getElementById("review-date").innerText = date;
+						document.getElementById("review-note").innerText = note;
+						document.getElementById("review-time-range").innerText = `${selectedSlotIds.length} khung giờ`;
+
+						const priceText = document.querySelector(".consultant-card.selected .text-muted")?.innerText;
+						const pricePerHour = priceText ? parseFloat(priceText.match(/([\d.,]+)/)?.[1].replace(/,/g, "")) : 0;
+						const estimatedPrice = Math.round(pricePerHour * selectedSlotIds.length);
+						document.getElementById("review-price").innerText = estimatedPrice.toLocaleString("vi-VN") + " VNĐ";
+
+						goToStep("step2", "step3", 2);
+					});
+				}
+
+				function bindBackButtons() {
+					document.querySelectorAll(".back-btn").forEach(btn => {
+						btn.addEventListener("click", function() {
+							const currentStep = this.dataset.current;
+							const prevStep = this.dataset.prev;
+							const progressIndex = parseInt(this.dataset.progress);
+
+							goToStep(currentStep, prevStep, progressIndex);
+							restoreState(prevStep);
+						});
+					});
+				}
+
+				function goToStep(currentStepId, nextStepId, progressIndex) {
+					document.querySelectorAll('fieldset').forEach(fs => fs.style.display = 'none');
+					document.getElementById(nextStepId).style.display = 'block';
+
+					document.querySelectorAll("#progressbar2 li").forEach((step, i) => {
+						step.classList.toggle("progress-active", i <= progressIndex);
+					});
+				}
+
+				function restoreState(stepId) {
+					if (stepId === "step1") restoreStep1State();
+					else if (stepId === "step2") restoreStep2State();
+				}
+
+				function restoreStep1State() {
+					if (!selectedConsultantId) {
+						const checkedRadio = document.querySelector('input[name="selectedConsultant"]:checked');
+						if (checkedRadio) selectedConsultantId = checkedRadio.value;
+					}
+
+					if (selectedConsultantId) {
+						const radio = document.querySelector(`input[name="selectedConsultant"][value="${selectedConsultantId}"]`);
+						if (radio) {
+							radio.checked = true;
+							const card = radio.closest('.consultant-card');
+							if (card) card.classList.add('selected');
+						}
+					}
+				}
+
+				function restoreStep2State() {
+					document.querySelector('textarea[name="note"]').value = document.getElementById("hiddenNote").value;
+
+					if (selectedConsultantId) {
+						const radio = document.querySelector(`input[name="selectedConsultant"][value="${selectedConsultantId}"]`);
+						if (radio) {
+							radio.checked = true;
+							radio.closest('.consultant-card').classList.add('selected');
+						}
+					}
+
+					if (!$('#datetimepickershow').data("DateTimePicker")) {
+						$('#datetimepickershow').datetimepicker({
+							format: 'YYYY-MM-DD',
+							useCurrent: true,
+							inline: true
+						});
+
+						$('#datetimepickershow').on("dp.change", function(e) {
+							const selectedDate = e.date.format("YYYY-MM-DD");
+							document.getElementById("appointmentDate").value = selectedDate;
+							fetchSlots(selectedConsultantId, selectedDate);
+						});
+					}
+
+					const date = document.getElementById("appointmentDate").value;
+					if (selectedConsultantId && date) {
+						$('#datetimepickershow').data("DateTimePicker").date(moment(date));
+						fetchSlots(selectedConsultantId, date);
+					}
+				}
+
+				function restoreSelectedSlots() {
+					document.querySelectorAll('.slot-checkbox').forEach(cb => {
+						cb.checked = selectedSlotIds.includes(cb.value);
+						const label = document.querySelector(`label[for="${cb.id}"]`);
+						if (label) {
+							label.classList.toggle("slot-selected", cb.checked);
+						}
+					});
+				}
+
+				function fetchSlots(consultantId, date) {
+					fetch("/Appointment/GetSlots", {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify({ consultantId, date })
+					})
+					.then(res => res.json())
+					.then(slots => {
+						renderSlots(slots);
+						restoreSelectedSlots();
+					})
+					.catch(err => console.error("Fetch error:", err));
+				}
+			
+		// Handle consultant card selection
+		document.addEventListener('DOMContentLoaded', function () {
+			const consultantCards = document.querySelectorAll('.consultant-card');
+
+			consultantCards.forEach(card => {
+				card.addEventListener('click', function () {
+					const consultantId = this.dataset.consultant;
+					const radio = document.getElementById(`consultant_${consultantId}`);
+					consultantCards.forEach(c => c.classList.remove('selected'));
+					this.classList.add('selected');
+					radio.checked = true;
+					selectedConsultantId = consultantId;
+					document.getElementById("consultantId").value = consultantId;
+				});
+			});
+
+			document.querySelectorAll('input[name="selectedConsultant"]').forEach(radio => {
+				radio.addEventListener('change', function () {
+					if (this.checked) {
+						const consultantId = this.value;
+						const card = document.querySelector(`[data-consultant="${consultantId}"]`);
+						consultantCards.forEach(c => c.classList.remove('selected'));
+						if (card) card.classList.add('selected');
+						selectedConsultantId = consultantId;
+						document.getElementById("consultantId").value = consultantId;
+					}
+				});
+			});
+		});
 
 
 
