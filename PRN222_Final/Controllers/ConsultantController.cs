@@ -142,6 +142,7 @@ namespace PRN222_Final.Controllers
 					existingUser.Password = user.Password;
 				}
 
+
 				if (avatarFile != null && avatarFile.Length > 0)
 				{
 					try
@@ -159,6 +160,8 @@ namespace PRN222_Final.Controllers
 				try
 				{
 					await _userService.UpdateAsync(existingUser); 
+
+					await _userService.UpdateAsync(existingUser); 
 					return RedirectToAction(nameof(Index));
 				}
 				catch (DbUpdateConcurrencyException)
@@ -166,6 +169,8 @@ namespace PRN222_Final.Controllers
 					throw;
 				}
 			}
+
+
 
 			user.Image = existingUser.Image;
 			return View(user);
