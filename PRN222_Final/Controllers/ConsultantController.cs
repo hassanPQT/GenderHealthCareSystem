@@ -115,71 +115,70 @@ namespace PRN222_Final.Controllers
             return View(user);
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(Guid id, User user, IFormFile? avatarFile)
-        {
-            if (id != user.UserId) return NotFound();
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		public async Task<IActionResult> Edit(Guid id, User user, IFormFile? avatarFile)
+		{
+			if (id != user.UserId) return NotFound();
 
-            if (ModelState.IsValid)
-            {
-                var existingUser = await _context.Users
-                    .AsNoTracking()
-                    .FirstOrDefaultAsync(u => u.UserId == id);
+			var existingUser = await _userService.GetByIdAsync(id);
 
-                if (existingUser == null || existingUser.IsDeleted || existingUser.Role != "CONSULTANT")
-                    return NotFound();
+			if (existingUser == null || existingUser.IsDeleted || existingUser.Role != "CONSULTANT")
+				return NotFound();
 
-                // Giữ nguyên mật khẩu nếu không nhập mới
-                if (string.IsNullOrWhiteSpace(user.Password))
-                {
-                    user.Password = existingUser.Password;
-                }
+			if (ModelState.IsValid)
+			{
+				existingUser.FullName = user.FullName;
+				existingUser.Email = user.Email;
+				existingUser.PhoneNumber = user.PhoneNumber;
+				existingUser.Address = user.Address;
+				existingUser.Dob = user.Dob;
+				existingUser.Degree = user.Degree;
+				existingUser.PricePerHour = user.PricePerHour;
+				existingUser.Gender = user.Gender;
 
-                // Xử lý upload ảnh mới nếu có
-                if (avatarFile != null && avatarFile.Length > 0)
-                {
-                    try
-                    {
-                        // Upload lên Cloudinary
-                        var imageUrl = await _cloudinaryHelper.UploadImage(avatarFile);
-                        user.Image = imageUrl; // Lưu URL Cloudinary vào DB
-                    }
-                    catch (Exception ex)
-                    {
-                        ModelState.AddModelError("", $"Image upload failed: {ex.Message}");
-                        return View(user);
-                    }
-                }
-                else
-                {
-                    // Nếu không upload ảnh mới, giữ nguyên URL cũ
-                    user.Image = existingUser.Image;
-                }
+				if (!string.IsNullOrWhiteSpace(user.Password))
+				{
+					existingUser.Password = user.Password;
+				}
 
-                try
-                {
-                    _context.Update(user);
-                    await _context.SaveChangesAsync();
-                    return RedirectToAction(nameof(Index));
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!_context.Users.Any(u => u.UserId == user.UserId))
-                        return NotFound();
-                    throw;
-                }
-            }
+				if (avatarFile != null && avatarFile.Length > 0)
+				{
+					try
+					{
+						var imageUrl = await _cloudinaryHelper.UploadImage(avatarFile);
+						existingUser.Image = imageUrl;
+					}
+					catch (Exception ex)
+					{
+						ModelState.AddModelError("", $"Image upload failed: {ex.Message}");
+						return View(existingUser);
+					}
+				}
 
-            return View(user);
-        }
+				try
+				{
+					await _userService.UpdateAsync(existingUser); 
+					return RedirectToAction(nameof(Index));
+				}
+				catch (DbUpdateConcurrencyException)
+				{
+					throw;
+				}
+			}
+
+			user.Image = existingUser.Image;
+			return View(user);
+		}
 
 
 
 
 
-        // === DELETE ===
-        public async Task<IActionResult> Delete(Guid? id)
+
+
+		// === DELETE ===
+		public async Task<IActionResult> Delete(Guid? id)
         {
             if (id == null) return NotFound();
 
