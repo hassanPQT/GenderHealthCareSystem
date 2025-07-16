@@ -45,8 +45,8 @@ namespace PRN222_Final.Controllers
             return View(consultants);
         }
 
-        // === CREATE CONSULTANT ===
-        public IActionResult CreateConsultant()
+		// === CREATE CONSULTANT ===
+		public IActionResult CreateConsultant()
         {
             return View("Create", new User { Role = "CONSULTANT" }); // Views/Consultant/Create.cshtml
         }

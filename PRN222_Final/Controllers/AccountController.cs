@@ -203,7 +203,7 @@ namespace PRN222_Final.Controllers
                         Degree = "None",
                         IsDeleted = false
                     };
-                    await _userService.AddConsultantAsync(user);
+                    await _userService.AddUserAsync(user);
                 }
 
                 // Create claims
