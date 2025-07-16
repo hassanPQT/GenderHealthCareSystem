@@ -37,8 +37,9 @@ namespace Repository
                 entity.Property(e => e.UserId).HasDefaultValueSql("NEWID()").ValueGeneratedOnAdd();
                 entity.HasIndex(e => e.Email).IsUnique();
                 entity.HasIndex(e => e.Username).IsUnique();
+                entity.Property(e => e.PricePerHour).HasColumnType("decimal(18,2)");
 
-                entity.HasMany(e => e.Blogs)
+				entity.HasMany(e => e.Blogs)
                       .WithOne(b => b.User)
                       .HasForeignKey(b => b.UserId)
                       .HasConstraintName("FK_Blog_User");
