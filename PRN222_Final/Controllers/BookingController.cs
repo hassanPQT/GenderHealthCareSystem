@@ -33,7 +33,9 @@ namespace PRN222_Final.Controllers
 			_feedbackService = feedbackService;
 		}
 
-		// GET: BookingController
+		/// <summary>
+		/// Guest/Customer - Xem thông tin dịch vụ xét nghiệm, bảng giá
+		/// </summary>
 		public ActionResult Index()
         {
             // Get all available services for the booking form
@@ -45,7 +47,9 @@ namespace PRN222_Final.Controllers
             return View(viewModel);
         }
 
-        // GET: BookingController/Details/5
+        /// <summary>
+        /// Customer - Theo dõi kết quả xét nghiệm STIs
+        /// </summary>
         public async Task<ActionResult> Details(Guid id)
         {
             try
@@ -110,6 +114,10 @@ namespace PRN222_Final.Controllers
             }
         }
 
+        /// <summary>
+        /// Customer - Đặt lịch xét nghiệm
+        /// </summary>
+        [Authorize(Roles = UserRoles.USER)]
         public ActionResult Create()
         {
             var services = _serviceServices.GetServicesAsync();
@@ -120,7 +128,8 @@ namespace PRN222_Final.Controllers
             return View(viewModel);
         }
 
-		[HttpPost]
+        [HttpPost]
+        [Authorize(Roles = UserRoles.USER)]
 		public async Task<ActionResult> Create(BookingViewModel model)
 		{
 			ModelState.Remove(nameof(BookingViewModel.Notes));
@@ -284,8 +293,10 @@ namespace PRN222_Final.Controllers
             }
         }
 
-        // GET: TestBookings for current user
-        [Authorize]
+        /// <summary>
+        /// Customer - Theo dõi kết quả xét nghiệm STIs (My Bookings)
+        /// </summary>
+        [Authorize(Roles = UserRoles.USER)]
         public async Task<ActionResult> MyTestBookings()
         {
             try
@@ -320,8 +331,10 @@ namespace PRN222_Final.Controllers
             }
         }
 
-        // GET: TestBooking details
-        [Authorize]
+        /// <summary>
+        /// Customer - Xem chi tiết kết quả xét nghiệm
+        /// </summary>
+        [Authorize(Roles = UserRoles.USER)]
         public async Task<ActionResult> TestBookingDetails(Guid id)
         {
             try
@@ -367,8 +380,10 @@ namespace PRN222_Final.Controllers
             }
         }
 
-        // POST: Cancel TestBooking
-        [Authorize]
+        /// <summary>
+        /// Customer - Hủy đặt lịch xét nghiệm
+        /// </summary>
+        [Authorize(Roles = UserRoles.USER)]
         [HttpGet]
         public async Task<ActionResult> CancelBooking(Guid id)
         {
@@ -423,8 +438,10 @@ namespace PRN222_Final.Controllers
             }
         }
 
-        // GET: Update Test Result (for demonstration)
-        [Authorize]
+        /// <summary>
+        /// Customer - Cập nhật kết quả xét nghiệm (demo)
+        /// </summary>
+        [Authorize(Roles = UserRoles.USER)]
         [HttpGet]
         public async Task<ActionResult> UpdateTestResult(Guid testResultId, string resultDetail, bool isCompleted = false)
         {
@@ -463,8 +480,10 @@ namespace PRN222_Final.Controllers
             }
         }
 
-        // Demo action to simulate completing a test result
-        [Authorize]
+        /// <summary>
+        /// Customer - Hoàn thành kết quả xét nghiệm (demo)
+        /// </summary>
+        [Authorize(Roles = UserRoles.USER)]
         [HttpGet]
         public async Task<ActionResult> CompleteTestResult(Guid testResultId)
         {
@@ -495,6 +514,9 @@ namespace PRN222_Final.Controllers
             }
         }
 
+        /// <summary>
+        /// Customer - Xử lý callback thanh toán VNPay
+        /// </summary>
 		[HttpGet]
 		public async Task<IActionResult> PaymentCallbackVnpayAsync()
 		{
@@ -522,7 +544,12 @@ namespace PRN222_Final.Controllers
 				return RedirectToAction("MyTestBookings", "Booking");
 			}
 		}
+
+        /// <summary>
+        /// Customer - Thử lại thanh toán cho đặt xét nghiệm
+        /// </summary>
 		[HttpGet]
+        [Authorize(Roles = UserRoles.USER)]
 		public async Task<IActionResult> RetryTestBookingPayment(Guid testBookingId)
 		{
 			var testBooking = await _testBookingService.GetTestBookingByIdAsync(testBookingId);

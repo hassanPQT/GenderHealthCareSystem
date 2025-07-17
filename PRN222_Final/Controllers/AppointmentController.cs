@@ -1,5 +1,6 @@
 ﻿using BussinessObject;
 using BussinessObject.DTO;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PRN222_Final.Helpers;
@@ -32,6 +33,9 @@ namespace PRN222_Final.Controllers
 			_logger = logger;
 		}
 
+        /// <summary>
+        /// Guest/Customer - Tư vấn (Xem danh sách tư vấn viên)
+        /// </summary>
 		public async Task<IActionResult> Index()
 		{
 			var consultants = await _userService.GetUsersByRoleAsync("CONSULTANT");
@@ -76,8 +80,11 @@ namespace PRN222_Final.Controllers
 			}
 		}
 
-
+        /// <summary>
+        /// Customer - Đặt lịch tư vấn trực tuyến
+        /// </summary>
 		[HttpPost]
+        [Authorize(Roles = UserRoles.USER)]
 		public async Task<IActionResult> Create(CreateAppointmentDTO request)
 		{
 			var consultant = await _userService.GetByIdAsync(Guid.Parse(request.ConsultantId));
@@ -171,6 +178,10 @@ namespace PRN222_Final.Controllers
 			var paymentUrl = _vnPayService.CreatePaymentUrl(paymentModel, HttpContext, "APPOINTMENT");
 			return Redirect(paymentUrl);
 		}
+
+        /// <summary>
+        /// Customer - Xử lý callback thanh toán VNPay cho appointment
+        /// </summary>
 		[HttpGet]    
 		public async Task<IActionResult> PaymentCallbackVnpayAsync()
 		{
@@ -210,7 +221,11 @@ namespace PRN222_Final.Controllers
 			return RedirectToAction("GetAppointmentByUser", "Appointment");
 		}
 
+        /// <summary>
+        /// Customer - Cập nhật lịch tư vấn
+        /// </summary>
 		[HttpGet]
+        [Authorize(Roles = UserRoles.USER)]
 		public async Task<IActionResult> Update(string id)
 		{
 			ViewBag.Appointment = await _appointmentService.GetById(Guid.Parse(id));
@@ -220,6 +235,7 @@ namespace PRN222_Final.Controllers
 		}
 
 		[HttpPost]
+        [Authorize(Roles = UserRoles.USER)]
 		public async Task<IActionResult> Update(UpdateAppointmentDTO request)
 		{
 			var email = User.FindFirst(ClaimTypes.Email)?.Value;
@@ -247,14 +263,21 @@ namespace PRN222_Final.Controllers
 			return RedirectToAction("GetAppointmentByUser");
 		}
 
-
+        /// <summary>
+        /// Customer - Hủy lịch tư vấn
+        /// </summary>
+        [Authorize(Roles = UserRoles.USER)]
 		public async Task<IActionResult> Cancel(string id)
 		{
 			await _appointmentService.Cancel(Guid.Parse(id));
 			return RedirectToAction("GetAppointmentByUser");
 		}
 
+        /// <summary>
+        /// Customer - Xem lịch tư vấn của mình
+        /// </summary>
 		[HttpGet("/appointment/user")]
+        [Authorize(Roles = UserRoles.USER)]
 		public async Task<IActionResult> GetAppointmentByUser(string? status)
 		{
 			if(status == null)
@@ -272,7 +295,11 @@ namespace PRN222_Final.Controllers
 			return View("UserAppointment");
 		}
 
+        /// <summary>
+        /// Consultant - Xem lịch tư vấn (khách hàng đã đặt)
+        /// </summary>
 		[HttpGet("/appointment/consultant")]
+        [Authorize(Roles = UserRoles.CONSULTANT)]
 		public async Task<IActionResult> GetAppointmentByConsultant(string? status)
 		{
 			if (status == null)
@@ -290,6 +317,10 @@ namespace PRN222_Final.Controllers
 			return View("ConsultantAppointment");
 		}
 
+        /// <summary>
+        /// Consultant - Hoàn thành cuộc tư vấn
+        /// </summary>
+        [Authorize(Roles = UserRoles.CONSULTANT)]
 		public async Task<IActionResult> Complete(string id)
 		{
 			await _appointmentService.Complete(Guid.Parse(id));

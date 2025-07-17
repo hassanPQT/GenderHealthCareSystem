@@ -1,9 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using PRN222_Final.Models;
 using Service.IServices;
+using BussinessObject;
 
 namespace PRN222_Final.Controllers
 {
+    [Authorize(Roles = UserRoles.ADMIN)]
     public class DashboardController : Controller
     {
         private readonly IDashboardService _dashboardService;
@@ -11,6 +14,10 @@ namespace PRN222_Final.Controllers
         {
             _dashboardService = dashboardService;
         }
+
+        /// <summary>
+        /// Admin - Dashboard & Report
+        /// </summary>
         public IActionResult Index()
         {
             var dashboardDTO = _dashboardService.GetDashboardData();
@@ -68,6 +75,9 @@ namespace PRN222_Final.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Admin - Báo cáo doanh thu theo tháng
+        /// </summary>
         public IActionResult RevenueReport()
         {
             var monthlyRevenueDTOs = _dashboardService.GetMonthlyRevenue();
@@ -80,6 +90,9 @@ namespace PRN222_Final.Controllers
             return View(monthlyRevenue);
         }
 
+        /// <summary>
+        /// Admin - Báo cáo doanh thu theo năm
+        /// </summary>
         public IActionResult YearlyRevenueReport()
         {
             var yearlyRevenueDTOs = _dashboardService.GetYearlyRevenue();
@@ -92,6 +105,9 @@ namespace PRN222_Final.Controllers
             return View(yearlyRevenue);
         }
 
+        /// <summary>
+        /// Admin - Báo cáo dịch vụ phổ biến
+        /// </summary>
         public IActionResult ServiceReport()
         {
             var servicePopularityDTOs = _dashboardService.GetServicePopularity();
@@ -103,6 +119,9 @@ namespace PRN222_Final.Controllers
             return View(servicePopularity);
         }
 
+        /// <summary>
+        /// Admin - Báo cáo người dùng
+        /// </summary>
         public IActionResult UserReport()
         {
             var userTrendsDTOs = _dashboardService.GetUserRegistrationTrends();
@@ -115,6 +134,9 @@ namespace PRN222_Final.Controllers
             return View(userTrends);
         }
 
+        /// <summary>
+        /// Admin - Báo cáo tổng quan
+        /// </summary>
         public IActionResult SummaryReport()
         {
             var summaryDTO = _dashboardService.GetDashboardSummary();

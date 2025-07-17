@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using BussinessObject;
 using PRN222_Final.Models;
 using Service.IServices;
@@ -7,7 +8,8 @@ using PRN222_Final.Helpers;
 
 namespace PRN222_Final.Controllers
 {
-	public class ConsultantController : Controller
+    [Authorize(Roles = UserRoles.ADMIN_OR_CONSULTANT)]
+    public class ConsultantController : Controller
 	{
 		private readonly IUserService _userService;
 		private readonly IQuestionService _questionService;
@@ -23,7 +25,10 @@ namespace PRN222_Final.Controllers
 			_cloudinaryHelper = cloudinaryHelper;
 		}
 
-		// === LIST CONSULTANTS ===
+        /// <summary>
+        /// Admin - Quản lí thông tin Tư vấn viên (LIST)
+        /// </summary>
+        [Authorize(Roles = UserRoles.ADMIN)]
 		public async Task<IActionResult> Index(string? search)
 		{
 			var consultants = await _userService.GetConsultantsAsync();
@@ -41,14 +46,18 @@ namespace PRN222_Final.Controllers
 			return View(consultants);
 		}
 
-		// === CREATE CONSULTANT ===
+        /// <summary>
+        /// Admin - Tạo mới Tư vấn viên
+        /// </summary>
+        [Authorize(Roles = UserRoles.ADMIN)]
 		public IActionResult CreateConsultant()
 		{
 			return View("Create", new User { Role = "CONSULTANT" });
 		}
 
-		[HttpPost]
+        [HttpPost]
 		[ValidateAntiForgeryToken]
+        [Authorize(Roles = UserRoles.ADMIN)]
 		public async Task<IActionResult> CreateConsultant(User user, IFormFile? imageFile)
 		{
 			if (ModelState.IsValid)
@@ -83,7 +92,9 @@ namespace PRN222_Final.Controllers
 			return View("Create", user);
 		}
 
-		// === DETAILS ===
+        /// <summary>
+        /// Admin/Consultant - Xem hồ sơ tư vấn viên
+        /// </summary>
 		public async Task<IActionResult> Details(Guid? id)
 		{
 			if (id == null) return NotFound();
@@ -94,7 +105,10 @@ namespace PRN222_Final.Controllers
 			return View(user);
 		}
 
-		// === EDIT ===
+        /// <summary>
+        /// Admin - Chỉnh sửa thông tin tư vấn viên
+        /// </summary>
+        [Authorize(Roles = UserRoles.ADMIN)]
 		public async Task<IActionResult> Edit(Guid? id)
 		{
 			if (id == null) return NotFound();
@@ -105,8 +119,9 @@ namespace PRN222_Final.Controllers
 			return View(user);
 		}
 
-		[HttpPost]
+        [HttpPost]
 		[ValidateAntiForgeryToken]
+        [Authorize(Roles = UserRoles.ADMIN)]
 		public async Task<IActionResult> Edit(Guid id, User user, IFormFile? avatarFile)
 		{
 			if (id != user.UserId) return NotFound();
@@ -154,7 +169,10 @@ namespace PRN222_Final.Controllers
 			return View(user);
 		}
 
-		// === DELETE ===
+        /// <summary>
+        /// Admin - Xóa tư vấn viên
+        /// </summary>
+        [Authorize(Roles = UserRoles.ADMIN)]
 		public async Task<IActionResult> Delete(Guid? id)
 		{
 			if (id == null) return NotFound();
@@ -165,8 +183,9 @@ namespace PRN222_Final.Controllers
 			return View(user);
 		}
 
-		[HttpPost, ActionName("Delete")]
+        [HttpPost, ActionName("Delete")]
 		[ValidateAntiForgeryToken]
+        [Authorize(Roles = UserRoles.ADMIN)]
 		public async Task<IActionResult> DeleteConfirmed(Guid id)
 		{
 			var user = await _userService.GetByIdAsync(id);
@@ -177,12 +196,20 @@ namespace PRN222_Final.Controllers
 			return RedirectToAction(nameof(Index));
 		}
 
+        /// <summary>
+        /// Consultant - Trang quản lý câu hỏi
+        /// </summary>
+        [Authorize(Roles = UserRoles.CONSULTANT)]
 		public IActionResult IndexQuestion()
 		{
 			return View();
 		}
 
-		[HttpGet]
+        /// <summary>
+        /// Consultant - Xem tất cả câu hỏi theo trạng thái
+        /// </summary>
+        [HttpGet]
+        [Authorize(Roles = UserRoles.CONSULTANT)]
 		public async Task<IActionResult> GetAllQuestions(string status)
 		{
 			var questions = await _questionService.GetQuestionsByStatusAsync(status);
@@ -191,7 +218,11 @@ namespace PRN222_Final.Controllers
 			return View("ManageQuestion");
 		}
 
-		[HttpPost]
+        /// <summary>
+        /// Consultant - Trả lời câu hỏi của khách hàng
+        /// </summary>
+        [HttpPost]
+        [Authorize(Roles = UserRoles.CONSULTANT)]
 		public async Task<IActionResult> AnswerQuestion(AnswerQuestionDTO request)
 		{
 			var email = User.FindFirst(ClaimTypes.Email)?.Value;
