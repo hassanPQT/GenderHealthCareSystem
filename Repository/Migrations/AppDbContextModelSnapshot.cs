@@ -30,21 +30,19 @@ namespace Repository.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasDefaultValueSql("NEWID()");
 
-                    b.Property<DateTime>("AppointmentDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("AppointmentDate")
+                        .HasColumnType("date");
 
                     b.Property<Guid?>("ConsultantId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<TimeOnly>("EndTime")
-                        .HasColumnType("time");
 
                     b.Property<string>("MeetingUrl")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<TimeOnly>("StartTime")
-                        .HasColumnType("time");
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -61,6 +59,21 @@ namespace Repository.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Appointment", (string)null);
+                });
+
+            modelBuilder.Entity("BussinessObject.AppointmentSlots", b =>
+                {
+                    b.Property<Guid>("AppointmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SlotId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("AppointmentId", "SlotId");
+
+                    b.HasIndex("SlotId");
+
+                    b.ToTable("AppointmentSlots", (string)null);
                 });
 
             modelBuilder.Entity("BussinessObject.Blog", b =>
@@ -332,7 +345,7 @@ namespace Repository.Migrations
                             ServiceId = new Guid("d220feba-eb1e-47d6-bc88-a044dcd45025"),
                             Description = "Blood test to detect HIV antibodies or antigens.",
                             IsActive = true,
-                            Price = 50.0,
+                            Price = 1200000.0,
                             ServiceName = "HIV Test"
                         },
                         new
@@ -340,7 +353,7 @@ namespace Repository.Migrations
                             ServiceId = new Guid("92156da3-b20c-4b53-b0e4-748adaea4a75"),
                             Description = "Urine or swab test to detect Chlamydia infection.",
                             IsActive = true,
-                            Price = 40.0,
+                            Price = 960000.0,
                             ServiceName = "Chlamydia Test"
                         },
                         new
@@ -348,7 +361,7 @@ namespace Repository.Migrations
                             ServiceId = new Guid("c87031b9-f5ea-4494-a2f1-65743f194b8d"),
                             Description = "Swab or urine test to diagnose Gonorrhea.",
                             IsActive = true,
-                            Price = 40.0,
+                            Price = 960000.0,
                             ServiceName = "Gonorrhea Test"
                         },
                         new
@@ -356,7 +369,7 @@ namespace Repository.Migrations
                             ServiceId = new Guid("2bd04214-d426-49c1-b92c-061ca1057aa2"),
                             Description = "Blood test to detect Syphilis infection.",
                             IsActive = true,
-                            Price = 45.0,
+                            Price = 1080000.0,
                             ServiceName = "Syphilis Test"
                         },
                         new
@@ -364,7 +377,7 @@ namespace Repository.Migrations
                             ServiceId = new Guid("e4e2e3e2-9c9c-4a8a-9c9e-1a9e8b7c6d5f"),
                             Description = "Test to detect high-risk types of Human Papillomavirus (HPV).",
                             IsActive = true,
-                            Price = 60.0,
+                            Price = 1440000.0,
                             ServiceName = "HPV Test"
                         },
                         new
@@ -372,7 +385,7 @@ namespace Repository.Migrations
                             ServiceId = new Guid("f6b7d1a3-1234-4f8b-a2cd-3b7d11a8f0b1"),
                             Description = "Blood test to check for Hepatitis B infection.",
                             IsActive = true,
-                            Price = 55.0,
+                            Price = 1320000.0,
                             ServiceName = "Hepatitis B Test"
                         },
                         new
@@ -380,7 +393,7 @@ namespace Repository.Migrations
                             ServiceId = new Guid("a3b8e2f9-41c6-4fae-87e4-81c2b3d9bfb2"),
                             Description = "Blood test to detect Hepatitis C virus antibodies.",
                             IsActive = true,
-                            Price = 60.0,
+                            Price = 1440000.0,
                             ServiceName = "Hepatitis C Test"
                         },
                         new
@@ -388,7 +401,7 @@ namespace Repository.Migrations
                             ServiceId = new Guid("db99b2e7-49ad-4b3a-8f23-b4562d1fe913"),
                             Description = "Urine or swab test to diagnose Trichomoniasis infection.",
                             IsActive = true,
-                            Price = 35.0,
+                            Price = 840000.0,
                             ServiceName = "Trichomoniasis Test"
                         },
                         new
@@ -396,7 +409,7 @@ namespace Repository.Migrations
                             ServiceId = new Guid("d17aa716-1f30-4d7b-9b70-cb33a109c45d"),
                             Description = "Blood or lesion test to detect HSV-1 and HSV-2 infections.",
                             IsActive = true,
-                            Price = 50.0,
+                            Price = 1200000.0,
                             ServiceName = "Herpes Test"
                         },
                         new
@@ -404,9 +417,27 @@ namespace Repository.Migrations
                             ServiceId = new Guid("cc667c94-e94f-4fc3-b34e-d66b4f8205c9"),
                             Description = "Full panel testing for common STIs including HIV, Chlamydia, Gonorrhea, and Syphilis.",
                             IsActive = true,
-                            Price = 150.0,
+                            Price = 3600000.0,
                             ServiceName = "Comprehensive STI Panel"
                         });
+                });
+
+            modelBuilder.Entity("BussinessObject.Slot", b =>
+                {
+                    b.Property<Guid>("SlotId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValueSql("NEWID()");
+
+                    b.Property<TimeOnly>("EndTime")
+                        .HasColumnType("time");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time");
+
+                    b.HasKey("SlotId");
+
+                    b.ToTable("Slot", (string)null);
                 });
 
             modelBuilder.Entity("BussinessObject.TestBooking", b =>
@@ -532,6 +563,9 @@ namespace Repository.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
+                    b.Property<decimal?>("PricePerHour")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Role")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -570,6 +604,27 @@ namespace Repository.Migrations
                     b.Navigation("Consultant");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("BussinessObject.AppointmentSlots", b =>
+                {
+                    b.HasOne("BussinessObject.Appointment", "Appointment")
+                        .WithMany("AppointmentSlots")
+                        .HasForeignKey("AppointmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_AppointmentSlots_Appointment");
+
+                    b.HasOne("BussinessObject.Slot", "Slot")
+                        .WithMany("AppointmentSlots")
+                        .HasForeignKey("SlotId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_AppointmentSlots_Slot");
+
+                    b.Navigation("Appointment");
+
+                    b.Navigation("Slot");
                 });
 
             modelBuilder.Entity("BussinessObject.Blog", b =>
@@ -705,6 +760,8 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("BussinessObject.Appointment", b =>
                 {
+                    b.Navigation("AppointmentSlots");
+
                     b.Navigation("Payment")
                         .IsRequired();
                 });
@@ -712,6 +769,11 @@ namespace Repository.Migrations
             modelBuilder.Entity("BussinessObject.Service", b =>
                 {
                     b.Navigation("TestResults");
+                });
+
+            modelBuilder.Entity("BussinessObject.Slot", b =>
+                {
+                    b.Navigation("AppointmentSlots");
                 });
 
             modelBuilder.Entity("BussinessObject.TestBooking", b =>

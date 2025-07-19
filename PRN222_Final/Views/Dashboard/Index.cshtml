@@ -1,7 +1,7 @@
 ﻿@model DashboardDataViewModel
 
 @{
-    Layout = "_AdminLayout";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
     var labels = Model.TestCounts.Select(x => x.ServiceName).ToList();
     var testCounts = Model.TestCounts.Select(x => x.TestCount).ToList();
     var avgRatings = Model.RatingStats.Select(x => x.AverageRating).ToList();

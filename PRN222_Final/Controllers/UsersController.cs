@@ -1,25 +1,28 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using BussinessObject;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using BussinessObject;
+using PRN222_Final.Helpers;
 using Repository;
 using Service.IServices;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Security.Claims;
+using System.Threading.Tasks;
 
 namespace PRN222_Final.Controllers
 {
     public class UsersController : Controller
     {
         private readonly IUserService _userService;
+		private readonly CloudinaryStorageHelper _cloudinaryHelper;
 
-        public UsersController(IUserService userService)
+		public UsersController(IUserService userService, CloudinaryStorageHelper cloudinaryHelper)
         {
             _userService = userService;
-        }
+            _cloudinaryHelper = cloudinaryHelper;
+		}
 
         // GET: Users
         public async Task<ActionResult<IEnumerable<User>>> Index()
@@ -79,62 +82,69 @@ namespace PRN222_Final.Controllers
             return View(user);
         }
 
-        // POST: Users/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(Guid id, [Bind("UserId,Username,FullName,Password,Gender,Email,PhoneNumber,Address,Dob,Degree,Image,IsDeleted,Role")] User user)
-        {
-            if (id != user.UserId)
-            {
-                return NotFound();
-            }
+		// POST: Users/Edit/5
+		// To protect from overposting attacks, enable the specific properties you want to bind to.
+		// For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		public async Task<IActionResult> Edit(Guid id,
+		[Bind("UserId,Username,FullName,Password,Gender,Email,PhoneNumber,Address,Dob,Degree,Image,IsDeleted,Role")] User user,
+		IFormFile ImageFile)
+		{
+			if (id != user.UserId)
+			{
+				return NotFound();
+			}
 
-            var existingUser = await _userService.GetByIdAsync(id);
-            if (existingUser == null)
-            {
-                return NotFound();
-            }
+			var existingUser = await _userService.GetByIdAsync(id);
+			if (existingUser == null)
+			{
+				return NotFound();
+			}
 
-            // Nếu email bị thay đổi → kiểm tra trùng email
-            if (!string.Equals(user.Email, existingUser.Email, StringComparison.OrdinalIgnoreCase))
-            {
-                var userWithSameEmail = await _userService.GetUserByEmailAsync(user.Email);
-                if (userWithSameEmail != null)
-                {
-                    ModelState.AddModelError("Email", "Email already exists.");
-                }
-            }
+			if (!string.Equals(user.Email, existingUser.Email, StringComparison.OrdinalIgnoreCase))
+			{
+				var userWithSameEmail = await _userService.GetUserByEmailAsync(user.Email);
+				if (userWithSameEmail != null)
+				{
+					ModelState.AddModelError("Email", "Email already exists.");
+				}
+			}
 
-            if (ModelState.IsValid)
-            {
-                existingUser.Username = user.Username;
-                existingUser.FullName = user.FullName;
-                existingUser.Gender = user.Gender;
-                existingUser.Email = user.Email;
-                existingUser.PhoneNumber = user.PhoneNumber;
-                existingUser.Address = user.Address;
-                existingUser.Dob = user.Dob;
-                existingUser.Degree = user.Degree;
-                existingUser.Image = user.Image;
-                existingUser.IsDeleted = user.IsDeleted;
-                existingUser.Role = user.Role;
+			if (ModelState.IsValid)
+			{
+				existingUser.Username = user.Username;
+				existingUser.FullName = user.FullName;
+				existingUser.Gender = user.Gender;
+				existingUser.Email = user.Email;
+				existingUser.PhoneNumber = user.PhoneNumber;
+				existingUser.Address = user.Address;
+				existingUser.Dob = user.Dob;
+				existingUser.Degree = user.Degree;
+				existingUser.IsDeleted = user.IsDeleted;
+				existingUser.Role = user.Role;
 
-                // Preserve password if empty
-                if (!string.IsNullOrWhiteSpace(user.Password))
-                {
-                    existingUser.Password = user.Password;
-                }
-                await _userService.UpdateAsync(existingUser);
-                return RedirectToAction(nameof(Index));
-            }
+				if (!string.IsNullOrWhiteSpace(user.Password))
+				{
+					existingUser.Password = user.Password;
+				}
 
-            return View(user);
-        }
+				
+				if (ImageFile != null && ImageFile.Length > 0)
+				{
+					var imageUrl = await _cloudinaryHelper.UploadImage(ImageFile);
+					existingUser.Image = imageUrl;
+				}
 
-        // GET: Users/Delete/5
-        public async Task<IActionResult> Delete(Guid? id)
+				await _userService.UpdateAsync(existingUser);
+				return RedirectToAction(nameof(Index));
+			}
+
+			return View(user);
+		}
+
+		// GET: Users/Delete/5
+		public async Task<IActionResult> Delete(Guid? id)
         {
             //var role = User.FindFirstValue(ClaimTypes.Role);
             //if (role != "ADMIN")

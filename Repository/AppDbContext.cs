@@ -24,7 +24,11 @@ namespace Repository
         public DbSet<Feedback> Feedbacks { get; set; }
         public DbSet<MenstrualCycle> MenstrualCycles { get; set; }
         public DbSet<Question> Questions { get; set; }
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+
+        public DbSet<Slot> Slots { get; set; }
+        public DbSet<AppointmentSlots> AppointmentSlots { get; set; }
+        public DbSet<Payment> Payments { get; set; }
+		protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<User>(entity =>
             {
@@ -33,8 +37,9 @@ namespace Repository
                 entity.Property(e => e.UserId).HasDefaultValueSql("NEWID()").ValueGeneratedOnAdd();
                 entity.HasIndex(e => e.Email).IsUnique();
                 entity.HasIndex(e => e.Username).IsUnique();
+                entity.Property(e => e.PricePerHour).HasColumnType("decimal(18,2)");
 
-                entity.HasMany(e => e.Blogs)
+				entity.HasMany(e => e.Blogs)
                       .WithOne(b => b.User)
                       .HasForeignKey(b => b.UserId)
                       .HasConstraintName("FK_Blog_User");
@@ -63,7 +68,7 @@ namespace Repository
                         ServiceId = Guid.Parse("d220feba-eb1e-47d6-bc88-a044dcd45025"),
                         ServiceName = "HIV Test",
                         Description = "Blood test to detect HIV antibodies or antigens.",
-                        Price = 50.00,
+                        Price = 1200000,
                         IsActive = true
                     },
                     new Service
@@ -71,7 +76,7 @@ namespace Repository
                         ServiceId = Guid.Parse("92156da3-b20c-4b53-b0e4-748adaea4a75"),
                         ServiceName = "Chlamydia Test",
                         Description = "Urine or swab test to detect Chlamydia infection.",
-                        Price = 40.00,
+                        Price = 960000,
                         IsActive = true
                     },
                     new Service
@@ -79,7 +84,7 @@ namespace Repository
                         ServiceId = Guid.Parse("c87031b9-f5ea-4494-a2f1-65743f194b8d"),
                         ServiceName = "Gonorrhea Test",
                         Description = "Swab or urine test to diagnose Gonorrhea.",
-                        Price = 40.00,
+                        Price = 960000,
                         IsActive = true
                     },
                     new Service
@@ -87,7 +92,7 @@ namespace Repository
                         ServiceId = Guid.Parse("2bd04214-d426-49c1-b92c-061ca1057aa2"),
                         ServiceName = "Syphilis Test",
                         Description = "Blood test to detect Syphilis infection.",
-                        Price = 45.00,
+                        Price = 1080000,
                         IsActive = true
                     },
                     new Service
@@ -95,7 +100,7 @@ namespace Repository
                         ServiceId = Guid.Parse("e4e2e3e2-9c9c-4a8a-9c9e-1a9e8b7c6d5f"),
                         ServiceName = "HPV Test",
                         Description = "Test to detect high-risk types of Human Papillomavirus (HPV).",
-                        Price = 60.00,
+                        Price = 1440000,
                         IsActive = true
                     },
                     new Service
@@ -103,7 +108,7 @@ namespace Repository
                         ServiceId = Guid.Parse("f6b7d1a3-1234-4f8b-a2cd-3b7d11a8f0b1"),
                         ServiceName = "Hepatitis B Test",
                         Description = "Blood test to check for Hepatitis B infection.",
-                        Price = 55.00,
+                        Price = 1320000,
                         IsActive = true
                     },
                     new Service
@@ -111,7 +116,7 @@ namespace Repository
                         ServiceId = Guid.Parse("a3b8e2f9-41c6-4fae-87e4-81c2b3d9bfb2"),
                         ServiceName = "Hepatitis C Test",
                         Description = "Blood test to detect Hepatitis C virus antibodies.",
-                        Price = 60.00,
+                        Price = 1440000,
                         IsActive = true
                     },
                     new Service
@@ -119,7 +124,7 @@ namespace Repository
                         ServiceId = Guid.Parse("db99b2e7-49ad-4b3a-8f23-b4562d1fe913"),
                         ServiceName = "Trichomoniasis Test",
                         Description = "Urine or swab test to diagnose Trichomoniasis infection.",
-                        Price = 35.00,
+                        Price = 840000,
                         IsActive = true
                     },
                     new Service
@@ -127,7 +132,7 @@ namespace Repository
                         ServiceId = Guid.Parse("d17aa716-1f30-4d7b-9b70-cb33a109c45d"),
                         ServiceName = "Herpes Test",
                         Description = "Blood or lesion test to detect HSV-1 and HSV-2 infections.",
-                        Price = 50.00,
+                        Price = 1200000,
                         IsActive = true
                     },
                     new Service
@@ -135,7 +140,7 @@ namespace Repository
                         ServiceId = Guid.Parse("cc667c94-e94f-4fc3-b34e-d66b4f8205c9"),
                         ServiceName = "Comprehensive STI Panel",
                         Description = "Full panel testing for common STIs including HIV, Chlamydia, Gonorrhea, and Syphilis.",
-                        Price = 150.00,
+                        Price = 3600000,
                         IsActive = true
                     }
                 );
@@ -225,8 +230,29 @@ namespace Repository
 
 
             });
+            modelBuilder.Entity<Slot>(entity =>
+            {
+                entity.ToTable("Slot");
+				entity.HasKey(e => e.SlotId);
+                entity.Property(e => e.SlotId).HasDefaultValueSql("NEWID()").ValueGeneratedOnAdd();
+			});
 
+            modelBuilder.Entity<AppointmentSlots>(entity =>
+            {
+                entity.ToTable("AppointmentSlots");
+				entity.HasKey(e => new { e.AppointmentId, e.SlotId });
 
+				entity.HasOne(e => e.Appointment)
+					  .WithMany(a => a.AppointmentSlots)
+					  .HasForeignKey(e => e.AppointmentId)
+					  .HasConstraintName("FK_AppointmentSlots_Appointment");
+
+				entity.HasOne(e => e.Slot)
+					  .WithMany(s => s.AppointmentSlots)
+					  .HasForeignKey(e => e.SlotId)
+					  .HasConstraintName("FK_AppointmentSlots_Slot");
+			});
+          
 
             modelBuilder.Entity<Blog>(entity =>
             {

@@ -19,6 +19,7 @@ namespace PRN222_Final.Controllers
 		{
 			return View();
 		}
+		
 		[HttpPost]
 		public async Task<IActionResult> Create(CreateQuestionDTO request)
 		{

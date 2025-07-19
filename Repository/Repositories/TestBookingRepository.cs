@@ -1,3 +1,4 @@
+
 using BussinessObject;
 using Microsoft.EntityFrameworkCore;
 using Repository.IRepositories;
@@ -158,6 +159,14 @@ namespace Repository.Repositories
             {
                 throw new Exception($"Error retrieving test bookings by status: {ex.Message}");
             }
+        }
+
+        public async Task<bool> HasCommentBooking(Guid bookingId)
+        {
+            var booking = await _context.TestBookings
+                .Include(tb => tb.Feedback)
+                .FirstOrDefaultAsync(tb => tb.TestBookingId == bookingId);
+            return booking?.Feedback != null && booking.Feedback.IsActive;
         }
     }
 }

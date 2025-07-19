@@ -2,12 +2,13 @@
 
 @{
     ViewData["Title"] = "Edit Consultant";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
 <h2 class="mb-4">Edit Consultant</h2>
 
 <div class="card shadow-sm p-4 col-md-8 mx-auto">
-    <form asp-action="Edit">
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
         <input type="hidden" asp-for="UserId" />
         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
@@ -38,6 +39,12 @@
                 </select>
                 <span asp-validation-for="Gender" class="text-danger"></span>
             </div>
+            <div class="col-md-6">
+                <label asp-for="PricePerHour" class="form-label"></label>
+                <input asp-for="PricePerHour" class="form-control" />
+                <span asp-validation-for="PricePerHour" class="text-danger"></span>
+            </div>
+
 
             <div class="col-md-6">
                 <label asp-for="Email" class="form-label"></label>
@@ -69,10 +76,24 @@
                 <span asp-validation-for="Degree" class="text-danger"></span>
             </div>
 
-            <div class="col-md-12">
-                <label asp-for="Image" class="form-label"></label>
-                <input asp-for="Image" class="form-control" />
-                <span asp-validation-for="Image" class="text-danger"></span>
+           @if (!string.IsNullOrEmpty(Model.Image))
+{
+    <div class="mb-3 text-center">
+        <img src="@Model.Image" class="rounded-circle shadow" 
+             style="width: 120px; height: 120px; object-fit: cover;" alt="Avatar" />
+    </div>
+}
+else
+{
+    <div class="mb-3 text-center">
+        <img src="https://res.cloudinary.com/<your-cloud-name>/image/upload/v1/default-avatar.png" 
+             class="rounded-circle shadow" style="width: 120px; height: 120px; object-fit: cover;" alt="Default Avatar" />
+    </div>
+}
+
+            <div class="form-group">
+                <label for="avatarFile">Change Avatar</label>
+                <input type="file" name="avatarFile" class="form-control" />
             </div>
 
             <div class="col-md-12 form-check mt-3">

@@ -1,0 +1,377 @@
+﻿@using BussinessObject
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+	Layout = "~/Views/Shared/Consultant_Dashboard_Share.cshtml";
+	var appointment = ViewBag.Appointments as List<Appointment>;
+}
+<style>
+	/* Overlay nền mờ */
+	.popup-overlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100vw;
+		height: 100vh;
+		background: rgba(0, 0, 0, 0.4);
+		z-index: 9998;
+		display: none;
+	}
+
+		.popup-overlay.show {
+			display: block;
+		}
+
+	/* Popup chính */
+	.popup {
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		z-index: 9999;
+		width: 600px;
+		max-width: 90vw;
+		background: #ffffff;
+		border-radius: 12px;
+		box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+		padding: 24px;
+		display: none;
+		animation: fadeIn 0.3s ease-in-out;
+	}
+
+		.popup.show {
+			display: block;
+		}
+
+	/* Header popup */
+	.popup-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		border-bottom: 1px solid #eee;
+		padding-bottom: 10px;
+	}
+
+		.popup-header .title {
+			font-size: 20px;
+			font-weight: bold;
+		}
+
+		.popup-header .status {
+			background: #ffe9c1;
+			color: #c78a00;
+			padding: 4px 10px;
+			border-radius: 12px;
+			font-size: 12px;
+		}
+
+		.popup-header .close-button {
+			background: none;
+			border: none;
+			font-size: 24px;
+			cursor: pointer;
+			color: #666;
+		}
+
+	/* Section content */
+	.section {
+		margin-top: 20px;
+	}
+
+		.section h3 {
+			font-size: 16px;
+			margin-bottom: 12px;
+			color: #4a4a4a;
+		}
+
+	/* Info box (thời gian, URL) */
+	.info-box {
+		background: #f9f9fb;
+		border-radius: 10px;
+		padding: 16px;
+	}
+
+	.info-item {
+		margin-bottom: 12px;
+	}
+
+	.label {
+		font-weight: 500;
+		color: #777;
+		display: block;
+	}
+
+	.value, .meeting-link {
+		font-weight: bold;
+		color: #222;
+		margin-top: 4px;
+		display: block;
+	}
+
+	.meeting-link {
+		color: #6f3ff5;
+		text-decoration: none;
+	}
+
+		.meeting-link:hover {
+			text-decoration: underline;
+		}
+
+	/* Note */
+	.note-box {
+		display: flex;
+		gap: 20px;
+	}
+
+	.note {
+		flex: 1;
+		background: #f9f9fb;
+		border-radius: 10px;
+		padding: 12px;
+	}
+
+	.note-title {
+		font-weight: 600;
+		display: block;
+		margin-bottom: 6px;
+	}
+
+	.note-content {
+		font-style: italic;
+		color: #999;
+	}
+
+
+
+	.btn-close {
+		padding: 10px 20px;
+		background: #6c63ff;
+		color: #fff;
+		border: none;
+		border-radius: 6px;
+		cursor: pointer;
+		font-weight: 600;
+	}
+
+		.btn-close:hover {
+			background: #5848d8;
+		}
+</style>
+<div class="col-lg-8 col-xl-9">
+	<div class="dashboard-header">
+		<h3>Appointments</h3>
+		<ul class="header-list-btns">
+			<li>
+				<div class="input-block dash-search-input">
+					<input type="text" class="form-control" placeholder="Search">
+					<span class="search-icon"><i class="isax isax-search-normal"></i></span>
+				</div>
+			</li>
+			<li>
+				<div class="view-icons">
+					<a href="appointments.html" class="active"><i class="isax isax-grid-7"></i></a>
+				</div>
+			</li>
+			<li>
+				<div class="view-icons">
+					<a href="doctor-appointments-grid.html"><i class="fa-solid fa-th"></i></a>
+				</div>
+			</li>
+			<li>
+				<div class="view-icons">
+					<a href="#"><i class="isax isax-calendar-tick"></i></a>
+				</div>
+			</li>
+		</ul>
+	</div>
+	<div class="appointment-tab-head">
+		<div class="appointment-tabs">
+			<form method="get" action="/appointment/consultant">
+				<ul class="nav nav-pills inner-tab" id="pills-tab" role="tablist">
+					<li class="nav-item" role="presentation">
+						<button type="submit" name="status" value="WAITING_PAYMENT"
+								class="nav-link @(Context.Request.Query["status"] == "WAITING_PAYMENT" ? "active" : "")">
+							Upcoming
+						</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button type="submit" name="status" value="COMPLETE"
+								class="nav-link @(Context.Request.Query["status"] == "COMPLETE" ? "active" : "")">
+							Completed
+						</button>
+					</li>
+				</ul>
+			</form>
+		</div>
+		<div class="filter-head">
+			<div class="position-relative daterange-wraper me-2">
+				<div class="input-groupicon calender-input">
+					<input type="text" class="form-control  date-range bookingrange" placeholder="From Date - To Date ">
+				</div>
+				<i class="isax isax-calendar-1"></i>
+			</div>
+		
+		</div>
+	</div>
+
+	<div class="tab-content appointment-tab-content">
+		<div class="tab-pane fade show active" id="pills-upcoming" role="tabpanel" aria-labelledby="pills-upcoming-tab">
+			<!-- Appointment List -->
+			@if(appointment != null)
+			{
+				@foreach(var item in appointment)
+				{
+					<div class="appointment-wrap">
+						<ul>
+							<li>
+								<div class="patinet-information">
+									@* <a href="doctor-upcoming-appointment.html">
+										<img src="assets/img/doctors-dashboard/profile-01.jpg" alt="User Image">
+									</a> *@
+									<div class="patient-info">
+										<h6>@item.User.FullName</h6>
+									</div>
+								</div>
+							</li>
+							<li class="appointment-info">
+								<p><i class="isax isax-clock5"></i>@item.AppointmentDate</p>
+
+							</li>
+							<li class="mail-info-patient">
+								<ul>
+									<li><i class="isax isax-sms5"></i>@item.User.Email</li>
+								</ul>
+							</li>
+							<li class="appointment-action">
+								@if(item.Status != Status.COMPLETE.ToString())
+								{
+									<ul>
+										<li>
+											<a asp-action="Complete" asp-controller="Appointment" asp-route-id="@item.AppointmentId" class="text-success-icon me-2"><i class="fa-solid fa-check"></i></a>
+										</li>
+									</ul>
+								}
+							</li>
+							<li class="appointment-detail-btn">
+								<a href="#"
+								   class="btn btn-md btn-primary-gradient view-detail-btn"
+								   data-start="@item.AppointmentSlots.Min(s => s.Slot.StartTime).ToString("HH:mm")"
+								   data-end="@item.AppointmentSlots.Max(s => s.Slot.EndTime).ToString("HH:mm")"
+								   data-note="@item.Note"
+								   data-url="@item.MeetingUrl">
+									<i class="isax isax-eye4"></i>View Detail
+								</a>
+							</li>
+						</ul>
+					</div>
+				}
+			}
+
+			<!-- /Appointment List -->
+			<!-- Pagination -->
+			<div class="pagination dashboard-pagination">
+				<ul>
+					<li>
+						<a href="#" class="page-link"><i class="fa-solid fa-chevron-left"></i></a>
+					</li>
+					<li>
+						<a href="#" class="page-link">1</a>
+					</li>
+					<li>
+						<a href="#" class="page-link active">2</a>
+					</li>
+					<li>
+						<a href="#" class="page-link">3</a>
+					</li>
+					<li>
+						<a href="#" class="page-link">4</a>
+					</li>
+					<li>
+						<a href="#" class="page-link">...</a>
+					</li>
+					<li>
+						<a href="#" class="page-link"><i class="fa-solid fa-chevron-right"></i></a>
+					</li>
+				</ul>
+			</div>
+			<!-- /Pagination -->
+
+		</div>
+		
+	</div>
+</div>
+
+<div class="popup-overlay" id="popup-overlay"></div>
+<div class="popup" id="popup-detail">
+	<div class="popup-header">
+		<span class="title">Chi tiết lịch hẹn</span>
+		<button class="close-button" id="popup-close">&times;</button>
+	</div>
+
+	<div class="section">
+		<h3>Thông tin lịch hẹn</h3>
+		<div class="info-box">
+			<div class="info-item">
+				<span class="label">Thời gian bắt đầu</span>
+				<span class="value" id="start-time">--</span>
+			</div>
+			<div class="info-item">
+				<span class="label">Thời gian kết thúc</span>
+				<span class="value" id="end-time">--</span>
+			</div>
+			<div class="info-item">
+				<span class="label">URL cuộc họp</span>
+				<a class="meeting-link" id="meeting-url" href="#" target="_blank">Tham gia cuộc họp</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="section">
+		<h3>Lý do đặt lịch</h3>
+		<div class="note-box">
+			<div class="note">
+				<span class="note-title">Ghi chú</span>
+				<p class="note-content" id="note-content">Không có ghi chú</p>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+<script>
+	const viewButtons = document.querySelectorAll(".view-detail-btn");
+	const popup = document.getElementById("popup-detail");
+	const overlay = document.getElementById("popup-overlay");
+	const closeButtons = document.querySelectorAll("#popup-close, #popup-close-bottom");
+
+	viewButtons.forEach(btn => {
+		btn.addEventListener("click", function (e) {
+			e.preventDefault();
+			document.getElementById("start-time").textContent = this.dataset.start || "--";
+			document.getElementById("end-time").textContent = this.dataset.end || "--";
+			document.getElementById("note-content").textContent = this.dataset.note || "Không có ghi chú";
+			const meetingUrl = this.dataset.url || "#";
+			const meetingLink = document.getElementById("meeting-url");
+			meetingLink.href = meetingUrl;
+			meetingLink.textContent = "Tham gia cuộc họp";
+
+			popup.classList.add("show");
+			overlay.classList.add("show");
+		});
+	});
+
+	closeButtons.forEach(btn => {
+		btn.addEventListener("click", function () {
+			popup.classList.remove("show");
+			overlay.classList.remove("show");
+		});
+	});
+
+	// Đóng popup khi click bên ngoài
+	overlay.addEventListener("click", () => {
+		popup.classList.remove("show");
+		overlay.classList.remove("show");
+	});
+
+</script>

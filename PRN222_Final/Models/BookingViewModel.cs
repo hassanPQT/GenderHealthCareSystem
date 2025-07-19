@@ -22,9 +22,10 @@ namespace PRN222_Final.Models
         // Optional notes/comments
         public string Notes { get; set; } = string.Empty;
         public string ReasonForVisit { get; set; } = string.Empty;
-        
-        // Control flag for booking creation
-        public bool CreateTestBooking { get; set; } = true;
+        public string PaymentMethod { get; set; } = "VNPay";
+
+		// Control flag for booking creation
+		public bool CreateTestBooking { get; set; } = true;
         
         // Calculated Properties
         public decimal TotalServiceCost 

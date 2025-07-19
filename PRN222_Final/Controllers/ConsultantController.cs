@@ -1,157 +1,186 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using BussinessObject;
-using Repository;
 using PRN222_Final.Models;
 using Service.IServices;
 using System.Security.Claims;
+using PRN222_Final.Helpers;
 
 namespace PRN222_Final.Controllers
 {
-    public class ConsultantController : Controller
-    {
-        private readonly AppDbContext _context;
-		private readonly IQuestionService _questionService;
+	public class ConsultantController : Controller
+	{
 		private readonly IUserService _userService;
+		private readonly IQuestionService _questionService;
+		private readonly CloudinaryStorageHelper _cloudinaryHelper;
 
-		// Constructor injection
-
-		public ConsultantController(AppDbContext context, IQuestionService questionService, IUserService userService)
-        {
-            _context = context;
-            _questionService = questionService;
+		public ConsultantController(
+			IUserService userService,
+			IQuestionService questionService,
+			CloudinaryStorageHelper cloudinaryHelper)
+		{
 			_userService = userService;
+			_questionService = questionService;
+			_cloudinaryHelper = cloudinaryHelper;
 		}
 
-        // === LIST CONSULTANTS ===
-        public async Task<IActionResult> Index(string? search)
-        {
-            var query = _context.Users
-                .Where(u => !u.IsDeleted && u.Role == "CONSULTANT");
+		// === LIST CONSULTANTS ===
+		public async Task<IActionResult> Index(string? search)
+		{
+			var consultants = await _userService.GetConsultantsAsync();
 
-            if (!string.IsNullOrWhiteSpace(search))
-            {
-                string lowered = search.ToLower();
-                query = query.Where(u =>
-                    u.FullName.ToLower().Contains(lowered) ||
-                    u.Email.ToLower().Contains(lowered));
-            }
+			if (!string.IsNullOrWhiteSpace(search))
+			{
+				string lowered = search.ToLower();
+				consultants = consultants
+					.Where(u =>
+						u.FullName.ToLower().Contains(lowered) ||
+						u.Email.ToLower().Contains(lowered))
+					.ToList();
+			}
 
-            var consultants = await query.ToListAsync();
-            return View(consultants);
-        }
+			return View(consultants);
+		}
 
-        // === CREATE CONSULTANT ===
-        public IActionResult CreateConsultant()
-        {
-            return View("Create", new User { Role = "CONSULTANT" }); // Views/Consultant/Create.cshtml
-        }
+		// === CREATE CONSULTANT ===
+		public IActionResult CreateConsultant()
+		{
+			return View("Create", new User { Role = "CONSULTANT" });
+		}
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreateConsultant(User user)
-        {
-            if (ModelState.IsValid)
-            {
-                user.UserId = Guid.NewGuid();
-                user.Role = "CONSULTANT";
-                user.IsDeleted = false;
-                _context.Users.Add(user);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            return View("Create", user); // ⚠️ sửa ở đây
-        }
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		public async Task<IActionResult> CreateConsultant(User user, IFormFile? imageFile)
+		{
+			if (ModelState.IsValid)
+			{
+				user.UserId = Guid.NewGuid();
+				user.Role = "CONSULTANT";
+				user.IsDeleted = false;
 
+				// Upload ảnh lên Cloudinary
+				if (imageFile != null && imageFile.Length > 0)
+				{
+					try
+					{
+						var imageUrl = await _cloudinaryHelper.UploadImage(imageFile);
+						user.Image = imageUrl; // Lưu URL Cloudinary vào DB
+					}
+					catch (Exception ex)
+					{
+						ModelState.AddModelError("", $"Image upload failed: {ex.Message}");
+						return View("Create", user);
+					}
+				}
+				else
+				{
+					// Nếu không upload ảnh, set avatar mặc định
+					user.Image = "https://res.cloudinary.com/<your-cloud-name>/image/upload/v1/default-avatar.png";
+				}
 
-        // === DETAILS ===
-        public async Task<IActionResult> Details(Guid? id)
-        {
-            if (id == null) return NotFound();
+				await _userService.AddConsultantAsync(user);
+				return RedirectToAction(nameof(Index));
+			}
+			return View("Create", user);
+		}
 
-            var user = await _context.Users.FirstOrDefaultAsync(m => m.UserId == id && m.Role == "CONSULTANT" && !m.IsDeleted);
-            if (user == null) return NotFound();
+		// === DETAILS ===
+		public async Task<IActionResult> Details(Guid? id)
+		{
+			if (id == null) return NotFound();
 
-            return View(user);
-        }
+			var user = await _userService.GetByIdAsync(id.Value);
+			if (user == null || user.IsDeleted || user.Role != "CONSULTANT") return NotFound();
 
-        // === EDIT ===
-        public async Task<IActionResult> Edit(Guid? id)
-        {
-            if (id == null) return NotFound();
+			return View(user);
+		}
 
-            var user = await _context.Users.FindAsync(id);
-            if (user == null || user.IsDeleted || user.Role != "CONSULTANT") return NotFound();
+		// === EDIT ===
+		public async Task<IActionResult> Edit(Guid? id)
+		{
+			if (id == null) return NotFound();
 
-            return View(user);
-        }
+			var user = await _userService.GetByIdAsync(id.Value);
+			if (user == null || user.IsDeleted || user.Role != "CONSULTANT") return NotFound();
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(Guid id, User user)
-        {
-            if (id != user.UserId || user.Role != "CONSULTANT")
-                return NotFound();
+			return View(user);
+		}
 
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    var existingUser = await _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.UserId == id);
-                    if (existingUser == null || existingUser.IsDeleted || existingUser.Role != "CONSULTANT")
-                        return NotFound();
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		public async Task<IActionResult> Edit(Guid id, User user, IFormFile? avatarFile)
+		{
+			if (id != user.UserId) return NotFound();
 
-                    // Nếu không nhập mật khẩu mới -> giữ mật khẩu cũ
-                    if (string.IsNullOrWhiteSpace(user.Password))
-                    {
-                        user.Password = existingUser.Password;
-                    }
+			var existingUser = await _userService.GetByIdAsync(id);
 
-                    _context.Update(user);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!_context.Users.Any(u => u.UserId == user.UserId))
-                        return NotFound();
-                    throw;
-                }
+			if (existingUser == null || existingUser.IsDeleted || existingUser.Role != "CONSULTANT")
+				return NotFound();
 
-                return RedirectToAction(nameof(Index));
-            }
+			if (ModelState.IsValid)
+			{
+				existingUser.FullName = user.FullName;
+				existingUser.Email = user.Email;
+				existingUser.PhoneNumber = user.PhoneNumber;
+				existingUser.Address = user.Address;
+				existingUser.Dob = user.Dob;
+				existingUser.Degree = user.Degree;
+				existingUser.PricePerHour = user.PricePerHour;
+				existingUser.Gender = user.Gender;
 
-            return View(user);
-        }
+				if (!string.IsNullOrWhiteSpace(user.Password))
+				{
+					existingUser.Password = user.Password;
+				}
 
+				if (avatarFile != null && avatarFile.Length > 0)
+				{
+					try
+					{
+						var imageUrl = await _cloudinaryHelper.UploadImage(avatarFile);
+						existingUser.Image = imageUrl;
+					}
+					catch (Exception ex)
+					{
+						ModelState.AddModelError("", $"Image upload failed: {ex.Message}");
+						return View(existingUser);
+					}
+				}
 
-        // === DELETE ===
-        public async Task<IActionResult> Delete(Guid? id)
-        {
-            if (id == null) return NotFound();
+				await _userService.UpdateAsync(existingUser);
+				return RedirectToAction(nameof(Index));
+			}
 
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.UserId == id && u.Role == "CONSULTANT" && !u.IsDeleted);
-            if (user == null) return NotFound();
+			user.Image = existingUser.Image;
+			return View(user);
+		}
 
-            return View(user);
-        }
+		// === DELETE ===
+		public async Task<IActionResult> Delete(Guid? id)
+		{
+			if (id == null) return NotFound();
 
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(Guid id)
-        {
-            var user = await _context.Users.FindAsync(id);
-            if (user != null && user.Role == "CONSULTANT")
-            {
-                user.IsDeleted = true;
-                _context.Update(user);
-                await _context.SaveChangesAsync();
-            }
-            return RedirectToAction(nameof(Index));
-        }
-        public  IActionResult IndexQuestion()
-        {
-            return View();
-        }
+			var user = await _userService.GetByIdAsync(id.Value);
+			if (user == null || user.IsDeleted || user.Role != "CONSULTANT") return NotFound();
+
+			return View(user);
+		}
+
+		[HttpPost, ActionName("Delete")]
+		[ValidateAntiForgeryToken]
+		public async Task<IActionResult> DeleteConfirmed(Guid id)
+		{
+			var user = await _userService.GetByIdAsync(id);
+			if (user != null && user.Role == "CONSULTANT")
+			{
+				await _userService.DeleteAsync(id);
+			}
+			return RedirectToAction(nameof(Index));
+		}
+
+		public IActionResult IndexQuestion()
+		{
+			return View();
+		}
 
 		[HttpGet]
 		public async Task<IActionResult> GetAllQuestions(string status)
@@ -168,14 +197,17 @@ namespace PRN222_Final.Controllers
 			var email = User.FindFirst(ClaimTypes.Email)?.Value;
 			var consultant = await _userService.GetUserByEmail(email);
 			var question = await _questionService.GetQuestionByIdAsync(request.QuestionId);
+
 			if (question != null)
 			{
 				question.ConsultantId = consultant.UserId;
 				question.Status = Question.Statuss.ANSWERED.ToString();
 				question.Answer = request.Answer;
 				question.AnswerDate = DateTime.Now;
+
 				await _questionService.UpdateAsync(question);
 			}
+
 			return RedirectToAction("GetAllQuestions", new { status = "Open" });
 		}
 	}

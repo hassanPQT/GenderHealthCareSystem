@@ -97,7 +97,7 @@ namespace Repository.Repositories
             var booking = await _context.TestBookings
                 .Include(tb => tb.Feedback)
                 .FirstOrDefaultAsync(tb => tb.TestBookingId == bookingId);
-            return booking?.Feedback != null;
+            return booking?.Feedback != null && booking.Feedback.IsActive;
         }
     }
 }

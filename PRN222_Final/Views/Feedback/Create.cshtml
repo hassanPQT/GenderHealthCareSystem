@@ -690,7 +690,7 @@
 
 												<div class="mb-4">
 													<div class="star-rating d-flex justify-content-center">
-														@for (int i = 1; i <= 5; i++)
+														@for (int i = 5; i >= 1; i--)
 														{
 															<input type="radio" id="star-@i" name="Rating" value="@i" @(Model?.Rating == i ? "checked" : "") />
 															<label for="star-@i" class="fa fa-star @(Model?.Rating >= i ? "text-warning" : "text-secondary")"
@@ -721,16 +721,23 @@
 	<script>
 		document.addEventListener("DOMContentLoaded", function () {
 			const labels = document.querySelectorAll(".star-rating label");
-			const radios = document.querySelectorAll(".star-rating input");
 
-			labels.forEach((label, index) => {
-				label.addEventListener("click", () => {
-					radios[index].checked = true;
+			labels.forEach(label => {
+				label.addEventListener("click", function () {
+					const targetId = this.getAttribute("for");
+					const selectedInput = document.getElementById(targetId);
+					if (selectedInput) selectedInput.checked = true;
 
-					labels.forEach((l, i) => {
-						if (i >= index) {
-							l.classList.remove("text-secondary");
+					const selectedValue = parseInt(selectedInput.value);
+
+					labels.forEach(l => {
+						const inputId = l.getAttribute("for");
+						const input = document.getElementById(inputId);
+						const value = parseInt(input.value);
+
+						if (value <= selectedValue) {
 							l.classList.add("text-warning");
+							l.classList.remove("text-secondary");
 						} else {
 							l.classList.remove("text-warning");
 							l.classList.add("text-secondary");
@@ -740,7 +747,6 @@
 			});
 		});
 	</script>
-
 </body>
 </html>
 

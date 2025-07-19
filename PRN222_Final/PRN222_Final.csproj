@@ -16,6 +16,8 @@
     <Content Include="Models\ViewModels.cs" />
   </ItemGroup>
 	<ItemGroup>
+		<PackageReference Include="CloudinaryDotNet" Version="1.27.4" />
+		<PackageReference Include="Google.Apis.Calendar.v3" Version="1.69.0.3746" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.16">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -34,5 +36,6 @@
 	</ItemGroup>
 	<ItemGroup>
 	  <Folder Include="wwwroot\static_web\" />
+	  <Folder Include="wwwroot\uploads\avatars\" />
 	</ItemGroup>
 </Project>

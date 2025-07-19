@@ -1,10 +1,15 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using BussinessObject;
+using BussinessObject.DTO;
 using Microsoft.AspNetCore.Authorization;
-using BussinessObject;
-using Service.IServices;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using PRN222_Final.Models;
+using Service.IServices;
+using Service.Services;
+using System.Data;
+using System.Web;
 using TestResultEntity = BussinessObject.TestResult;
+using System.Security.Claims;
 
 namespace PRN222_Final.Controllers
 {
@@ -14,17 +19,22 @@ namespace PRN222_Final.Controllers
         private readonly ITestBookingService _testBookingService;
         private readonly ITestResultService _testResultService;
         private readonly IUserService _userService;
+		private readonly IFeedbackService _feedbackService;
+		private readonly IVnPayService _vnPayService;
+        private readonly IPaymentService _paymentService;
+		public BookingController(IServiceServices serviceServices, ITestBookingService testBookingService, ITestResultService testResultService, IUserService userService, IVnPayService vnPayService, IPaymentService paymentService, IFeedbackService feedbackService)
+		{
+			_serviceServices = serviceServices;
+			_testBookingService = testBookingService;
+			_testResultService = testResultService;
+			_userService = userService;
+			_vnPayService = vnPayService;
+            _paymentService = paymentService;
+			_feedbackService = feedbackService;
+		}
 
-        public BookingController(IServiceServices serviceServices, ITestBookingService testBookingService, ITestResultService testResultService, IUserService userService)
-        {
-            _serviceServices = serviceServices;
-            _testBookingService = testBookingService;
-            _testResultService = testResultService;
-            _userService = userService;
-        }
-
-        // GET: BookingController
-        public ActionResult Index()
+		// GET: BookingController
+		public ActionResult Index()
         {
             // Get all available services for the booking form
             var services = _serviceServices.GetServicesAsync();
@@ -110,120 +120,135 @@ namespace PRN222_Final.Controllers
             return View(viewModel);
         }
 
-        [HttpPost]
-        public async Task<ActionResult> Create(BookingViewModel model)
-        {
-            ModelState.Remove(nameof(BookingViewModel.Notes));
-            ModelState.Remove(nameof(BookingViewModel.ReasonForVisit));
+		[HttpPost]
+		public async Task<ActionResult> Create(BookingViewModel model)
+		{
+			ModelState.Remove(nameof(BookingViewModel.Notes));
+			ModelState.Remove(nameof(BookingViewModel.ReasonForVisit));
 
-            try
-            {
-                if (!ModelState.IsValid)
-                {
-                    // Reload services for display
-                    model.AvailableServices = _serviceServices.GetServicesAsync().Result;
-                    TempData["ErrorMessage"] = "Please fill in all required fields correctly.";
-                    return View("Index", model);
-                }
+			try
+			{
+				if (!ModelState.IsValid)
+				{
+					model.AvailableServices = _serviceServices.GetServicesAsync().Result;
+					TempData["ErrorMessage"] = "Please fill in all required fields correctly.";
+					return View("Index", model);
+				}
 
-                // Get current user ID from session/cookies
-                var userIdString = Request.Cookies["UserId"];
-                if (string.IsNullOrEmpty(userIdString))
-                {
-                    TempData["ErrorMessage"] = "Please login to create a booking.";
-                    return RedirectToAction("Login", "Account");
-                }
+				// Get current user ID
+				var userIdString = Request.Cookies["UserId"];
+				if (string.IsNullOrEmpty(userIdString) || !Guid.TryParse(userIdString, out Guid currentUserId))
+				{
+					TempData["ErrorMessage"] = "Please login to create a booking.";
+					return RedirectToAction("Login", "Account");
+				}
 
-                if (!Guid.TryParse(userIdString, out Guid currentUserId))
-                {
-                    TempData["ErrorMessage"] = "Invalid user session.";
-                    return RedirectToAction("Login", "Account");
-                }
-                
-                Console.WriteLine($"DEBUG: Using authenticated user ID: {currentUserId}");
-                Console.WriteLine($"DEBUG: Selected Service IDs: {string.Join(", ", model.SelectedServiceIds ?? new List<Guid>())}");
-                Console.WriteLine($"DEBUG: AppointmentDate received: {model.AppointmentDate}");
-                Console.WriteLine($"DEBUG: SelectedTimeSlot received: {model.SelectedTimeSlot}");
-                if (model.CreateTestBooking && model.AppointmentDate.HasValue)
-                {
-                    // Get all services and calculate total price
-                    var allServices = _serviceServices.GetServicesAsync().Result;
-                    double totalPrice = 0;
-                    
-                    List<BussinessObject.Service> selectedServices = new List<BussinessObject.Service>();
-                    if (model.SelectedServiceIds != null && model.SelectedServiceIds.Any())
-                    {
-                        selectedServices = allServices.Where(s => model.SelectedServiceIds.Contains(s.ServiceId)).ToList();
-                        totalPrice = selectedServices.Sum(s => s.Price);
-                        
-                        Console.WriteLine($"DEBUG: Selected {selectedServices.Count} services, Total Price: {totalPrice}");
-                    }
-                    else
-                    {
-                        Console.WriteLine("DEBUG: No services selected");
-                        TempData["ErrorMessage"] = "Please select at least one service.";
-                        model.AvailableServices = allServices;
-                        return View("Index", model);
-                    }
+				Console.WriteLine($"DEBUG: Authenticated user ID: {currentUserId}");
 
-                    var testBooking = new TestBooking
-                    {
-                        TestBookingId = Guid.NewGuid(),
-                        UserId = currentUserId,
-                        BookingDate = model.AppointmentDate.Value,
-                        Status = "PENDING",
-                        Note = !string.IsNullOrEmpty(model.Notes) ? model.Notes : 
-                               !string.IsNullOrEmpty(model.ReasonForVisit) ? model.ReasonForVisit : 
-                               "Test booking scheduled",
-                        TotalPrice = totalPrice
-                    };
+				if (model.CreateTestBooking && model.AppointmentDate.HasValue)
+				{
+					// Lấy danh sách dịch vụ & tính tổng tiền
+					var allServices = await _serviceServices.GetServicesAsync();
+					if (model.SelectedServiceIds == null || !model.SelectedServiceIds.Any())
+					{
+						TempData["ErrorMessage"] = "Please select at least one service.";
+						model.AvailableServices = allServices;
+						return View("Index", model);
+					}
 
-                    Console.WriteLine($"DEBUG: Creating TestBooking - ID: {testBooking.TestBookingId}, UserId: {testBooking.UserId}, Date: {testBooking.BookingDate:yyyy-MM-dd HH:mm:ss}, Status: {testBooking.Status}, Price: {testBooking.TotalPrice}");
+					var selectedServices = allServices
+						.Where(s => model.SelectedServiceIds.Contains(s.ServiceId)).ToList();
+					var totalPrice = selectedServices.Sum(s => s.Price);
 
-                    var createdTestBooking = await _testBookingService.CreateTestBookingAsync(testBooking);
-                    
-                    // Create initial TestResults for each selected service
-                    foreach (var service in selectedServices)
-                    {
-                        var testResult = new TestResultEntity()
-                        {
-                            TestResultId = Guid.NewGuid(),
-                            TestBookingId = createdTestBooking.TestBookingId,
-                            TestName = service.ServiceName,
-                            Status = false, // Pending result
-                            TestDate = createdTestBooking.BookingDate,
-                            SampleReceivedDate = null,
-                            ResultDate = null,
-                            ResultDetail = "Test pending - results will be available soon",
-                            ServiceId = service.ServiceId,
-                        };
-                        
-                        await _testResultService.CreateTestResultAsync(testResult);
-                        Console.WriteLine($"DEBUG: Created TestResult for Service: {service.ServiceName}, ServiceId: {service.ServiceId}");
-                    }
-                    
-                    // Store success information in TempData
-                    TempData["TestBookingId"] = createdTestBooking.TestBookingId.ToString();
-                    TempData["BookingNumber"] = $"TB{createdTestBooking.TestBookingId.ToString("N")[..6].ToUpper()}";
-                    TempData["SuccessMessage"] = "Booking created successfully!";
+					var testBooking = new TestBooking
+					{
+						TestBookingId = Guid.NewGuid(),
+						UserId = currentUserId,
+						BookingDate = model.AppointmentDate.Value,
+						Status = "PENDING",
+						Note = !string.IsNullOrEmpty(model.Notes) ? model.Notes :
+							   !string.IsNullOrEmpty(model.ReasonForVisit) ? model.ReasonForVisit :
+							   "Test booking scheduled",
+						TotalPrice = totalPrice
+					};
 
-                    return RedirectToAction(nameof(MyTestBookings));
-                }
-                
-                TempData["SuccessMessage"] = "Booking created successfully!";
-                return View("Index", model);
-            }
-            catch (Exception ex)
-            {
-                TempData["ErrorMessage"] = $"Error creating booking: {ex.Message}";
-                
-                // Reload services if there's an error
-                model.AvailableServices = _serviceServices.GetServicesAsync().Result;
-                return View("Index", model);
-            }
-        }
+					Console.WriteLine($"DEBUG: Creating TestBooking ID: {testBooking.TestBookingId}, Price: {totalPrice}");
+					var createdTestBooking = await _testBookingService.CreateTestBookingAsync(testBooking);
 
-        public ActionResult Edit(int id)
+					// Tạo TestResult cho mỗi dịch vụ
+					foreach (var service in selectedServices)
+					{
+						var testResult = new TestResultEntity()
+						{
+							TestResultId = Guid.NewGuid(),
+							TestBookingId = createdTestBooking.TestBookingId,
+							TestName = service.ServiceName,
+							Status = false,
+							TestDate = createdTestBooking.BookingDate,
+							SampleReceivedDate = null,
+							ResultDate = null,
+							ResultDetail = "Test pending - results will be available soon",
+							ServiceId = service.ServiceId
+						};
+
+						await _testResultService.CreateTestResultAsync(testResult);
+						Console.WriteLine($"DEBUG: Created TestResult for Service: {service.ServiceName}");
+					}
+
+					// Chỉ gọi thanh toán sau khi đã hoàn tất tạo booking & test results
+
+					var payment = new Payment
+					{
+						PaymentId = Guid.NewGuid(),
+						PaymentDate = DateOnly.FromDateTime(DateTime.Now),
+						PaymentMethod = model.PaymentMethod,
+						PaymentPrice = createdTestBooking.TotalPrice,
+						TestBookingId = createdTestBooking.TestBookingId,
+						Status = Statuss.PENDING.ToString()
+					};
+
+					await _paymentService.CreatePaymentAsync(payment);
+					if (model.PaymentMethod == "VNPay")
+					{
+						var paymentInfo = new PaymentInformationModel
+						{
+							Amount = createdTestBooking.TotalPrice,
+							OrderType = "billpayment",
+							OrderDescription = $"paymentfortestbooking_{createdTestBooking.TestBookingId}",
+							Name = "Booking Test",
+							OrderId = createdTestBooking.TestBookingId.ToString()
+						};
+
+						Console.WriteLine("DEBUG: PaymentInformationModel:");
+						Console.WriteLine($"  Amount: {paymentInfo.Amount}");
+						Console.WriteLine($"  OrderDescription: {paymentInfo.OrderDescription}");
+
+						// Có thể set txnRef là chính BookingId để sau map lại
+						var paymentUrl = _vnPayService.CreatePaymentUrl(paymentInfo, HttpContext, "TESTBOOKING");
+						Console.WriteLine("VNPay URL: " + paymentUrl);
+
+						return Redirect(paymentUrl);
+					}
+					else
+					{
+						TempData["SuccessMessage"] = "Đặt lịch thành công! Vui lòng thanh toán tại quầy.";
+						return RedirectToAction(nameof(MyTestBookings));
+					}
+				}
+
+				TempData["SuccessMessage"] = "Booking created successfully!";
+				return View("Index", model);
+			}
+			catch (Exception ex)
+			{
+				TempData["ErrorMessage"] = $"Error creating booking: {ex.Message}";
+				model.AvailableServices = await _serviceServices.GetServicesAsync();
+				return View("Index", model);
+			}
+		}
+
+
+		public ActionResult Edit(int id)
         {
             return View();
         }
@@ -280,6 +305,12 @@ namespace PRN222_Final.Controllers
                 }
                 
                 var testBookings = await _testBookingService.GetTestBookingsByUserIdAsync(currentUserId);
+                var feedbackMap = testBookings.ToDictionary(
+                    b => b.TestBookingId,
+                    b => b.Feedback != null
+                );
+
+                ViewBag.FeedbackMap = feedbackMap;
                 return View(testBookings);
             }
             catch (Exception ex)
@@ -463,5 +494,68 @@ namespace PRN222_Final.Controllers
                 return RedirectToAction(nameof(MyTestBookings));
             }
         }
-    }
+
+		[HttpGet]
+		public async Task<IActionResult> PaymentCallbackVnpayAsync()
+		{
+			var response = _vnPayService.HandlePaymentCallback(Request.Query);
+			if (response.Success)
+			{
+				// ✅ parse BookingId từ orderId
+				if (Guid.TryParse(response.OrderId, out var bookingId))
+				{
+					// lấy Payment theo TestBookingId
+					var payment = await _paymentService.GetPaymentByBookingIdAsync(bookingId);
+					if (payment != null)
+					{
+						payment.Status = Statuss.COMPLETE.ToString();
+						await _paymentService.UpdatePaymentAsync(payment);
+					}
+				}
+
+				TempData["SuccessMessage"] = "Thanh toán thành công!";
+				return RedirectToAction("MyTestBookings", "Booking");
+			}
+			else
+			{
+				TempData["ErrorMessage"] = "Thanh toán thất bại!";
+				return RedirectToAction("MyTestBookings", "Booking");
+			}
+		}
+		[HttpGet]
+		public async Task<IActionResult> RetryTestBookingPayment(Guid testBookingId)
+		{
+			var testBooking = await _testBookingService.GetTestBookingByIdAsync(testBookingId);
+			if (testBooking == null)
+			{
+				TempData["ErrorMessage"] = "Test Booking không tồn tại.";
+				return RedirectToAction(nameof(MyTestBookings));
+			}
+
+			var payment = await _paymentService.GetPaymentByBookingIdAsync(testBookingId);
+			if (payment == null)
+			{
+				TempData["ErrorMessage"] = "Không tìm thấy thông tin thanh toán cho Test Booking.";
+				return RedirectToAction(nameof(MyTestBookings));
+			}
+
+			if (payment.Status == Statuss.COMPLETE.ToString())
+			{
+				TempData["SuccessMessage"] = "Đơn đã được thanh toán rồi.";
+				return RedirectToAction(nameof(MyTestBookings));
+			}
+
+			var paymentInfo = new PaymentInformationModel
+			{
+				Amount = payment.PaymentPrice,
+				OrderType = "billpayment",
+				OrderDescription = $"paymentfortestbooking_{testBookingId}",
+				Name = "Booking Test",
+				OrderId = testBookingId.ToString()
+			};
+
+			var paymentUrl = _vnPayService.CreatePaymentUrl(paymentInfo, HttpContext, "TESTBOOKING");
+			return Redirect(paymentUrl);
+		}
+	}
 }
