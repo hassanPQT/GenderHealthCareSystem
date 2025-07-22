@@ -9,10 +9,11 @@ using Repository;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Service.IServices;
 using System.Text;
-
+using Microsoft.AspNetCore.Authorization;
 
 namespace PRN222_Final.Controllers
 {
+    [Authorize(Roles = UserRoles.ADMIN)]
 	public class StaffController : Controller
 	{
 		private readonly IUserService _userService;
@@ -32,7 +33,9 @@ namespace PRN222_Final.Controllers
 			_emailService = emailService;
 		}
 
-		// === LIST USERS ===
+        /// <summary>
+        /// Admin - Quản lý hồ sơ người dùng
+        /// </summary>
 		public async Task<IActionResult> Index(string search)
 		{
 			var users = await _userService.GetStaffsAsync();
@@ -47,21 +50,27 @@ namespace PRN222_Final.Controllers
 			return View(users);
 		}
 
-		// === LIST STAFFS ===
+        /// <summary>
+        /// Admin - Quản lý danh sách nhân viên
+        /// </summary>
 		public async Task<IActionResult> Staffs()
 		{
 			var staffs = await _userService.GetStaffsAsync();
 			return View("Index", staffs);
 		}
 
-		// === LIST CONSULTANTS ===
+        /// <summary>
+        /// Admin - Quản lý danh sách tư vấn viên
+        /// </summary>
 		public async Task<IActionResult> Consultants()
 		{
 			var consultants = await _userService.GetConsultantsAsync();
 			return View("Index", consultants);
 		}
 
-		// === USER DETAILS ===
+        /// <summary>
+        /// Admin - Xem chi tiết người dùng
+        /// </summary>
 		public async Task<IActionResult> Details(Guid? id)
 		{
 			if (id == null) return NotFound();
@@ -72,7 +81,9 @@ namespace PRN222_Final.Controllers
 			return View(user);
 		}
 
-		// === CREATE STAFF ===
+        /// <summary>
+        /// Admin - Tạo mới nhân viên
+        /// </summary>
 		public IActionResult CreateStaff()
 		{
 			return View("Create", new User { Role = "STAFF" });
@@ -93,7 +104,9 @@ namespace PRN222_Final.Controllers
 			return View("Create", user);
 		}
 
-		// === CREATE CONSULTANT ===
+        /// <summary>
+        /// Admin - Tạo mới tư vấn viên
+        /// </summary>
 		public IActionResult CreateConsultant()
 		{
 			return View("Create", new User { Role = "CONSULTANT" });
@@ -114,7 +127,9 @@ namespace PRN222_Final.Controllers
 			return View("Create", user);
 		}
 
-		// === EDIT USER ===
+        /// <summary>
+        /// Admin - Chỉnh sửa thông tin người dùng
+        /// </summary>
 		public async Task<IActionResult> Edit(Guid? id)
 		{
 			if (id == null) return NotFound();
@@ -163,8 +178,9 @@ namespace PRN222_Final.Controllers
 			return View(user);
 		}
 
-
-		// === DELETE USER ===
+        /// <summary>
+        /// Admin - Xóa người dùng
+        /// </summary>
 		public async Task<IActionResult> Delete(Guid? id)
 		{
 			if (id == null) return NotFound();
@@ -190,7 +206,9 @@ namespace PRN222_Final.Controllers
 			public List<TestBooking> Bookings { get; set; }
 		}
 
-		// === Xem lịch sử đặt xét nghiệm ===
+        /// <summary>
+        /// Admin - Quản lý lịch sử đặt xét nghiệm & đặt tư vấn
+        /// </summary>
 		public async Task<IActionResult> BookingHistory(string searchName, string searchDate)
 		{
 			var groupedData = await _testBookingService.GetAllTestBookingsAsync();
@@ -225,7 +243,9 @@ namespace PRN222_Final.Controllers
 			return View(grouped);
 		}
 
-		// === Gửi kết quả xét nghiệm ===
+        /// <summary>
+        /// Admin - Quản lí kết quả xét nghiệm
+        /// </summary>
 		[HttpGet]
 		public async Task<IActionResult> SendTestResult(Guid id)
 		{

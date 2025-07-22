@@ -1,4 +1,5 @@
 ﻿using BussinessObject;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PRN222_Final.Model;
@@ -17,6 +18,9 @@ namespace PRN222_Final.Controllers
 			_configuration = configuration;
 		}
 
+        /// <summary>
+        /// Guest/All - View trang chủ, Blog
+        /// </summary>
 		[HttpGet]
 		public async Task<IActionResult> GetBlog(int page = 1)
 		{
@@ -39,13 +43,18 @@ namespace PRN222_Final.Controllers
 			return View(blogModels); 
 		}
 
+        /// <summary>
+        /// Admin/Staff/Consultant - Tạo blog mới
+        /// </summary>
 		[HttpGet]
+        [Authorize(Roles = UserRoles.ALL_STAFF)]
 		public IActionResult Create()
 		{
 			return View();
 		}
 
 		[HttpPost]
+        [Authorize(Roles = UserRoles.ALL_STAFF)]
 		public async Task<IActionResult> Create(BlogCreateModel model)
 		{
 
@@ -72,6 +81,9 @@ namespace PRN222_Final.Controllers
 			return RedirectToAction("BlogAdmin");
 		}
 
+        /// <summary>
+        /// Guest/All - Chi tiết blog
+        /// </summary>
 		[HttpGet("Blog/Detail/{id}")]
 		public async Task<IActionResult> Detail(Guid id)
 		{
@@ -97,6 +109,9 @@ namespace PRN222_Final.Controllers
 			return View("Detail", model); // View.cshtml tương ứng
 		}
 
+        /// <summary>
+        /// Guest/All - Tìm kiếm blog
+        /// </summary>
 		[HttpGet("Blog/Search")]
 		public async Task<IActionResult> Search(string keyword)
 		{
@@ -122,7 +137,11 @@ namespace PRN222_Final.Controllers
 			return View("GetBlog", blogModels);
 		}
 
+        /// <summary>
+        /// Admin - Quản lý Blog
+        /// </summary>
 		[HttpGet]
+        [Authorize(Roles = UserRoles.ADMIN)]
 		public async Task<IActionResult> BlogAdmin(int page = 1)
 		{
 			int pageSize = 6;
@@ -143,14 +162,22 @@ namespace PRN222_Final.Controllers
 
 			return View(blogModels); 
 		}
+        /// <summary>
+        /// Admin - Xóa blog
+        /// </summary>
 		[HttpPost]
+        [Authorize(Roles = UserRoles.ADMIN)]
 		public async Task<IActionResult> Delete(Guid id)
 		{
 			await _blogService.DeleteBlogAsync(id);
 			return RedirectToAction("BlogAdmin");
 		}
 
+        /// <summary>
+        /// Admin - Chỉnh sửa blog
+        /// </summary>
 		[HttpGet("Blog/Edit/{id}")]
+        [Authorize(Roles = UserRoles.ADMIN)]
 		public async Task<IActionResult> Edit(Guid id)
 		{
 			var blog = await _blogService.GetBlogByIdAsync(id);
@@ -171,6 +198,7 @@ namespace PRN222_Final.Controllers
 		}
 
 		[HttpPost("Blog/Edit/{id}")]
+        [Authorize(Roles = UserRoles.ADMIN)]
 		public async Task<IActionResult> Edit(Guid id, BlogCreateModel model)
 		{
 			if (!ModelState.IsValid)

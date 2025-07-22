@@ -12,10 +12,24 @@ using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace BussinessObject
 {
-    public enum Role
+   /// <summary>
+    /// Role constants for authorization attributes
+    /// </summary>
+    public static class UserRoles
     {
-        USER, STAFF, ADMIN, CONSULTANT
-	}
+        public const string USER = "USER";
+        public const string STAFF = "STAFF";
+        public const string ADMIN = "ADMIN";
+        public const string CONSULTANT = "CONSULTANT";
+        
+        // Role combinations for authorization
+        public const string ADMIN_OR_STAFF = "ADMIN,STAFF";
+        public const string ADMIN_OR_CONSULTANT = "ADMIN,CONSULTANT";
+        public const string STAFF_OR_CONSULTANT = "STAFF,CONSULTANT";
+        public const string ALL_STAFF = "ADMIN,STAFF,CONSULTANT";
+        public const string USER_OR_ADMIN = "USER,ADMIN";
+    }
+
     public class User
     {
         public User()

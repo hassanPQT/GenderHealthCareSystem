@@ -10,6 +10,7 @@ using System.Security.Claims;
 
 namespace PRN222_Final.Controllers
 {
+    [Authorize(Roles = UserRoles.STAFF)]
     public class StaffBookingController : Controller
     {
         private readonly IStaffBookingService _bookingService;
@@ -27,6 +28,9 @@ namespace PRN222_Final.Controllers
             _feedbackService = feedbackService;
         }
 
+        /// <summary>
+        /// Staff - Xem lịch sử đặt xét nghiệm
+        /// </summary>
         // GET: TestBooking
         //[Authorize (Roles = "Staff")]
         public async Task<IActionResult> Index()
@@ -53,6 +57,9 @@ namespace PRN222_Final.Controllers
             return View(bookings);
         }
 
+        /// <summary>
+        /// Staff - Xem hồ sơ bệnh nhân và chi tiết đặt xét nghiệm
+        /// </summary>
         // GET: TestBooking/Details/5
         public async Task<IActionResult> Details(Guid id)
         {
@@ -114,6 +121,9 @@ namespace PRN222_Final.Controllers
             }
         }
 
+        /// <summary>
+        /// Staff - Tạo đặt lịch xét nghiệm cho bệnh nhân
+        /// </summary>
         // GET: TestBooking/Create
         public async Task<IActionResult> Create()
         {
@@ -259,6 +269,9 @@ namespace PRN222_Final.Controllers
             }
         }
 
+        /// <summary>
+        /// Staff - Chỉnh sửa thông tin đặt xét nghiệm
+        /// </summary>
         // GET: TestBooking/Edit/5
         public async Task<IActionResult> Edit(Guid id)
         {
@@ -349,7 +362,9 @@ namespace PRN222_Final.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
+        /// <summary>
+        /// Staff - Xóa đặt xét nghiệm
+        /// </summary>
         // GET: TestBooking/Delete/5
         public async Task<IActionResult> Delete(Guid? id)
         {
