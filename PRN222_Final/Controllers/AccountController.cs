@@ -30,10 +30,35 @@ namespace PRN222_Final.Controllers
             _configuration = configuration;
 		}
 
+        /// <summary>
+        /// Helper method for role-based redirection after successful login
+        /// </summary>
+        private IActionResult RedirectBasedOnRole(string userRole)
+        {
+            return userRole.ToUpper() switch
+            {
+                UserRoles.CONSULTANT => RedirectToAction("IndexQuestion", "Consultant"),
+                UserRoles.STAFF => RedirectToAction("Index", "StaffBooking"),
+                UserRoles.ADMIN => RedirectToAction("Index", "Dashboard"),
+                UserRoles.USER => RedirectToAction("Index", "Home"),
+                _ => RedirectToAction("Index", "Home")
+            };
+        }
+
 		[HttpGet("Login")]
 		public IActionResult Login()
         {
-            // If user is already logged in, redirect to home
+            // If user is already logged in, redirect based on their role
+            if (User.Identity.IsAuthenticated)
+            {
+                var userRole = User.FindFirst(ClaimTypes.Role)?.Value;
+                if (!string.IsNullOrEmpty(userRole))
+                {
+                    return RedirectBasedOnRole(userRole);
+                }
+            }
+
+            // If user has cookie but not authenticated, still redirect to avoid login page
             if (Request.Cookies["UserEmail"] != null)
             {
                 return RedirectToAction("Index", "Home");
@@ -49,11 +74,19 @@ namespace PRN222_Final.Controllers
                 return View(model);
             }
 
-            // TODO: De sau nay cho ADMIN 
-            //var appEmail = _configuration["Account:AppEmail"];
-            //var appPassword = _configuration["Account:AppPassword"];
             var user = await _userService.GetUserByEmail(model.Email);
-            if (user == null) return View(model);
+            if (user == null) 
+            {
+                ModelState.AddModelError("", "Invalid email or password");
+                return View(model);
+            }
+
+            // Check if user account is deleted
+            if (user.IsDeleted)
+            {
+                ModelState.AddModelError("", "Your account has been deactivated. Please contact support.");
+                return View(model);
+            }
 
             // Validate credentials
             if (model.Email == user.Email && model.Password == user.Password)
@@ -82,7 +115,8 @@ namespace PRN222_Final.Controllers
                 Response.Cookies.Append("UserName", user.Username, cookieOptions);
 				Response.Cookies.Append("UserId", user.UserId.ToString(), cookieOptions);
 
-				return RedirectToAction("Index", "Home");
+                // Role-based redirection after successful login
+                return RedirectBasedOnRole(user.Role);
             }
 
             // If login fails
@@ -124,7 +158,7 @@ namespace PRN222_Final.Controllers
                 Username = model.Username,
                 FullName = model.FullName,
                 Password = model.Password,
-                Role = "User",
+                Role = UserRoles.USER,
                 Image = "default-avatar.png",
                 Degree = "None",
                 IsDeleted = false
@@ -141,6 +175,7 @@ namespace PRN222_Final.Controllers
             HttpContext.Session.Clear();
             Response.Cookies.Delete("UserEmail");
             Response.Cookies.Delete("UserName");
+            Response.Cookies.Delete("UserId");
             // Sign out from authentication
             HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return RedirectToAction("Login");
@@ -198,12 +233,19 @@ namespace PRN222_Final.Controllers
                         Username = email.Split('@')[0],
                         FullName = name,
                         Password = Guid.NewGuid().ToString(),
-                        Role = "User",
+                        Role = UserRoles.USER, // Set default role to USER
                         Image = picture ?? "default-avatar.png",
                         Degree = "None",
                         IsDeleted = false
                     };
                     await _userService.AddUserAsync(user);
+                }
+
+                // Check if user account is deleted
+                if (user.IsDeleted)
+                {
+                    TempData["ErrorMessage"] = "Your account has been deactivated. Please contact support.";
+                    return RedirectToAction("Login");
                 }
 
                 // Create claims
@@ -230,9 +272,8 @@ namespace PRN222_Final.Controllers
                 Response.Cookies.Append("UserName", user.Username, cookieOptions);
 				Response.Cookies.Append("UserId", user.UserId.ToString(), cookieOptions);
 
-
-
-				return RedirectToAction("Index", "Home");
+                // Role-based redirection after successful Google login
+                return RedirectBasedOnRole(user.Role);
             }
             catch (Exception ex)
             {
@@ -240,6 +281,9 @@ namespace PRN222_Final.Controllers
             }
         }
 
+        /// <summary>
+        /// All authenticated users can view their profile
+        /// </summary>
 		[Authorize]
 		[HttpGet("Profile")]
         public async Task<IActionResult> Profile()
@@ -267,7 +311,11 @@ namespace PRN222_Final.Controllers
 			return View("Profile", profile);
 		}
 
+        /// <summary>
+        /// All authenticated users can update their profile
+        /// </summary>
         [HttpPost("update-profile")]
+        [Authorize]
 		public async Task<IActionResult> UpdateProfile(ProfileModel model)
 		{
 			if (!ModelState.IsValid)
