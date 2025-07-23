@@ -97,9 +97,9 @@ namespace PRN222_Final.Controllers
 				return NotFound("User not found");
 			}
 
-			_logger.LogInformation("Received SlotIds: {SlotIds}", string.Join(", ", request.SlotIds));
-			_logger.LogInformation("Received ConsultantId: {ConsultantId}", request.ConsultantId);
-			_logger.LogInformation("Received AppointmentDate: {AppointmentDate}", request.AppointmentDate);
+			//_logger.LogInformation("Received SlotIds: {SlotIds}", string.Join(", ", request.SlotIds));
+			//_logger.LogInformation("Received ConsultantId: {ConsultantId}", request.ConsultantId);
+			//_logger.LogInformation("Received AppointmentDate: {AppointmentDate}", request.AppointmentDate);
 
 			var slotIds = request.SlotIds
 				.Where(id => Guid.TryParse(id, out _))
@@ -218,7 +218,7 @@ namespace PRN222_Final.Controllers
 			appointment.Status = Status.WAITING_MEETING.ToString();
 			await _appointmentService.UpdateStatus(appointment, Status.WAITING_MEETING.ToString());
 			TempData["SuccessMessage"] = "Thanh toán thành công cho cuộc hẹn!";
-			return RedirectToAction("GetAppointmentByUser", "Appointment");
+			return Redirect("/appointment/user?status=WAITING_MEETING");
 		}
 
         /// <summary>
@@ -260,7 +260,7 @@ namespace PRN222_Final.Controllers
 				Status = Status.WAITING_PAYMENT.ToString(),
 			};
 			await _appointmentService.Update(appointment);
-			return RedirectToAction("GetAppointmentByUser");
+			return RedirectToRoute("/appointment/user");
 		}
 
         /// <summary>

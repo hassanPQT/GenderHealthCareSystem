@@ -13,7 +13,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace PRN222_Final.Controllers
 {
-    [Authorize(Roles = UserRoles.ADMIN)]
+    //[Authorize(Roles = UserRoles.ADMIN)]
 	public class StaffController : Controller
 	{
 		private readonly IUserService _userService;
