@@ -82,6 +82,7 @@ namespace Repository.Repositories
 			}
 			existingBlog.Tittle = blog.Tittle;
 			existingBlog.Content = blog.Content;
+			existingBlog.Image = blog.Image;
 			_context.Blogs.Update(existingBlog);
 			await _context.SaveChangesAsync();
 			return existingBlog;

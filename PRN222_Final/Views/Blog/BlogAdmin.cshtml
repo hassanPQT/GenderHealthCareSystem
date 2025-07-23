@@ -285,7 +285,8 @@
             <div class="blog-item">
                 <div class="blog-image">
                     <a href="/Blog/Detail/@blog.BlogId">
-                        <img src="~/user-assets/assets/img/blog/blog-01.jpg" alt="Blog Image">
+                        <img src="@(string.IsNullOrEmpty(blog.imgUrl) ? Url.Content("~/user-assets/assets/img/blog/blog-01.jpg") : blog.imgUrl)"
+                             alt="Blog Image">
                     </a>
                 </div>
 
