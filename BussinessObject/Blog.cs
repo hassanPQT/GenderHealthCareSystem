@@ -13,12 +13,14 @@ namespace BussinessObject
         [Key]
         public Guid BlogId { get; set; }
 
-        [MaxLength(50)]
-        public string Tittle { get; set; }
+		[Column(TypeName = "nvarchar(max)")]
+		public string Tittle { get; set; }
 
-        [MaxLength(500)]
-        public string Content { get; set; }
+		[Column(TypeName = "nvarchar(max)")]
+		public string Content { get; set; }
         public DateTime PublistDate { get; set; }
+
+        public string? Image { get; set; }
 
         [MaxLength(10)]
         public Guid UserId { get; set; }

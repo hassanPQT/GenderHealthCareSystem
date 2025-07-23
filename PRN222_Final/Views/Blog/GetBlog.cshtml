@@ -472,12 +472,11 @@
 							{
 								<div class="col-md-6 col-sm-12">
 								<div class="blog grid-blog">
-										@*		<div class="blog-image">
-											<a href="@Url.Action("Details", "Blog", new { id = blog.BlogId })">
-												<img class="img-fluid" src="~/path-to-blog-image/@(blog.Image ?? "default.jpg")" alt="Post Image" />
+										<div class="blog-image">
+											<a href="@Url.Action("Detail", "Blog", new { id = blog.BlogId })">
+												<img class="img-fluid" src="@(blog.imgUrl ?? "/images/default.jpg")" alt="Post Image" />
 											</a>
-											<span class="badge badge-cyan category-slug">@(blog.Category ?? "Uncategorized")</span>
-										</div> *@
+										</div>
 										<div class="blog-content">
 											<ul class="entry-meta meta-item">
 												<li>

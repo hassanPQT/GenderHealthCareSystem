@@ -1,4 +1,4 @@
-﻿@model PRN222_Final.Model.BlogCreateModel
+﻿@model PRN222_Final.Models.BlogUpdateModel
 @{
 	Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
@@ -10,7 +10,7 @@
 	<div class="card-body">
 		<h3 class="pb-3">Edit Blog</h3>
 
-		<form method="post" asp-action="Edit" asp-controller="Blog" asp-route-id="@Model.BlogId" autocomplete="off">
+		<form method="post" asp-action="Edit" asp-controller="Blog" asp-route-id="@Model.BlogId" enctype="multipart/form-data" autocomplete="off">
 			<!-- ID ẩn -->
 			<input type="hidden" asp-for="BlogId" />
 
@@ -25,6 +25,21 @@
 				<textarea asp-for="Content" class="form-control" rows="6" placeholder="Write blog content..."></textarea>
 				<span asp-validation-for="Content" class="text-danger"></span>
 			</div>
+			<div class="mb-3">
+				<label class="mb-2">Image</label><br />
+
+				<!-- Hiển thị ảnh hiện tại -->
+				@if (!string.IsNullOrEmpty(Model.CurrentImageUrl))
+				{
+					<img src="@Model.CurrentImageUrl" alt="Current Image" style="max-height: 200px;" class="mb-2" />
+				}
+
+				<!-- Input chọn ảnh mới -->
+				<input class="form-control" type="file" name="Image" id="Image" accept="image/*" />
+
+				<!-- Preview ảnh mới -->
+				<img id="preview-image" src="#" alt="Preview" class="mt-3" style="display:none; max-height: 200px;" />
+			</div>
 
 			<div class="submit-section">
 				<button class="btn btn-primary submit-btn" type="submit">Save Changes</button>
@@ -34,3 +49,17 @@
 	</div>
 </div>
 
+<script>
+	document.getElementById("Image").addEventListener("change", function (e) {
+		const file = e.target.files[0];
+		if (file) {
+			const reader = new FileReader();
+			reader.onload = function (e) {
+				const preview = document.getElementById("preview-image");
+				preview.src = e.target.result;
+				preview.style.display = "block";
+			};
+			reader.readAsDataURL(file);
+		}
+	});
+</script>

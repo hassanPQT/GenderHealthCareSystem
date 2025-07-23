@@ -2,25 +2,28 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using PRN222_Final.Helpers;
 using PRN222_Final.Model;
+using PRN222_Final.Models;
 using Service.IServices;
+using System.Reflection.Metadata;
 using System.Security.Claims;
 
 namespace PRN222_Final.Controllers
 {
 	public class BlogController : Controller
 	{
+		private readonly CloudinaryStorageHelper _cloudinaryHelper;
 		private readonly IBlogService _blogService;
 		private readonly IConfiguration _configuration;
-		public BlogController(IBlogService blogService, IConfiguration configuration)
+		public BlogController(IBlogService blogService, IConfiguration configuration, CloudinaryStorageHelper cloudinaryHelper)
 		{
 			_blogService = blogService;
 			_configuration = configuration;
+			_cloudinaryHelper = cloudinaryHelper;
 		}
 
-        /// <summary>
-        /// Guest/All - View trang chủ, Blog
-        /// </summary>
+       
 		[HttpGet]
 		public async Task<IActionResult> GetBlog(int page = 1)
 		{
@@ -34,7 +37,8 @@ namespace PRN222_Final.Controllers
 				Tittle = b.Tittle,
 				Content = b.Content,
 				PublistDate = b.PublistDate,
-				Author = b.User
+				Author = b.User,
+				imgUrl = b.Image
 			}).ToList();
 
 			ViewBag.TotalPages = (int)Math.Ceiling((double)totalCount / pageSize);
@@ -47,14 +51,14 @@ namespace PRN222_Final.Controllers
         /// Admin/Staff/Consultant - Tạo blog mới
         /// </summary>
 		[HttpGet]
-        [Authorize(Roles = UserRoles.ALL_STAFF)]
+		[Authorize(Roles = UserRoles.ADMIN)]
 		public IActionResult Create()
 		{
 			return View();
 		}
 
 		[HttpPost]
-        [Authorize(Roles = UserRoles.ALL_STAFF)]
+		[Authorize(Roles = UserRoles.ADMIN)]
 		public async Task<IActionResult> Create(BlogCreateModel model)
 		{
 
@@ -66,7 +70,11 @@ namespace PRN222_Final.Controllers
 			}
 
 			var userId = Guid.Parse(userIdClaim.Value);
-
+			string imageUrl = null;
+			if (model.Image != null)
+			{
+				imageUrl = await _cloudinaryHelper.UploadImage(model.Image);
+			}
 			var blog = new Blog
 			{
 				BlogId = Guid.NewGuid(),
@@ -75,6 +83,7 @@ namespace PRN222_Final.Controllers
 				PublistDate = DateTime.Now,
 				UserId = userId,
 				IsActive = true,
+				Image = imageUrl
 			};
 
 			await _blogService.CreateBlogAsync(blog);
@@ -103,6 +112,7 @@ namespace PRN222_Final.Controllers
 				Content = blog.Content,
 				PublistDate = blog.PublistDate,
 				Author = blog.User,
+				imgUrl = blog.Image,
 				IsActive = blog.IsActive
 			};
 
@@ -128,6 +138,7 @@ namespace PRN222_Final.Controllers
 				Tittle = b.Tittle,
 				Content = b.Content,
 				PublistDate = b.PublistDate,
+				imgUrl = b.Image,
 				Author = b.User
 			}).ToList();
 
@@ -154,6 +165,7 @@ namespace PRN222_Final.Controllers
 				Tittle = b.Tittle,
 				Content = b.Content,
 				PublistDate = b.PublistDate,
+				imgUrl = b.Image,
 				Author = b.User
 			}).ToList();
 
@@ -186,11 +198,12 @@ namespace PRN222_Final.Controllers
 				return NotFound();
 			}
 
-			var model = new BlogCreateModel
+			var model = new BlogUpdateModel
 			{
 				BlogId = blog.BlogId,
 				Tittle = blog.Tittle,
-				Content = blog.Content
+				Content = blog.Content,
+				CurrentImageUrl = blog.Image
 			};
 
 			ViewBag.BlogId = id; // để truyền hidden input trong form
@@ -199,7 +212,7 @@ namespace PRN222_Final.Controllers
 
 		[HttpPost("Blog/Edit/{id}")]
         [Authorize(Roles = UserRoles.ADMIN)]
-		public async Task<IActionResult> Edit(Guid id, BlogCreateModel model)
+		public async Task<IActionResult> Edit(Guid id, BlogUpdateModel model)
 		{
 			if (!ModelState.IsValid)
 			{
@@ -215,6 +228,7 @@ namespace PRN222_Final.Controllers
 			existingBlog.Tittle = model.Tittle;
 			existingBlog.Content = model.Content;
 			existingBlog.PublistDate = DateTime.Now;
+			existingBlog.Image = model.Image != null ? await _cloudinaryHelper.UploadImage(model.Image) : existingBlog.Image;
 
 			await _blogService.UpdateBlogAsync(existingBlog);
 
