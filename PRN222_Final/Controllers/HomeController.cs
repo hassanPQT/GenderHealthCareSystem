@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using PRN222_Final.Model;
 using PRN222_Final.Models;
 using Service.IServices;
@@ -10,10 +10,12 @@ namespace PRN222_Final.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly IUserService _userService;
 		private readonly IBlogService _blogService;
-		public HomeController(ILogger<HomeController> logger, IBlogService blogService)
+		public HomeController(ILogger<HomeController> logger, IUserService userService, IBlogService blogService)
         {
             _logger = logger;
+			_userService = userService;
             _blogService = blogService;
 		}
 
@@ -39,6 +41,16 @@ namespace PRN222_Final.Controllers
 
 			return View(model);
 		}
+        public async Task<IActionResult> Index()
+        {
+            // Lấy danh sách các Consultant
+            var consultants = await _userService.GetConsultantsAsync();
+            var consultantList = consultants
+                .Where(u => u.Role == "CONSULTANT" && !u.IsDeleted)
+                .ToList();
+
+            return View(consultantList); // Truyền danh sách Consultant sang View
+        }
 
 
 		public IActionResult Privacy()

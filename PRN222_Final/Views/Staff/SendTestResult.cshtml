@@ -1,13 +1,13 @@
 ﻿@model List<BussinessObject.TestResult>
 
 @{
-    ViewData["Title"] = "Send Test Results";
+    ViewData["Title"] = "Edit & Send Test Results";
 }
 
 <div class="container mt-5">
     <div class="card shadow-lg rounded">
         <div class="card-header bg-primary text-white">
-            <h3 class="mb-0">Send All Test Results</h3>
+            <h3 class="mb-0">Edit & Send Test Results</h3>
         </div>
         <div class="card-body">
             <form asp-action="SendTestResultEmail" method="post">
@@ -18,19 +18,21 @@
                     <div class="border rounded p-3 mb-4">
                         <h5 class="text-secondary">Test @(i + 1)</h5>
 
+                        <input type="hidden" name="testResults[@i].TestResultId" value="@Model[i].TestResultId" />
+
                         <div class="form-group mb-2">
                             <label>Test Name</label>
-                            <input class="form-control" value="@Model[i].TestName" readonly />
+                            <input name="testResults[@i].TestName" class="form-control" value="@Model[i].TestName" />
                         </div>
 
                         <div class="form-group mb-2">
                             <label>Result Details</label>
-                            <textarea class="form-control" readonly>@Model[i].ResultDetail</textarea>
+                            <textarea name="testResults[@i].ResultDetail" class="form-control">@Model[i].ResultDetail</textarea>
                         </div>
 
                         <div class="form-group mb-2">
                             <label>Result Date</label>
-                            <input type="date" class="form-control" value="@(Model[i].ResultDate?.ToString("yyyy-MM-dd"))" readonly />
+                            <input type="date" name="testResults[@i].ResultDate" class="form-control" value="@(Model[i].ResultDate?.ToString("yyyy-MM-dd"))" />
                         </div>
 
                         <div class="form-group mb-2">
@@ -40,7 +42,7 @@
                     </div>
                 }
 
-                <button type="submit" class="btn btn-success w-100">Send All Results</button>
+                <button type="submit" class="btn btn-success w-100">Update & Send</button>
             </form>
         </div>
     </div>
