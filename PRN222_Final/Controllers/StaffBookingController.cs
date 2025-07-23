@@ -144,6 +144,7 @@ namespace PRN222_Final.Controllers
         {
 
             ModelState.Remove(nameof(StaffBookingModels.Note));
+            ModelState.Remove(nameof(StaffBookingModels.PhoneNumber));
 
             try
             {
@@ -308,6 +309,7 @@ namespace PRN222_Final.Controllers
         {
 
             ModelState.Remove(nameof(StaffBookingModels.Note));
+            ModelState.Remove(nameof(StaffBookingModels.PhoneNumber));
 
             var allServices = await _serviceService.GetServicesAsync();
             booking.AvailableServices = allServices;

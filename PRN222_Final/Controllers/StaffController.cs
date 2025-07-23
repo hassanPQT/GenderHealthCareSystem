@@ -265,47 +265,70 @@ namespace PRN222_Final.Controllers
 			return View(results);
 		}
 
-		[HttpPost]
-		[ValidateAntiForgeryToken]
-		public async Task<IActionResult> SendTestResultEmail(Guid testBookingId)
-		{
-			var results = (await _testResultService.GetTestResultsByBookingIdAsync(testBookingId)).ToList();
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SendTestResultEmail(Guid testBookingId, List<TestResult> testResults)
+        {
+            // Cập nhật kết quả trước khi gửi
+            foreach (var result in testResults)
+            {
+                var existingResult = await _testResultService.GetTestResultByIdAsync(result.TestResultId);
 
-			if (!results.Any())
-			{
-				ModelState.AddModelError("", "Không tìm thấy kết quả xét nghiệm để gửi.");
-				return RedirectToAction(nameof(BookingHistory));
-			}
+                if (existingResult != null)
+                {
+                    existingResult.TestName = result.TestName;
+                    existingResult.ResultDetail = result.ResultDetail;
+                    existingResult.ResultDate = result.ResultDate;
 
-			var booking = await _testBookingService.GetTestBookingByIdAsync(testBookingId);
+                    await _testResultService.UpdateTestResultAsync(existingResult);
+                }
+            }
 
-			if (booking == null || booking.User == null)
-			{
-				ModelState.AddModelError("", "Không tìm thấy thông tin khách hàng.");
-				return RedirectToAction(nameof(BookingHistory));
-			}
+            var results = (await _testResultService.GetTestResultsByBookingIdAsync(testBookingId)).ToList();
 
-			var toEmail = booking.User.Email;
-			var subject = "Your Medical Test Results";
+            if (!results.Any())
+            {
+                ModelState.AddModelError("", "Không tìm thấy kết quả xét nghiệm để gửi.");
+                return RedirectToAction(nameof(BookingHistory));
+            }
 
-			var bodyBuilder = new StringBuilder();
-			bodyBuilder.Append($"<h3>Dear {booking.User.FullName},</h3>");
-			bodyBuilder.Append("<p>Your test results are ready:</p>");
-			foreach (var result in results)
-			{
-				bodyBuilder.Append("<hr>");
-				bodyBuilder.Append($"<p><strong>Test Name:</strong> {result.TestName}</p>");
-				bodyBuilder.Append($"<p><strong>Service:</strong> {result.Service?.ServiceName}</p>");
-				bodyBuilder.Append($"<p><strong>Details:</strong> {result.ResultDetail}</p>");
-				bodyBuilder.Append($"<p><strong>Result Date:</strong> {result.ResultDate:dd/MM/yyyy}</p>");
-			}
-			bodyBuilder.Append("<p>Thank you for using our service.</p>");
+            var booking = await _testBookingService.GetTestBookingByIdAsync(testBookingId);
 
-			await _emailService.SendEmailAsync(toEmail, subject, bodyBuilder.ToString());
+            if (booking == null || booking.User == null)
+            {
+                ModelState.AddModelError("", "Không tìm thấy thông tin khách hàng.");
+                return RedirectToAction(nameof(BookingHistory));
+            }
 
-			TempData["Success"] = "Test result email has been sent.";
-			return RedirectToAction(nameof(BookingHistory));
-		}
-	}
+            // ✅ Cập nhật Status thành DONE
+            booking.Status = "DONE";
+            await _testBookingService.UpdateTestBookingAsync(booking);
+
+            // Gửi email
+            var toEmail = booking.User.Email;
+            var subject = "Your Medical Test Results";
+
+            var bodyBuilder = new StringBuilder();
+            bodyBuilder.Append($"<h3>Dear {booking.User.FullName},</h3>");
+            bodyBuilder.Append("<p>Your test results are ready:</p>");
+            foreach (var result in results)
+            {
+                bodyBuilder.Append("<hr>");
+                bodyBuilder.Append($"<p><strong>Test Name:</strong> {result.TestName}</p>");
+                bodyBuilder.Append($"<p><strong>Service:</strong> {result.Service?.ServiceName}</p>");
+                bodyBuilder.Append($"<p><strong>Details:</strong> {result.ResultDetail}</p>");
+                bodyBuilder.Append($"<p><strong>Result Date:</strong> {result.ResultDate:dd/MM/yyyy}</p>");
+            }
+            bodyBuilder.Append("<p>Thank you for using our service.</p>");
+
+            await _emailService.SendEmailAsync(toEmail, subject, bodyBuilder.ToString());
+
+            TempData["Success"] = "Test result email has been updated, status marked DONE, and sent.";
+            return RedirectToAction(nameof(BookingHistory));
+        }
+
+
+
+    }
 
 }

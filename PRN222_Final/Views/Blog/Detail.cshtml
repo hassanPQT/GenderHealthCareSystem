@@ -467,7 +467,7 @@
 							<h3 class="mb-3">@Model.Tittle</h3>
 							<div class="blog blog-single-post">
 								<div class="blog-image">
-									<img src="~/user-assets/assets/img/blog/blog-list-01.jpg" class="img-fluid" />
+									<img class="img-fluid" src="@(Model.imgUrl ?? "/user-assets/assets/img/blog/default.jpg")" alt="Post Image" />
 								</div>
 								<div class="blog-info d-md-flex align-items-center justify-content-between flex-wrap">
 									<div class="post-left">
