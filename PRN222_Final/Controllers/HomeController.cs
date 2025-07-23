@@ -34,23 +34,30 @@ namespace PRN222_Final.Controllers
 				imgUrl = b.Image
 			}).ToList();
 
+			var consultants = await _userService.GetConsultantsAsync();
+			var consultantList = consultants
+				.Where(u => u.Role == "CONSULTANT" && !u.IsDeleted)
+				.ToList();
+
+			// Combine cả hai vào view model
 			var model = new HomePageViewModel
 			{
-				Blogs = blogModels
+				Blogs = blogModels,
+				Consultants = consultantList
 			};
 
 			return View(model);
 		}
-        public async Task<IActionResult> Index()
-        {
-            // Lấy danh sách các Consultant
-            var consultants = await _userService.GetConsultantsAsync();
-            var consultantList = consultants
-                .Where(u => u.Role == "CONSULTANT" && !u.IsDeleted)
-                .ToList();
+        //public async Task<IActionResult> Index()
+        //{
+        //    // Lấy danh sách các Consultant
+        //    var consultants = await _userService.GetConsultantsAsync();
+        //    var consultantList = consultants
+        //        .Where(u => u.Role == "CONSULTANT" && !u.IsDeleted)
+        //        .ToList();
 
-            return View(consultantList); // Truyền danh sách Consultant sang View
-        }
+        //    return View(consultantList); // Truyền danh sách Consultant sang View
+        //}
 
 
 		public IActionResult Privacy()
