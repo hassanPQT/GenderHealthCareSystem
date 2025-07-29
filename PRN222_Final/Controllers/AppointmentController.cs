@@ -238,40 +238,63 @@ namespace PRN222_Final.Controllers
         [Authorize(Roles = UserRoles.USER)]
 		public async Task<IActionResult> Update(UpdateAppointmentDTO request)
 		{
+			var consultant = await _userService.GetByIdAsync(Guid.Parse(request.ConsultantId));
 			var email = User.FindFirst(ClaimTypes.Email)?.Value;
+			var accessToken = HttpContext.Session.GetString("GoogleAccessToken");
 			var user = await _userService.GetUserByEmail(email);
 			if (user == null)
 			{
 				return NotFound("User not found");
 			}
+			var slotIds = request.SlotIds
+				.Where(id => Guid.TryParse(id, out _))
+				.Select(Guid.Parse)
+				.Distinct()
+				.ToList();
+
+			var slotInfos = await _slotService.GetSlotsByIdsAsync(slotIds);
+			var appointmentStartTime = slotInfos.Min(s => s.StartTime);
+			var appointmentEndTime = slotInfos.Max(s => s.EndTime);
+			var date = DateOnly.Parse(request.AppointmentDate);
+			var startDateTime = date.ToDateTime(appointmentStartTime);
+			var endDateTime = date.ToDateTime(appointmentEndTime);
+
+			var meetLink = await _googleService.CreateGoogleMeetLinkAsync(
+				accessToken,
+				consultant.Email,
+				startDateTime,
+				endDateTime,
+				"Cuộc hẹn với bác sĩ " + consultant.FullName
+			);
+
 			var appointment = new Appointment
 			{
 				AppointmentId = Guid.Parse(request.AppointmentId),
 				UserId = user.UserId,
 				ConsultantId = Guid.Parse(request.ConsultantId),
 				AppointmentDate = DateOnly.Parse(request.AppointmentDate),
-				MeetingUrl = "string",
+				MeetingUrl = meetLink,
 				AppointmentSlots = request.SlotIds.Select(slotId => new AppointmentSlots
 				{
 					SlotId = Guid.Parse(slotId),
 					AppointmentId = Guid.Parse(request.AppointmentId)
 				}).ToList(),
 				Note = request.Note,
-				Status = Status.WAITING_PAYMENT.ToString(),
+				Status = Status.WAITING_MEETING.ToString(),
 			};
 			await _appointmentService.Update(appointment);
-			return RedirectToRoute("/appointment/user");
+			return Redirect("/appointment/user?status=WAITING_MEETING");
 		}
 
-        /// <summary>
-        /// Customer - Hủy lịch tư vấn
-        /// </summary>
-        [Authorize(Roles = UserRoles.USER)]
-		public async Task<IActionResult> Cancel(string id)
-		{
-			await _appointmentService.Cancel(Guid.Parse(id));
-			return RedirectToAction("GetAppointmentByUser");
-		}
+  //      /// <summary>
+  //      /// Customer - Hủy lịch tư vấn
+  //      /// </summary>
+  //      [Authorize(Roles = UserRoles.USER)]
+		//public async Task<IActionResult> Cancel(string id)
+		//{
+		//	await _appointmentService.Cancel(Guid.Parse(id));
+		//	return RedirectToAction("GetAppointmentByUser");
+		//}
 
         /// <summary>
         /// Customer - Xem lịch tư vấn của mình
@@ -304,7 +327,7 @@ namespace PRN222_Final.Controllers
 		{
 			if (status == null)
 			{
-				status = Status.WAITING_PAYMENT.ToString();
+				status = Status.WAITING_MEETING.ToString();
 			}
 			var email = User.FindFirst(ClaimTypes.Email)?.Value;
 			var consultant = await _userService.GetUserByEmail(email);

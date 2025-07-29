@@ -1,7 +1,8 @@
 ﻿
-
 @{
 	Layout = null;
+	var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+	var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -68,12 +69,6 @@
 				<i class="fe fe-text-align-left"></i>
 			</a>
 
-			<div class="top-nav-search">
-				<form>
-					<input type="text" class="form-control" placeholder="Search here">
-					<button class="btn" type="submit"><i class="fa fa-search"></i></button>
-				</form>
-			</div>
 
 			<!-- Mobile Menu Toggle -->
 			<a class="mobile_btn" id="mobile_btn">
@@ -83,78 +78,6 @@
 			<!-- Header Right Menu -->
 			<ul class="nav user-menu">
 
-				<!-- Notifications -->
-				<li class="nav-item dropdown noti-dropdown">
-					<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
-						<i class="fe fe-bell"></i> <span class="badge rounded-pill">3</span>
-					</a>
-					<div class="dropdown-menu notifications">
-						<div class="topnav-dropdown-header">
-							<span class="notification-title">Notifications</span>
-							<a href="javascript:void(0)" class="clear-noti"> Clear All </a>
-						</div>
-						<div class="noti-content">
-							<ul class="notification-list">
-								<li class="notification-message">
-									<a href="#">
-										<div class="notify-block d-flex">
-											<span class="avatar avatar-sm flex-shrink-0">
-												<img class="avatar-img rounded-circle" alt="User Image" src="~/admin-assets/assets/img/doctors/doctor-thumb-01.jpg">
-											</span>
-											<div class="media-body flex-grow-1">
-												<p class="noti-details"><span class="noti-title">Dr. Ruby Perrin</span> Schedule <span class="noti-title">her appointment</span></p>
-												<p class="noti-time"><span class="notification-time">4 mins ago</span></p>
-											</div>
-										</div>
-									</a>
-								</li>
-								<li class="notification-message">
-									<a href="#">
-										<div class="notify-block d-flex">
-											<span class="avatar avatar-sm flex-shrink-0">
-												<img class="avatar-img rounded-circle" alt="User Image" src="~/admin-assets/assets/img/patients/patient1.jpg">
-											</span>
-											<div class="media-body flex-grow-1">
-												<p class="noti-details"><span class="noti-title">Charlene Reed</span> has booked her appointment to <span class="noti-title">Dr. Ruby Perrin</span></p>
-												<p class="noti-time"><span class="notification-time">6 mins ago</span></p>
-											</div>
-										</div>
-									</a>
-								</li>
-								<li class="notification-message">
-									<a href="#">
-										<div class="notify-block d-flex">
-											<span class="avatar avatar-sm flex-shrink-0">
-												<img class="avatar-img rounded-circle" alt="User Image" src="~/admin-assets/assets/img/patients/patient2.jpg">
-											</span>
-											<div class="media-body flex-grow-1">
-												<p class="noti-details"><span class="noti-title">Travis Trimble</span> sent a amount of $210 for his <span class="noti-title">appointment</span></p>
-												<p class="noti-time"><span class="notification-time">8 mins ago</span></p>
-											</div>
-										</div>
-									</a>
-								</li>
-								<li class="notification-message">
-									<a href="#">
-										<div class="notify-block d-flex">
-											<span class="avatar avatar-sm flex-shrink-0">
-												<img class="avatar-img rounded-circle" alt="User Image" src="~/admin-assets/assets/img/patients/patient3.jpg">
-											</span>
-											<div class="media-body flex-grow-1">
-												<p class="noti-details"><span class="noti-title">Carl Kelly</span> send a message <span class="noti-title"> to his doctor</span></p>
-												<p class="noti-time"><span class="notification-time">12 mins ago</span></p>
-											</div>
-										</div>
-									</a>
-								</li>
-							</ul>
-						</div>
-						<div class="topnav-dropdown-footer">
-							<a href="#">View all Notifications</a>
-						</div>
-					</div>
-				</li>
-				<!-- /Notifications -->
 				<!-- User Menu -->
 				<li class="nav-item dropdown has-arrow">
 					<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
@@ -170,9 +93,7 @@
 								<p class="text-muted mb-0">Administrator</p>
 							</div>
 						</div>
-						<a class="dropdown-item" href="profile.html">My Profile</a>
-						<a class="dropdown-item" href="settings.html">Settings</a>
-						<a class="dropdown-item" href="login.html">Logout</a>
+						<a class="dropdown-item" href="/Account/Logout">Logout</a>
 					</div>
 				</li>
 				<!-- /User Menu -->
@@ -190,42 +111,21 @@
 						<li class="menu-title">
 							<span>Main</span>
 						</li>
-						<li class="active">
+						<li class="@(currentController == "Dashboard" && currentAction == "Index" ? "active" : "")">
 							<a href="@Url.Action("Index", "Dashboard")"><i class="fe fe-home"></i> <span>Dashboard</span></a>
 						</li>
-						<li>
-							<a href="@Url.Action("Index", "Consultant")">
-								<i class="fe fe-user-plus"></i> <span>Consultant</span>
-							</a>
+						<li class="@(currentController == "Consultant" && currentAction == "Index" ? "active" : "")">
+							<a href="@Url.Action("Index", "Consultant")"><i class="fe fe-user-plus"></i> <span>Consultant</span></a>
 						</li>
-
-						<li>
-							<a href="@Url.Action("Index", "Staff")">
-								<i class="fe fe-user-plus"></i> <span>Staff</span>
-							</a>
+						<li class="@(currentController == "Staff" && currentAction == "Index" ? "active" : "")">
+							<a href="@Url.Action("Index", "Staff")"><i class="fe fe-user-plus"></i> <span>Staff</span></a>
 						</li>
-						<li>
-							<a href="@Url.Action("Index", "Services")">
-								<i class="fe fe-user-plus"></i> <span>Service</span>
-							</a>
+						<li class="@(currentController == "Services" && currentAction == "Index" ? "active" : "")">
+							<a href="@Url.Action("Index", "Services")"><i class="fe fe-user-plus"></i> <span>Services</span></a>
 						</li>
-						<li>
-							<a href="@Url.Action("BlogAdmin", "Blog")">
-								<i class="fe fe-user-plus"></i> <span>Blog</span>
-							</a>
+						<li class="@(currentController == "Blog" && currentAction == "BlogAdmin" ? "active" : "")">
+							<a href="@Url.Action("BlogAdmin", "Blog")"><i class="fe fe-user-plus"></i> <span>Blog</span></a>
 						</li>
-						<li class="submenu">
-							<a href="#"><i class="fe fe-document"></i> <span> Reports</span> <span class="menu-arrow"></span></a>
-							<ul style="display: none;">
-								<li><a href="@Url.Action("Index", "Dashboard")">Dashboard</a></li>
-								<li><a href="@Url.Action("RevenueReport", "Dashboard")">Monthly Revenue</a></li>
-								<li><a href="@Url.Action("YearlyRevenueReport", "Dashboard")">Yearly Revenue</a></li>
-								<li><a href="@Url.Action("ServiceReport", "Dashboard")">Service Report</a></li>
-								<li><a href="@Url.Action("UserReport", "Dashboard")">User Report</a></li>
-								<li><a href="invoice-report.html">Invoice Reports</a></li>
-							</ul>
-						</li>
-						
 					</ul>
 				</div>
 			</div>
@@ -245,24 +145,22 @@
 	</div>
 	<!-- /Main Wrapper -->
 	<!-- jQuery -->
-	<script src="~/admin-assets/assets/js/jquery-3.7.1.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+	<script src="~/admin-assets/assets/js/jquery-3.7.1.min.js"></script>
 
 	<!-- Bootstrap Core JS -->
-	<script src="~/admin-assets/assets/js/bootstrap.bundle.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+	<script src="~/admin-assets/assets/js/bootstrap.bundle.min.js" ></script>
 
 	<!-- Slimscroll JS -->
-	<script src="~/admin-assets/assets/plugins/slimscroll/jquery.slimscroll.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+	<script src="~/admin-assets/assets/plugins/slimscroll/jquery.slimscroll.min.js" ></script>
 
-	<script src="~/admin-assets/assets/plugins/raphael/raphael.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
-	<script src="~/admin-assets/assets/plugins/morris/morris.min.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
-	<script src="~/admin-assets/assets/js/chart.morris.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+	<script src="~/admin-assets/assets/plugins/raphael/raphael.min.js" ></script>
+	<script src="~/admin-assets/assets/plugins/morris/morris.min.js" ></script>
+	<script src="~/admin-assets/assets/js/chart.morris.js" ></script>
 
 	<!-- Custom JS -->
-	<script src="~/admin-assets/assets/js/script.js" type="f09f78301ed2c5bc9cde87aa-text/javascript"></script>
+	<script src="~/admin-assets/assets/js/script.js" ></script>
 
-	<script src="../../../cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="f09f78301ed2c5bc9cde87aa-|49" defer></script>
 	
-	<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"94fa908f396f9626","version":"2025.6.2","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"3ca157e612a14eccbb30cf6db6691c29","b":1}' crossorigin="anonymous"></script>
 
 	@RenderSection("Scripts", required: false)
 

@@ -136,6 +136,120 @@
 				box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
 			}
 
+		.consultant-cards-container {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 20px;
+			justify-content: center;
+		}
+
+		.consultant-card {
+			width: 220px !important;
+			border: 2px solid #e0e0e0 !important;
+			border-radius: 15px !important;
+			transition: all 0.3s ease !important;
+			cursor: pointer;
+			position: relative;
+			background: white !important;
+			box-shadow: 0 4px 8px rgba(0,0,0,0.1) !important;
+		}
+
+			.consultant-card:hover {
+				border-color: #66bfff !important;
+				transform: translateY(-5px) !important;
+				box-shadow: 0 8px 20px rgba(102,191,255,0.3) !important;
+			}
+
+			.consultant-card.selected {
+				border-color: #3399ff !important;
+				background: linear-gradient(135deg, #66bfff 0%, #3399ff 100%) !important;
+				color: white !important;
+				transform: translateY(-5px) !important;
+				box-shadow: 0 8px 20px rgba(102,191,255,0.4) !important;
+			}
+
+				.consultant-card.selected label {
+					color: white !important;
+				}
+
+		/* Avatar styling */
+		.consultant-avatar {
+			width: 100px !important;
+			height: 100px !important;
+			border-radius: 50% !important;
+			object-fit: cover !important;
+			margin: 0 auto 15px !important;
+			display: block !important;
+			border: 3px solid #f8f9fa !important;
+			transition: all 0.3s ease !important;
+		}
+
+		/* .consultant-card:hover .consultant-avatar {
+					border-color: #007bff !important;
+					transform: scale(1.05) !important;
+				} */
+
+		.consultant-card.selected .consultant-avatar {
+			border-color: white !important;
+		}
+
+		/* Radio button styling */
+		.consultant-card .form-check-input {
+			position: absolute !important;
+			top: 10px !important;
+			right: 10px !important;
+			width: 20px !important;
+			height: 20px !important;
+			border: 2px solid #007bff !important;
+			background: white !important;
+		}
+
+		.consultant-card.selected .form-check-input {
+			background: white !important;
+			border-color: white !important;
+		}
+
+			.consultant-card.selected .form-check-input:checked {
+				background: white !important;
+				border-color: white !important;
+			}
+
+		/* Name styling */
+		.consultant-name {
+			font-size: 1.2rem !important;
+			font-weight: 600 !important;
+			margin-bottom: 10px !important;
+			color: #2c3e50 !important;
+			transition: color 0.3s ease !important;
+		}
+
+		.consultant-card.selected .consultant-name {
+			color: white !important;
+		}
+
+		/* Selection indicator */
+		.selection-check {
+			position: absolute;
+			top: 15px;
+			right: 15px;
+			width: 25px;
+			height: 25px;
+			border-radius: 50%;
+			background: #007bff;
+			color: white;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 12px;
+			opacity: 0;
+			transform: scale(0);
+			transition: all 0.3s ease;
+		}
+
+		.consultant-card.selected .selection-check {
+			opacity: 1;
+			transform: scale(1);
+		}
 	</style>
 </head>
 <body>
@@ -226,25 +340,34 @@
 										<h6 class="mb-3">Consultant</h6>
 										@if (consultants != null)
 										{
-											<div class="d-flex flex-wrap gap-3">
+											<div class="consultant-cards-container">
 												@foreach (var item in consultants)
 												{
-													<div class="card text-center shadow-sm p-3 position-relative" style="width: 200px; border: 1px solid #007bff; border-radius: 10px;">
+													var isSelected = appointment != null && item.UserId == appointment.ConsultantId;
+													<div class="card text-center shadow-sm p-3 position-relative consultant-card @(isSelected ? "selected" : "")"
+														 data-consultant="@item.UserId"
+														 style="width: 220px; border-radius: 15px;">
 														<input class="form-check-input position-absolute top-0 end-0 m-2"
-															   name="selectedConsultant" type="radio" id="@item.UserId" value="@item.UserId"
-														@(appointment != null && appointment.ConsultantId == item.UserId ? "checked" : "") />
-
+															   name="selectedConsultant"
+															   type="radio"
+															   id="consultant_@item.UserId"
+															   value="@item.UserId"
+														@(isSelected ? "checked" : "") />
+														<div class="selection-check">✓</div>
 														<img src="~/user-assets/assets/img/doctors/doctor-04.jpg"
-															 class="rounded-circle mb-2"
-															 alt=""
-															 style="width: 100px; height: 100px; object-fit: cover;" />
-
-														<label class="fw-bold d-block" for="@item.UserId">@item.FullName</label>
+															 class="consultant-avatar"
+															 alt="@item.FullName" />
+														<label class="fw-bold d-block consultant-name" for="consultant_@item.UserId">
+															@item.FullName
+														</label>
+														<label class="text-muted small">
+															@(item.PricePerHour.HasValue ? String.Format("{0:#,##0} VNĐ/hour", item.PricePerHour.Value) : "Chưa cập nhật giá")
+														</label>
 													</div>
 												}
-
 											</div>
 										}
+
 
 
 
@@ -359,36 +482,25 @@
 
 			selectedConsultantId = selectedRadio.value;
 			document.getElementById("consultantId").value = selectedConsultantId;
-			// document.querySelector("fieldset").style.display = "none";
-			// document.getElementById("date-slot-fieldset").style.display = "block";
+
 			const selectedDate = appointmentDateFromServer || moment().format("YYYY-MM-DD");
-			console.log("selectedDate: ", selectedDate);
 			$('#datetimepickershow').datetimepicker({
 				format: 'YYYY-MM-DD',
-				useCurrent: false, 
+				useCurrent: false,
 				inline: true,
 				date: moment(selectedDate, "YYYY-MM-DD")
 			});
 
-
-			// Lấy ngày hiện tại ngay khi khởi tạo
-			
 			document.getElementById("appointmentDate").value = selectedDate;
-			console.log("consultantId : ", selectedConsultantId);
-			console.log("date (default): ", selectedDate);
 			$('#datetimepickershow').data("DateTimePicker").date(moment(selectedDate, "YYYY-MM-DD"));
 
 			fetchSlots(selectedConsultantId, selectedDate);
 
-			// Bắt sự kiện đổi ngày
 			$('#datetimepickershow').on("dp.change", function (e) {
-				const selectedDate = e.date.format("YYYY-MM-DD");
-				document.getElementById("appointmentDate").value = selectedDate;
-				console.log("consultantId : ", selectedConsultantId);
-				console.log("date (selected): ", selectedDate);
-				fetchSlots(selectedConsultantId, selectedDate);
+				const newDate = e.date.format("YYYY-MM-DD");
+				document.getElementById("appointmentDate").value = newDate;
+				fetchSlots(selectedConsultantId, newDate);
 			});
-
 		});
 
 		function fetchSlots(consultantId, date) {
@@ -412,19 +524,24 @@
 				.catch(err => console.error("Fetch error:", err));
 		}
 
-
-
-
 		function renderSlots(slots) {
 			const container = document.getElementById("slots-container");
 			container.innerHTML = "";
+
+			const selectedDate = document.getElementById("appointmentDate").value;
+			const isSameDateAsOld = selectedDate === appointmentDateFromServer;
+
+			const maxSelectable = selectedSlotIdsFromServer.length;
+
+			// Reset slot khi đổi ngày
+			selectedSlotIds = isSameDateAsOld
+				? [...selectedSlotIdsFromServer]
+				: [];
 
 			if (slots.length === 0) {
 				container.innerHTML = "<p class='text-muted'>No available slots for this date.</p>";
 				return;
 			}
-
-			const selectedDate = document.getElementById("appointmentDate").value;
 
 			const row = document.createElement("div");
 			row.className = "token-slot mt-2 mb-2 d-flex flex-wrap gap-2";
@@ -432,10 +549,8 @@
 			slots.forEach(slot => {
 				const div = document.createElement("div");
 				div.className = "form-check-inline visits me-0";
-
 				const inputId = `slot-${slot.id}`;
-
-				const isChecked = selectedSlotIdsFromServer.includes(slot.id) && selectedDate === appointmentDateFromServer;
+				const isChecked = selectedSlotIds.includes(slot.id);
 
 				div.innerHTML = `
 					<input type="checkbox" class="slot-checkbox" name="SlotIds" id="${inputId}" value="${slot.id}" ${isChecked ? "checked" : ""}>
@@ -455,26 +570,23 @@
 					const slotId = this.value;
 
 					if (this.checked) {
-						label.classList.add("slot-selected");
-						if (!selectedSlotIds.includes(slotId)) {
-							selectedSlotIds.push(slotId);
+						if (selectedSlotIds.length >= maxSelectable) {
+							this.checked = false;
+							alert(`You can only select up to ${maxSelectable} slot(s).`);
+							return;
 						}
+						label.classList.add("slot-selected");
+						selectedSlotIds.push(slotId);
 					} else {
 						label.classList.remove("slot-selected");
 						selectedSlotIds = selectedSlotIds.filter(id => id !== slotId);
 					}
-					console.log("Current selectedSlotIds:", selectedSlotIds);
 				});
 			});
 		}
 
-
-
-
-
-
-
 	</script>
+
 </body>
 
 <!-- Mirrored from doccure.dreamstechnologies.com/html/template/booking.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:58:09 GMT -->

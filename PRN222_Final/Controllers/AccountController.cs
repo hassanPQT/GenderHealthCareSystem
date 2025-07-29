@@ -37,8 +37,8 @@ namespace PRN222_Final.Controllers
         {
             return userRole.ToUpper() switch
             {
-                UserRoles.CONSULTANT => RedirectToAction("IndexQuestion", "Consultant"),
-                UserRoles.STAFF => RedirectToAction("Index", "StaffBooking"),
+                UserRoles.CONSULTANT => Redirect("/appointment/consultant?status=WAITING_MEETING"),
+                UserRoles.STAFF => Redirect("/staff/bookinghistory"),
                 UserRoles.ADMIN => RedirectToAction("Index", "Dashboard"),
                 UserRoles.USER => RedirectToAction("Index", "Home"),
                 _ => RedirectToAction("Index", "Home")
@@ -98,7 +98,8 @@ namespace PRN222_Final.Controllers
                     new Claim(ClaimTypes.Name, user.Username),
                     new Claim(ClaimTypes.Email, user.Email),
                     new Claim(ClaimTypes.Role, user.Role),
-					new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString())
+					new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
+					new Claim("FullName", user.FullName)
 				}, CookieAuthenticationDefaults.AuthenticationScheme);
 
                 await HttpContext.SignInAsync(
@@ -114,9 +115,9 @@ namespace PRN222_Final.Controllers
                 Response.Cookies.Append("UserEmail", model.Email, cookieOptions);
                 Response.Cookies.Append("UserName", user.Username, cookieOptions);
 				Response.Cookies.Append("UserId", user.UserId.ToString(), cookieOptions);
-
-                // Role-based redirection after successful login
-                return RedirectBasedOnRole(user.Role);
+				Response.Cookies.Append("UserFullName", user.FullName, cookieOptions);
+				// Role-based redirection after successful login
+				return RedirectBasedOnRole(user.Role);
             }
 
             // If login fails
@@ -164,7 +165,7 @@ namespace PRN222_Final.Controllers
                 IsDeleted = false
             };
 
-            await _userService.AddConsultantAsync(user);
+            await _userService.AddUserAsync(user);
 
             return RedirectToAction("Login");
         }
@@ -271,9 +272,10 @@ namespace PRN222_Final.Controllers
                 Response.Cookies.Append("UserEmail", email, cookieOptions);
                 Response.Cookies.Append("UserName", user.Username, cookieOptions);
 				Response.Cookies.Append("UserId", user.UserId.ToString(), cookieOptions);
+				Response.Cookies.Append("UserFullName", user.FullName, cookieOptions);
 
-                // Role-based redirection after successful Google login
-                return RedirectBasedOnRole(user.Role);
+				// Role-based redirection after successful Google login
+				return RedirectBasedOnRole(user.Role);
             }
             catch (Exception ex)
             {

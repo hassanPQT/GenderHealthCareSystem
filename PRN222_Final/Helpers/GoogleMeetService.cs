@@ -14,7 +14,7 @@ namespace PRN222_Final.Helpers
 			var service = new CalendarService(new BaseClientService.Initializer
 			{
 				HttpClientInitializer = credential,
-				ApplicationName = "Your App Name"
+				ApplicationName = "PRN222"
 			});
 
 			var calendarEvent = new Event
