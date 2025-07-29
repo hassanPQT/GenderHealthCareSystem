@@ -164,24 +164,6 @@
 <div class="col-lg-8 col-xl-9">
 	<div class="dashboard-header">
 		<h3>Appointments</h3>
-		<ul class="header-list-btns">
-			<li>
-				<div class="input-block dash-search-input">
-					<input type="text" class="form-control" placeholder="Search">
-					<span class="search-icon"><i class="isax isax-search-normal"></i></span>
-				</div>
-			</li>
-			<li>
-				<div class="view-icons">
-					<a href="patient-appointments.html" class="active"><i class="isax isax-grid-7"></i></a>
-				</div>
-			</li>
-			<li>
-				<div class="view-icons">
-					<a href="patient-appointments-grid.html"><i class="fa-solid fa-th"></i></a>
-				</div>
-			</li>
-		</ul>
 	</div>
 	<div class="appointment-tab-head">
 		<div class="appointment-tabs">
@@ -210,15 +192,6 @@
 
 
 
-		</div>
-		<div class="filter-head">
-			<div class="position-relative daterange-wraper me-2">
-				<div class="input-groupicon calender-input">
-					<input type="text" class="form-control  date-range bookingrange" placeholder="From Date - To Date ">
-				</div>
-				<i class="isax isax-calendar-1"></i>
-			</div>
-			
 		</div>
 	</div>
 
@@ -260,6 +233,9 @@
 									<i class="isax isax-eye4"></i>View Detail
 								</a>
 							</li>
+							<li class="appointment-info">
+								<a asp-controller="Appointment" asp-action="Update" asp-route-id="@item.AppointmentId"><i class ="fa fa-edit">Update</i></a>
+							</li>
 						</ul>
 					</div>
 				}
@@ -267,28 +243,7 @@
 
 			<!-- /Appointment List -->
 			<!-- Pagination -->
-			<div class="pagination dashboard-pagination">
-				<ul>
-					<li>
-						<a href="#" class="page-link prev">Prev</a>
-					</li>
-					<li>
-						<a href="#" class="page-link">1</a>
-					</li>
-					<li>
-						<a href="#" class="page-link active">2</a>
-					</li>
-					<li>
-						<a href="#" class="page-link">3</a>
-					</li>
-					<li>
-						<a href="#" class="page-link">4</a>
-					</li>
-					<li>
-						<a href="#" class="page-link next">Next</a>
-					</li>
-				</ul>
-			</div>
+
 			<!-- /Pagination -->
 
 		</div>
@@ -328,12 +283,6 @@
 				<span class="note-title">Ghi chú</span>
 				<p class="note-content" id="note-content">Không có ghi chú</p>
 			</div>
-		</div>
-	</div>
-	<div class="section">
-		<h3>Thanh toán</h3>
-		<div class="payment-box">
-			<button id="pay-now-btn" class="btn btn-primary">Thanh toán ngay</button>
 		</div>
 	</div>
 </div>

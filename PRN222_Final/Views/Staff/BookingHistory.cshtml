@@ -2,13 +2,23 @@
 
 @{
     ViewData["Title"] = "Booking History";
+    Layout = "~/Views/Shared/_StaffLayout.cshtml";
+
     var searchName = ViewBag.SearchName as string;
     var searchDate = ViewBag.SearchDate as string;
 }
 
-<div class="container mt-5">
+<div class="container mt-5" style="margin-left:240px;padding-top:30px">
     <h4 class="fw-bold mb-4">Medical Test Booking History</h4>
-
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <a href="@Url.Action("Create", "StaffBooking")" class="btn btn-primary me-2">
+            <i class="fa fa-plus"></i> Create New Booking
+        </a>
+        <div class="input-block dash-search-input flex-grow-1">
+            <input type="text" class="form-control" placeholder="Search">
+            <span class="search-icon"><i class="isax isax-search-normal"></i></span>
+        </div>
+    </div>
     <!-- Search Form -->
     <form asp-action="BookingHistory" method="get" class="row g-3 mb-4">
         <div class="col-md-5">

@@ -135,7 +135,7 @@ namespace Service.Services
 
             // First get the data from database
             var monthlyData = _context.TestBookings
-                .Where(tb => tb.BookingDate >= startDate && tb.BookingDate <= endDate && tb.Status == "Completed")
+                .Where(tb => tb.BookingDate >= startDate && tb.BookingDate <= endDate && tb.Status == "PENDING" || tb.Status == "DONE")
                 .GroupBy(tb => new { tb.BookingDate.Year, tb.BookingDate.Month })
                 .Select(g => new
                 {
@@ -245,7 +245,7 @@ namespace Service.Services
             var totalUsers = _context.Users.Count(u => !u.IsDeleted);
             var totalBookings = _context.TestBookings.Count();
             var totalRevenue = (decimal)_context.TestBookings
-                .Where(tb => tb.Status == "Completed")
+                .Where(tb => tb.Status == "PENDING" || tb.Status == "DONE")
                 .Sum(tb => tb.TotalPrice);
             var averageRating = _context.Feedbacks.Any()
                 ? _context.Feedbacks.Average(f => f.Rating)

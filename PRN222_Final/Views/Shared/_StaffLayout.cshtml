@@ -1,0 +1,194 @@
+﻿@{
+	Layout = null;
+	var userFullName = Context.Request.Cookies["UserFullName"];
+	var currentPath = Context.Request.Path.Value?.ToLower();
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from doccure.dreamstechnologies.com/html/template/admin/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:37:17 GMT -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta name="keywords" content="practo clone, doccure, doctor appointment, Practo clone html template, doctor booking template">
+	<meta name="author" content="Practo Clone HTML Template - Doctor Booking Template">
+	<meta property="og:url" content="https://doccure.dreamstechnologies.com/html/">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Doctors Appointment HTML Website Templates | Doccure">
+	<meta property="og:description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta property="og:image" content="~/admin-assets/assets/img/preview-banner.html">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="twitter:domain" content="https://doccure.dreamstechnologies.com/html/">
+	<meta property="twitter:url" content="https://doccure.dreamstechnologies.com/html/">
+	<meta name="twitter:title" content="Doctors Appointment HTML Website Templates | Doccure">
+	<meta name="twitter:description" content="The responsive professional Doccure template offers many features, like scheduling appointments with  top doctors, clinics, and hospitals via voice, video call & chat.">
+	<meta name="twitter:image" content="~/admin-assets/assets/img/preview-banner.html">
+	<title>Doccure - Dashboard</title>
+
+	<!-- Favicon -->
+	<link rel="shortcut icon" type="image/x-icon" href="~/admin-assets/assets/img/favicon.png">
+
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="~/admin-assets/assets/css/bootstrap.min.css">
+	<!-- Fontawesome CSS -->
+	<link rel="stylesheet" href="~/admin-assets/assets/plugins/fontawesome/css/fontawesome.min.css">
+	<link rel="stylesheet" href="~/admin-assets/assets/plugins/fontawesome/css/all.min.css">
+
+
+	<!-- Feathericon CSS -->
+	<link rel="stylesheet" href="~/admin-assets/assets/css/feathericon.min.css">
+
+	<link rel="stylesheet" href="~/admin-assets/assets/plugins/morris/morris.css">
+
+
+	<!-- Main CSS -->
+	<link rel="stylesheet" href="~/admin-assets/assets/css/custom.css">
+
+	<!-- Favicon -->
+	<link rel="shortcut icon" href="~/user-assets/assets/img/favicon.png" type="image/x-icon">
+
+	<!-- Apple Touch Icon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="~/user-assets/assets/img/apple-touch-icon.png">
+
+	<!-- Theme Settings Js -->
+	<script src="~/user-assets/assets/js/theme-script.js" type="be71da281c5ac17ddfef165f-text/javascript"></script>
+
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/bootstrap.min.css">
+
+	<!-- Fontawesome CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/fontawesome.min.css">
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/fontawesome/css/all.min.css">
+
+	<!-- Iconsax CSS-->
+	<link rel="stylesheet" href="~/user-assets/assets/css/iconsax.css">
+
+	<!-- Feathericon CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/feather.css">
+
+	<!-- select CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/select2/css/select2.min.css">
+
+	<!-- Daterangepikcer CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/plugins/daterangepicker/daterangepicker.css">
+
+	<!-- Main CSS -->
+	<link rel="stylesheet" href="~/user-assets/assets/css/custom.css">
+
+</head>
+<body>
+
+	<!-- Main Wrapper -->
+	<div class="main-wrapper">
+
+		<!-- Header -->
+		<div class="header">
+
+			<!-- Logo -->
+			<div class="header-left">
+				<a href="index.html" class="logo">
+					<img src="~/admin-assets/assets/img/logo.png" alt="Logo">
+				</a>
+				<a href="index.html" class="logo logo-small">
+					<img src="~/admin-assets/assets/img/logo-small.png" alt="Logo" width="30" height="30">
+				</a>
+			</div>
+			<!-- /Logo -->
+
+			<a href="javascript:void(0);" id="toggle_btn">
+				<i class="fe fe-text-align-left"></i>
+			</a>
+
+
+			<!-- Mobile Menu Toggle -->
+			<a class="mobile_btn" id="mobile_btn">
+				<i class="fa fa-bars"></i>
+			</a>
+			<!-- /Mobile Menu Toggle -->
+			<!-- Header Right Menu -->
+			<ul class="nav user-menu">
+
+				<!-- Notifications -->
+				<!-- /Notifications -->
+				<!-- User Menu -->
+				<li class="nav-item dropdown has-arrow">
+					<a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
+						<span class="user-img"><img class="rounded-circle" src="~/admin-assets/assets/img/profiles/avatar-01.jpg" width="31" alt="Ryan Taylor"></span>
+					</a>
+					<div class="dropdown-menu">
+						<div class="user-header">
+							<div class="avatar avatar-sm">
+								<img src="~/admin-assets/assets/img/profiles/avatar-01.jpg" alt="User Image" class="avatar-img rounded-circle">
+							</div>
+							<div class="user-text">
+								<h6>@userFullName</h6>
+								<p class="text-muted mb-0">Staff</p>
+							</div>
+						</div>
+						<a class="dropdown-item" href="/Account/Logout">Logout</a>
+					</div>
+				</li>
+				<!-- /User Menu -->
+
+			</ul>
+			<!-- /Header Right Menu -->
+
+		</div>
+		<!-- /Header -->
+		<!-- Sidebar -->
+		<div class="sidebar" id="sidebar">
+			<div class="sidebar-inner slimscroll">
+				<div id="sidebar-menu" class="sidebar-menu">
+					<ul>
+						<li class="@(ViewContext.HttpContext.Request.Path == "/staff/bookinghistory" ? "active" : "")">
+							<a href="/staff/bookinghistory">
+								<i class="isax isax-calendar-1"></i>
+								<span>Manage Test Result</span>
+							</a>
+						</li>
+						<li class="@(ViewContext.HttpContext.Request.Path == "/staffbooking/index" ? "active" : "")">
+							<a href="/staffbooking/index">
+								<i class="isax isax-calendar-1"></i>
+								<span>Manage Booking</span>
+							</a>
+						</li>
+
+
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- /Sidebar -->
+		<!-- Page Wrapper -->
+		@RenderBody()
+		<!-- /Page Wrapper -->
+
+	</div>
+	<!-- /Main Wrapper -->
+	<!-- jQuery -->
+	<script src="~/admin-assets/assets/js/jquery-3.7.1.min.js"></script>
+	<script src="~/admin-assets/assets/js/bootstrap.bundle.min.js"></script>
+	<script src="~/admin-assets/assets/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+	<script src="~/admin-assets/assets/plugins/raphael/raphael.min.js"></script>
+	<script src="~/admin-assets/assets/plugins/morris/morris.min.js"></script>
+	<script src="~/admin-assets/assets/js/chart.morris.js"></script>
+	<script src="~/admin-assets/assets/js/script.js"></script>
+	<!-- Sticky Sidebar JS -->
+	<script src="~/user-assets/assets/plugins/theia-sticky-sidebar/ResizeSensor.js"></script>
+	<script src="~/user-assets/assets/plugins/theia-sticky-sidebar/theia-sticky-sidebar.js"></script>
+
+	<!-- select JS -->
+	<script src="~/user-assets/assets/plugins/select2/js/select2.min.js"></script>
+
+	<!-- Daterangepikcer JS -->
+	<script src="~/user-assets/assets/js/moment.min.js"></script>
+	<script src="~/user-assets/assets/plugins/daterangepicker/daterangepicker.js"></script>
+
+	<!-- Custom JS -->
+	<script src="~/user-assets/assets/js/script.js"></script>
+
+</body>
+
+<!-- Mirrored from doccure.dreamstechnologies.com/html/template/admin/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 14 Jun 2025 14:37:30 GMT -->
+</html>

@@ -81,6 +81,7 @@ namespace Repository.Repositories
 				existingAppointment.AppointmentDate = appointment.AppointmentDate;
 				existingAppointment.Note = appointment.Note;
 				existingAppointment.Status = appointment.Status;
+				existingAppointment.MeetingUrl = appointment.MeetingUrl;
 
 				// 1. Xoá các slots cũ
 				existingAppointment.AppointmentSlots.Clear();

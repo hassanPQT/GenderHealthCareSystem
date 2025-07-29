@@ -12,8 +12,8 @@ using Repository;
 namespace Repository.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250723061007_FixlengthBlog")]
-    partial class FixlengthBlog
+    [Migration("20250723141742_DbFinal")]
+    partial class DbFinal
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
